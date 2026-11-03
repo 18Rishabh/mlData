@@ -256,3 +256,9 @@ async def contract_timeline(symbol: str, request: Request):
 @router.get("/news-notifications")
 async def news_notifications(request: Request):
     return request.app.state.news_notifications.status()
+
+
+@router.get('/market-context')
+async def market_context(request: Request):
+    # Reads the shared cache only; page reloads never cause NSE requests/sends.
+    return request.app.state.market_context.status()

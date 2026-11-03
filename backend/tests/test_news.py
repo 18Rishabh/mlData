@@ -135,10 +135,11 @@ class NewsFeeds(unittest.IsolatedAsyncioTestCase):
         try:
             first=await service.load()
             self.assertEqual(len(first['items']),1)
-            self.assertTrue(all(s['status']=='ok' for s in first['sources']))
-            self.assertTrue(all(s['newest_published_at'] for s in first['sources']))
+            self.assertTrue(all(s['status']=='ok' for s in first['sources'] if s['name']!='Marketaux Free'))
+            self.assertTrue(all(s['newest_published_at'] for s in first['sources'] if s.get('item_count')))
+            self.assertEqual(next(s for s in first['sources'] if s['name']=='NSE Announcements')['coverage_status'], 'empty')
             failed=True
             second=await service.load()
             self.assertTrue(second['items'][0]['feed_stale'])
-            self.assertTrue(all(s['status']=='unavailable' for s in second['sources']))
+            self.assertTrue(all(s['status']=='unavailable' for s in second['sources'] if s['name']!='Marketaux Free'))
         finally:await service.close()

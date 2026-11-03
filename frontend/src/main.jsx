@@ -16,15 +16,17 @@ import Learn from './Learn';
 import DecisionSupport from './DecisionSupport';
 import {formatPrice as fmt,formatNumber,formatTimestamp as stamp,regularHours} from './presentation.mjs';
 import './styles.css';
+import {initialNavigation} from './deskNavigation.mjs';
 const pages=[['overview','Overview',Activity],['options','Options',Layers],['news','News',Newspaper],['decision','Context',Scale],['history','History',HistoryIcon],['alerts','Alerts',Bell],['learn','Learn',BookOpen],['paper','Paper Trading',BookOpen]];
 
 function App(){
- const [symbol,setSymbol]=useState('NIFTY'),[page,setPage]=useState('overview'),[now,setNow]=useState(Date.now());
+ const [symbol,setSymbol]=useState(()=>initialNavigation(window.location.search).symbol),[page,setPage]=useState(()=>initialNavigation(window.location.search).page),[now,setNow]=useState(Date.now());
  const [more,setMore]=useState(false);
  const [context,setContext]=useState(null),[unread,setUnread]=useState(0);
  const [guided,setGuided]=useState(()=>{try{return localStorage.getItem('desk-guided')!=='false';}catch{return true;}});
  const {data,error,loading}=useDashboard(symbol);
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
+ useEffect(()=>{if(page==='learn'&&window.location.hash==='#telegram-alert-guide'){const id=requestAnimationFrame(()=>document.getElementById('telegram-alert-guide')?.scrollIntoView({block:'start'}));return()=>cancelAnimationFrame(id);}},[page]);
  useEffect(()=>{const c=new AbortController();fetch(API+'/api/v1/context',{signal:c.signal}).then(readJson).then(setContext).catch(()=>{});return()=>c.abort();},[]);
  const quality=data?.quality,market=data?.market;
  const quoteAge=quality?.quote_source_at?(now-Date.parse(quality.quote_source_at))/1000:null;

@@ -13,6 +13,10 @@ try{
  const missingBaseline=structuredClone(paper);missingBaseline.replay.daily_pnl={day:'2026-09-23',baseline_equity:null,equity:'10100',net:null};
  const pattern={key:'BB_RSI_STRETCH_LOW',category:'PATTERN WATCH',stage:'STRETCH',title:'RSI + lower-band stretch',direction:'NEUTRAL',message:'RSI below 24 and close below lower band',next_check:'Wait for recovery',evidence:['RSI 23'],cautions:['Not a reversal'],time:1,known_at:301000,id:'p',description:'Stretch',next:'Wait'};
  const cases=[
+  ['/src/NewsAssessment.jsx','default',{assessment:{status:'current',urgency:'High',urgency_score:75,source_confidence:'Medium',direction_confidence:'Unassessed',indices:[{symbol:'NIFTY',direction:'Mixed / unclear'}],stage:'Policy discussion',factors:[{reason:'Equity taxation',points:65}],limits:'Not a probability'}},'High 75/100'],
+  ['/src/NewsAssessment.jsx','default',{assessment:{status:'time_unverified',urgency_score:null,source_confidence:'High',indices:[]}},'precise publication time unavailable'],
+  ['/src/NewsAssessment.jsx','default',{unavailable:true,assessment:{status:'current',urgency:'High',urgency_score:75,indices:[]}},'Fresh news assessment unavailable'],
+  ['/src/NewsAssessment.jsx','default',{historical:true,assessment:{status:'current',urgency:'High',urgency_score:75,indices:[]}},'At discovery: High 75/100'],
   ['/src/NewsCatalysts.jsx','default',{},'No recent qualifying news alerts recorded'],
   ['/src/NewsCatalysts.jsx','default',{items:[{id:'n',title:'FM discusses STT',source:'Test',url:'https://example.com',status:'api_accepted',first_seen:'2026-10-13T09:23:00Z',relevance:{stage:'Policy discussion',reason:'Trading costs'},reaction:{indices:[{symbol:'NIFTY',windows:[{minutes:-5,status:'missing_data'},{minutes:5,status:'measured',percent:0,points:0},{minutes:15,status:'pending'}]}]}}]},'5m after: 0.00% (0.00 pts)'],
   ['/src/NewsCatalysts.jsx','default',{items:[{id:'n',title:'Tax report',relevance:{stage:'Policy discussion'},reaction:{indices:[{symbol:'NIFTY',windows:[{minutes:5,status:'missing_data'}]}]}}]},'5m after: Unavailable'],
@@ -52,6 +56,8 @@ try{
   ['/src/OIDistribution.jsx','default',{options,usable:false},'Unavailable'],
   ['/src/TechnicalDetails.jsx','default',{research,usable:false},'Live interpretation paused'],
   ['/src/TechnicalDetails.jsx','default',{research,usable:false},'Completed daily history unavailable'],
+  ['/src/AlertGuide.jsx','default',{},'WAIT is not a decision to hold an existing position'],
+  ['/src/AlertGuide.jsx','default',{},'telegram-alert-guide'],
   ['/src/Learn.jsx','default',{},'Fair Value Gap (FVG)'],
   ['/src/PriceChange.jsx','default',{change:42.51,percent:0.06},'+42.51 pts'],
   ['/src/PriceChange.jsx','default',{change:-42.51,percent:-0.06},'-0.06%'],
@@ -60,6 +66,10 @@ try{
   ['/src/OptionLiquidity.jsx','default',{options,usable:false},'Current liquidity assessment paused'],
   ['/src/IntelligenceSources.jsx','default',{},'not an imported calendar'],
   ['/src/LiquidityZones.jsx','default',{research,options,usable:false},'Open Options for bid/ask spreads'],
+  ['/src/MarketContext.jsx','MarketContextResults',{context:{enabled:true,status:'eod',data:{as_of:'2026-11-03',fetched_at:'2026-11-04T03:15:00Z',stock_breadth:{up:0,down:10},movers:{gainers:[{name:'<unsafe>',percent:0}]}}}},'0 up / 10 down / Unavailable unchanged'],
+  ['/src/MarketContext.jsx','MarketContextResults',{context:{enabled:true,status:'cached_unavailable',data:{as_of:'2026-11-03'}}},'Cached / refresh unavailable'],
+  ['/src/MarketContext.jsx','MarketContextResults',{context:{enabled:true}},'Missing data does not mean a neutral market'],
+  ['/src/MarketContext.jsx','MarketContextResults',{context:{enabled:true,data:{as_of:'2026-11-03',movers:{gainers:[{name:'<unsafe>',percent:0}]}}}},'&lt;unsafe&gt; 0.00%'],
   ['/src/MarketPulse.jsx','default',{},'News &amp; events'],
   ['/src/Overview.jsx','default',{symbol:'NIFTY',onSelect:()=>{},now:Date.now()},'INDIA VIX'],
   ['/src/SetupWatch.jsx','default',{symbol:'NIFTY',usable:false,setups:[]},'Live setups paused'],
@@ -93,6 +103,10 @@ try{
   ['/src/Overview.jsx','default',{symbol:'NIFTY',now:Date.now(),onSelect:()=>{},dashboard:{market:{symbol:'NIFTY',spot:23423.3},quality:{status:'stale'}}},'23,423.30'],
   ['/src/Research.jsx','Research',{research,symbol:'NIFTY',usable:false,guided:true},'Overlay price labels and marker text']
  );
+ const {initialNavigation}=await server.ssrLoadModule('/src/deskNavigation.mjs');
+ assert.deepEqual(initialNavigation('?symbol=SENSEX&view=options'),{symbol:'SENSEX',page:'options'});
+ assert.deepEqual(initialNavigation('?symbol=BANKNIFTY&view=learn'),{symbol:'BANKNIFTY',page:'learn'});
+ assert.deepEqual(initialNavigation('?symbol=evil&view=https://evil.example'),{symbol:'NIFTY',page:'overview'});
  const {explorerSnapshot}=await server.ssrLoadModule('/src/OptionExplorer.jsx');
  const {niftyPlan}=await server.ssrLoadModule('/src/NiftyPlan.jsx');
  const planNow=Date.parse('2026-10-06T10:00:00+05:30');
@@ -120,4 +134,5 @@ try{
   assert.ok(!output.includes('NaN'),file);
   console.log('SSR render passed:',file,name);
  }
+ console.log(`SSR cases passed: ${cases.length}`);
 }finally{await server.close();}

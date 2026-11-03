@@ -394,27 +394,8 @@ def telegram_payload(event, origin):
             lines += ['<b>Level changes on this close</b>']+level_event_lines(watch,3)
     buying=event.get('buying_watch') or {}
     if buying and kind in ('LEVEL WATCH','SETUP CONFIRMED','SETUP INVALIDATED'):
-        label='SETUP INVALIDATED' if invalid else buying.get('signal','WAIT')
-        icon='\u26aa' if invalid else {'CE WATCH':'\U0001f7e2','PE WATCH':'\U0001f534'}.get(label,'\U0001f7e1')
-        headline={'CE WATCH':'CE WATCH - bullish setup','PE WATCH':'PE WATCH - bearish setup'}.get(label,label)
-        lines=[f'{icon} <b>{text(event.get("symbol"),30)} / {text(headline,60)}</b>',
-               text(stamp,60)+' / completed 5m candle',
-               '<b>Index price:</b> '+number(watch.get('close')), '']
-        lines += beginner_summary(buying,watch,invalid)
-        direction={'UPTREND':'UPWARD','DOWNTREND':'DOWNWARD','MIXED':'MIXED'}.get(buying.get('market_direction'),'UNAVAILABLE')
-        lines += ['<b>Market direction (15m):</b> '+direction+'; separate from entry eligibility.']
-        lines += ['']+price_ladder(watch)
-        plan=setup or buying.get('setup') or {}
-        if plan:
-            lines += [f'<b>Setup trigger:</b> {number(plan.get("trigger"))} / <b>Cancel level:</b> {number(plan.get("invalidation"))} (index levels, not option stops)']
-        lines += ['', '<b>What to do next</b>',
-                  'The old setup is cancelled. Wait for a fresh setup.' if invalid else
-                  'Wait for a clear direction, a held retest and complete option checks.' if label=='WAIT' else
-                  'Check the next completed candle and your option-risk plan before considering an entry.',
-                  'Already in a trade? HOLD/EXIT is not assessed: your position and stop are unknown.',
-                  '', *paired_sections(buying,watch,invalid),
-                  '<i>CE = call (upward view); PE = put (downward view). Experimental watch, not a guaranteed outcome.</i>']
-        if event.get('preview'):lines.insert(0,'<b>SAMPLE DATA, NOT A LIVE SIGNAL</b>')
+        from app.services.telegram_index import index_payload
+        return index_payload(event, origin)
     payload={"text":"\n".join(lines),"parse_mode":"HTML","link_preview_options":{"is_disabled":True}}
     try:
         url=urlsplit(origin)
@@ -423,3 +404,12 @@ def telegram_payload(event, origin):
     except ValueError:
         pass
     return payload
+
+
+def telegram_request(event, origin):
+    """Select the documented transport without passing private control fields."""
+    payload = telegram_payload(event, origin)
+    if event.get('buying_watch') and event.get('kind') in ('LEVEL WATCH','SETUP CONFIRMED','SETUP INVALIDATED'):
+        from app.services.telegram_index_tables import rich_payload
+        return 'sendRichMessage', rich_payload(event, payload)
+    return 'sendMessage', payload

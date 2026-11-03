@@ -12,7 +12,7 @@ from app.services.market_data import IST
 
 def rule_version():
     root=Path(__file__).parent
-    names=('notifications.py','alert_audit.py','alert_performance.py','telegram_format.py',
+    names=('notifications.py','alert_audit.py','alert_performance.py','telegram_format.py','telegram_index.py','telegram_index_tables.py',
            'indicator_signals.py','pattern_watch.py','candle_patterns.py','market_view.py',
            'setup_watch.py','structure_engine.py','indicators.py','technical_context.py','crossover_context.py',
            'option_watch.py','option_observations.py','analysis_engine.py','level_watch.py','buying_watch.py','greek_review.py')

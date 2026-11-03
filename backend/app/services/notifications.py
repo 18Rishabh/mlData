@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sqlite3
 import httpx
-from app.services.telegram_format import telegram_payload
+from app.services.telegram_format import telegram_request
 from app.services.market_data import IST, utcnow
 from app.services import alert_audit
 from app.services import paper_plans
@@ -317,7 +317,7 @@ class NotificationMonitor:
             if reason=='configuration_missing':self.delivery_error='Telegram enabled but bot token or chat ID is missing.'
             return
         try:
-            payload=telegram_payload(event,self.config.frontend_origin)
+            method,payload=telegram_request(event,self.config.frontend_origin)
             attempt=await asyncio.to_thread(alert_audit.delivery_start,self.path,event['id'],payload,utcnow())
         except Exception:
             self.audit_error='Delivery audit unavailable; message not sent.'
@@ -325,7 +325,7 @@ class NotificationMonitor:
             return
         try:
             response=await self.http.post(
-                f"https://api.telegram.org/bot{self.config.telegram_bot_token}/sendMessage",
+                f"https://api.telegram.org/bot{self.config.telegram_bot_token}/{method}",
                 json={"chat_id":self.config.telegram_chat_id,**payload})
             acknowledged=utcnow()
             details=alert_audit.delivery_result(response)

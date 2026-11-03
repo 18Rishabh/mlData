@@ -4,18 +4,24 @@ from contextlib import suppress, contextmanager
 from datetime import timedelta
 import time
 import hashlib
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
 import sqlite3
 import httpx
+from urllib.parse import urlsplit
 from app.services.market_data import utcnow, IST
 from app.services.news import parsedate_to_datetime_iso, polling_seconds
 from app.services.news_reaction import reaction, reaction_lines
 from app.services.alert_audit import delivery_result
 
 from app.services.news_relevance import VERSION, market_relevance, same_story
+from app.services.news_assessment import assess_news
+from app.services.news_description import describe_news
+from app.services.news_text import publisher_summary
+
+FORMAT_VERSION = 'news-telegram-v2'
 
 
 
@@ -28,33 +34,61 @@ def interpretation(row):
         "stock_direction": "Uncertain: a company mention does not establish its share-price direction." if symbols else "No supported stock mapping in this headline.",
         "horizon": "Timing and duration unknown; compare the next trading session if markets are closed.",
         "rule_version": VERSION,
+        **describe_news(row, row.get('relevance') or market_relevance(row)),
     }
 
 
 def format_news(row, followup=False):
     relevance = market_relevance(row)
+    assessment = assess_news(dict(row, relevance=relevance), utcnow())
+    description = describe_news(row, relevance)
+    parts = urlsplit(row['url'])
+    if parts.scheme not in ('http', 'https') or not parts.hostname or parts.username or parts.password:
+        raise ValueError('Invalid original source link')
     e = lambda text: escape(str(text), quote=True)
     stamp = lambda value: parsedate_to_datetime_iso(value).astimezone(IST).strftime("%d %b %H:%M IST")
     published = stamp(row['published_at']) if row.get('publication_precision') != 'date_only' else parsedate_to_datetime_iso(row['published_at']).astimezone(IST).strftime('%d %b (time unavailable)')
     lines = ["\U0001f7e0 <b>" + ("NEWS: MARKET FOLLOW-UP" if followup else "IMPORTANT MARKET NEWS") + "</b>",
              e(relevance.get('category', 'Market context')) + " | " + e(relevance.get('stage', 'Headline report')),
-             "", "<b>What happened</b>", e(row['title'][:500]),
-             "", "<b>Why it matters</b>", e(relevance['reason']),
-             e(relevance.get('explanation', 'Headline report; read the source for details and effective dates.')),
-             "<b>Watch:</b> " + e(relevance.get('affected') or interpretation(row)['affected']),
-             "", "<b>Market reaction around discovery</b>"]
-    lines.extend(e(line) for line in reaction_lines(row.get('reaction')))
-    lines += ["Uncertain: these moves do not prove the headline caused them.",
-              "", "<b>For your trade</b>", "News context only. Wait for the technical setup and option-risk checks; this is not a CE/PE buy signal.",
-              "", e(row['source']) + " | published " + e(published)]
+             "", "<b>What happened</b>", e(row['title'][:500])]
+    label = 'Open original NSE filing / circular' if row['source'].startswith('NSE ') else 'Read original webpage'
+    footer = ["", e(row['source'][:120] + (' / ' + row['publisher'][:120] if row.get('publisher') else '')) + " | published " + e(published)]
     if row.get('first_seen'):
-        lines.append('First seen: ' + e(stamp(row['first_seen'])))
+        footer.append('First seen: ' + e(stamp(row['first_seen'])))
     if row.get('discovery_delay_seconds') is not None:
-        lines.append('Publication to discovery: ' + str(round(row['discovery_delay_seconds']/60, 1)) + ' min. Publication time is not the speech time.')
+        footer.append('Publication to discovery: ' + str(round(row['discovery_delay_seconds']/60, 1)) + ' min. Publication time is not the speech time.')
     else:
-        lines.append('Exact publication delay unavailable.')
-    return {"text": "\n".join(lines), "parse_mode": "HTML", "link_preview_options": {"is_disabled": True},
-            "reply_markup": {"inline_keyboard": [[{"text": "Read original report", "url": row["url"]}]]}}
+        footer.append('Exact publication delay unavailable.')
+    footer.append('<a href="' + e(row['url']) + '">' + label + '</a>')
+    summary = publisher_summary(row.get('summary'))
+    blocks = [
+        ['<b>Sentiment / expected index context</b>',
+         ' / '.join(e(i['symbol'] + ': ' + i['direction']) for i in assessment['indices']),
+         '<b>Direction confidence:</b> ' + e(assessment['direction_confidence']),
+         e(publisher_summary(row.get('reason'), 260)) if assessment['status']=='current' else 'Current directional context withheld: precise fresh publication timing is unavailable.'],
+        ['<b>Publisher description</b>', e(summary) if summary and summary.casefold() not in row['title'].casefold() else
+         'No additional publisher description is available beyond the headline. Open the original source for the full details.'],
+        ['<b>Why it matters</b>', e(relevance['reason']),
+         e(relevance.get('explanation', 'Reported headline; check the original terms and effective date.')),
+         e(description['transmission']), '<b>Potential exposure:</b> ' + e(relevance.get('affected') or interpretation(row)['affected'])],
+        ['<b>Attention:</b> ' + e(assessment['urgency']) + (' ' + str(assessment['urgency_score']) + '/100' if assessment['urgency_score'] is not None else ' (no fresh numeric score)'),
+         '<b>Source confidence:</b> ' + e(assessment['source_confidence']),
+         'Attention is rule-based priority, not a probability or expected return.'],
+        ['<b>What to check next</b>', e(description['watch_next'])],
+        ['<b>Market reaction around discovery</b>', *[e(line) for line in reaction_lines(row.get('reaction'))],
+         'These moves do not prove the headline caused them.'],
+        ['Uncertain: a company mention does not establish its share-price direction. News context only; not a CE/PE buy signal.']]
+
+    def visible_units(candidate):
+        # Telegram counts text after entity parsing. Never truncate an HTML tag.
+        visible = unescape(re.sub(r'<[^>]+>', '', '\n'.join(candidate)))
+        return len(visible.encode('utf-16-le')) // 2
+
+    for block in blocks:
+        if visible_units(lines + [''] + block + footer) <= 4000:
+            lines += [''] + block
+    return {"text": "\n".join(lines + footer), "parse_mode": "HTML", "link_preview_options": {"is_disabled": True},
+            "reply_markup": {"inline_keyboard": [[{"text": label, "url": row["url"]}]]}}
 
 
 class NewsMonitor:
@@ -126,6 +160,7 @@ class NewsMonitor:
                 if related:
                     state = 'related_duplicate'
                 payload = dict(row, interpretation=interpretation(row), relevance=relevance, first_seen=stamp,
+                               assessment=assess_news(dict(row, relevance=relevance), now),
                                discovery_delay_seconds=None if date_only else round(age), related_to=related)
                 if state == 'queued':
                     payload['reaction'] = reaction(now, now, self.bars())
@@ -149,6 +184,7 @@ class NewsMonitor:
                 return True
             # Recheck pre-upgrade queue entries before any network send.
             row['relevance'] = market_relevance(row)
+            row['assessment'] = assess_news(row, now)
             row['interpretation'] = interpretation(row)
             if not row['relevance']['eligible']:
                 db.execute("UPDATE news_events SET status='filtered_low_impact',payload=? WHERE id=?",
@@ -234,8 +270,9 @@ class NewsMonitor:
 
     def status(self):
         result = {"enabled": self.enabled, "configured": self.configured, "running": bool(self.task and not self.task.done()),
+                  "format_version": FORMAT_VERSION,
                   "checked_at": self.checked_at, "error": self.error, "counts": {}, "items": [],
-                  "poll_seconds": polling_seconds(), "policy": "Policy comments are distinct from decisions. One related story per hour unless the claim, figures or stage changes. One 15-minute reaction follow-up when recorded data is available. Market-relevant catalysts only: English/Hindi headline rules for policy, economic data, energy, geopolitical disruption and major company developments. Tips and unsupported headlines stay in the dashboard. Relevance is not proof of price impact; some important news may be missed. First fetch is a baseline; maximum age 60 minutes; poll target 60 seconds during weekday 08:30-16:00 IST, 180 seconds otherwise; publisher delays apply; no automatic retry."}
+                  "poll_seconds": polling_seconds(), "policy": "Policy comments are distinct from decisions. One related story per hour unless the claim, figures or stage changes. One 15-minute reaction follow-up when recorded data is available. Market-relevant catalysts only: English/Hindi headline rules for policy, economic data, energy, geopolitical disruption and major company developments. Tips and unsupported headlines stay in the dashboard. Relevance is not proof of price impact; some important news may be missed. First fetch is a baseline; maximum age 60 minutes; poll target 30 seconds during weekday 08:30-16:00 IST, 60 seconds otherwise; publisher delays apply; no automatic retry."}
         if self.ready:
             try:
                 with self.connect() as db:
@@ -245,7 +282,7 @@ class NewsMonitor:
                     for event_id, status, payload in db.execute("SELECT id,status,payload FROM news_events WHERE first_seen>=? AND status IN ('queued','api_accepted','attempt_started','transport_outcome_unknown') ORDER BY first_seen DESC LIMIT 10", ((utcnow()-timedelta(hours=24)).isoformat(),)):
                         row = json.loads(payload)
                         result['catalysts'].append(dict(id=event_id,status=status, **{key:row.get(key) for key in
-                            ('title','url','source','published_at','publication_precision','first_seen','discovery_delay_seconds','relevance','reaction')}))
+                            ('title','url','source','published_at','publication_precision','first_seen','discovery_delay_seconds','relevance','assessment','reaction')}))
                     result["items"] = [dict(id=r[0], first_seen=r[1], status=r[2], started_at=r[3], finished_at=r[4],
                                              headline=json.loads(r[5])["title"], relevance=json.loads(r[5]).get("relevance"), reaction=json.loads(r[5]).get("reaction"), discovery_delay_seconds=json.loads(r[5]).get("discovery_delay_seconds"), related_to=json.loads(r[5]).get("related_to"), delivery=json.loads(r[6]) if r[6] else None)
                                        for r in db.execute("SELECT id,first_seen,status,started_at,finished_at,payload,result FROM news_events ORDER BY first_seen DESC LIMIT 20")]

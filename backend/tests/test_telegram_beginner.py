@@ -9,7 +9,7 @@ class BeginnerTests(unittest.TestCase):
         event=self.event()
         event['buying_watch']['market_direction']='DOWNTREND'
         msg=telegram_payload(event,'')['text']
-        self.assertIn('Market direction (15m):</b> DOWNWARD',msg)
+        self.assertIn('Market direction (15m):</b> ↘ DOWNWARD',msg)
         self.assertIn('New trade: WAIT',msg)
         self.assertIn('Short-term price',msg)
 

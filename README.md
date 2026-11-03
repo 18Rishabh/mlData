@@ -20,10 +20,18 @@ and replay remain subsequent milestones.
   closed-price distances, reference highs/lows and ATM option activity. These are
   price-derived candidates, not observed resting orders or execution-liquidity scores.
 - **Pulse:** free-source Market Intelligence with India-first headlines, earnings/call
-  headline filtering, RBI policy feeds, Moneycontrol Hindi and CNBC TV18 English RSS, and clearly labelled external calendar/research links including official CNBC Awaaz live TV. Headline polling is every two minutes while open; publisher delays are unknown. The independent cloud [Telegram news bot](docs/NEWS_TELEGRAM.md) monitors new headlines while the dashboard is closed, with its own delivery audit.
+  headline filtering, official policy feeds, publisher RSS, and clearly labelled external calendar/research links including official CNBC Awaaz live TV. The deployed news update polls every 30 seconds on weekdays 08:30-16:00 IST and 60 seconds otherwise; publisher delays apply. It adds NSE feeds, attention assessments and an optional quota-limited Marketaux Free adapter. See [detailed Telegram messages and deployment checks](docs/TELEGRAM_NEWS_UPDATE_20261103.md). The independent cloud [Telegram news bot](docs/NEWS_TELEGRAM.md) monitors new headlines while the dashboard is closed, with its own delivery audit.
+  The deployed [NSE market-context panel and briefings](docs/MARKET_CONTEXT.md)
+  add dated EOD breadth, VIX, index performance and available sector rankings.
+  The same news bot sends weekday morning context at 08:45 IST and closing
+  context after same-day EOD publication, with persistent duplicate prevention.
 - **Options:** nearest-ATM strikes, positioning changes and optional Greeks. Phone layouts use call/put cards. Nearby-contract comparison and bought-option risk scenarios show per-unit amounts and contract-matched hypothetical lot totals. The expiry explorer compares exact strikes across selected and monitored expiries without changing monitoring; see [validation and limits](docs/OPTIONS_EXPIRY_LOTS.md).
 - **History:** seven completed sessions, with expandable option details on phones.
 - **Alerts:** unread events, index/condition filters, local read status, sound test and delivery status. Open performance review for daily/weekly archive diagnostics; see [recording and limits](docs/ALERT_AUDIT.md) and the [historical OHLC review](docs/ALERT_RETROSPECTIVE_OHLC_20261002.md).
+  Telegram's [beginner-friendly index alerts](docs/TELEGRAM_INDEX_LAYOUT.md)
+  lead with status, reason and next step, then labelled nearby levels. One
+  expandable panel holds technical detail; chart/options/help buttons open the
+  matching index and a plain-language guide.
 - **Paper Trading (More):** browser-local offline JSON report viewer, with provenance warnings and closed-trade/replay account summaries. No strategy execution or broker connection.
 - **Learn:** a short reading workflow and expandable indicator/market-structure explanations. Experimental concepts are labelled separately from available calculations.
 

@@ -13,6 +13,7 @@ from app.services.reference_levels import ReferenceLevels
 from app.services.news import NewsService
 from app.services.news_notifications import NewsMonitor
 from app.services.contract_metadata import ContractMetadata
+from app.services.market_context import MarketContext
 
 
 def create_app(config: Settings = settings, provider=None):
@@ -24,9 +25,11 @@ def create_app(config: Settings = settings, provider=None):
             await store.open()
         app.state.dashboard = DashboardService(provider or get_provider(config), name, store)
         app.state.reference_levels = ReferenceLevels(app.state.dashboard.provider, config)
-        app.state.news = NewsService()
+        app.state.news = NewsService(config=config)
         app.state.news_notifications = NewsMonitor(app.state.news, config, bars=lambda: app.state.dashboard.news_bars)
         await app.state.news_notifications.start()
+        app.state.market_context = MarketContext(config)
+        await app.state.market_context.start()
         app.state.contract_metadata = ContractMetadata()
         app.state.dashboard.start_recorder()
         monitor = NotificationMonitor(app.state.dashboard, config) if config.notifications_enabled and name != "mock" else None
@@ -46,6 +49,7 @@ def create_app(config: Settings = settings, provider=None):
             if monitor:
                 await monitor.close()
             await app.state.reference_levels.close()
+            await app.state.market_context.close()
             await app.state.news_notifications.close()
             await app.state.news.close()
             await app.state.contract_metadata.close()

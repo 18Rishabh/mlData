@@ -77,8 +77,8 @@ class ImpactRules(unittest.TestCase):
         self.assertEqual(reaction(late,late,{})['status'],'outside_session')
 
     def test_poll_schedule_and_date_only_feed(self):
-        self.assertEqual(polling_seconds(NOW),60)
-        self.assertEqual(polling_seconds(NOW.replace(hour=18)),180)
+        self.assertEqual(polling_seconds(NOW),30)
+        self.assertEqual(polling_seconds(NOW.replace(hour=18)),60)
         xml=b'<rss><channel><item><title>Review of derivatives position limits</title><link>https://www.sebi.gov.in/notice</link><pubDate>13 Oct, 2026 +0530</pubDate></item></channel></rss>'
         row=parse_feed(xml,'SEBI Releases','Policy / regulation',NOW)[0]
         self.assertEqual(row['publication_precision'],'date_only')
@@ -175,5 +175,5 @@ class FeedReliability(unittest.IsolatedAsyncioTestCase):
                 result=await service.load()
             self.assertEqual(len(result['items']),1)
             self.assertFalse(result['items'][0].get('feed_stale',False))
-            self.assertEqual(result['refresh_seconds'],60)
+            self.assertEqual(result['refresh_seconds'],30)
         finally:await service.close()

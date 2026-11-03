@@ -1,4 +1,5 @@
 from pathlib import Path
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,6 +36,11 @@ class Settings(BaseSettings):
     notification_routine_minutes: int = 30
     notification_db_path: str = str(Path(__file__).resolve().parents[2] / "data" / "notifications.sqlite3")
     news_telegram_enabled: bool = False
+    nse_context_enabled: bool = False
+    nse_briefings_enabled: bool = False
+    nse_context_db_path: str = str(Path(__file__).resolve().parents[2] / 'data' / 'market_context.sqlite3')
+    marketaux_api_key: str = Field(default="", repr=False)
+    news_provider_db_path: str = str(Path(__file__).resolve().parents[2] / "data" / "news_provider.sqlite3")
     news_telegram_bot_token: str = ""
     news_telegram_chat_id: str = ""
     news_notification_db_path: str = str(Path(__file__).resolve().parents[2] / "data" / "news_notifications.sqlite3")
