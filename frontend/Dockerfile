@@ -1,6 +1,7 @@
-FROM node:22-alpine
+FROM node:24-alpine
 WORKDIR /app
-COPY package.json .
-RUN npm install
+RUN npm install --global pnpm@11.19.0
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY . .
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import json
-import threading
-import time
+import math
+import random
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -29,7 +29,7 @@ class LiveMarketState:
     interval_close: float | None
     interval_volume: float | None
     traded_volume: float | None
-    updated_at: datetime
+    updated_at: datetime | None
     market_status: str | None = None
 
 
@@ -38,9 +38,10 @@ class UpstoxMarketDataV3Client:
         self.access_token = access_token
         self.instrument_key = instrument_key
         self.mode = mode
-        self._lock = threading.Lock()
-        self._started = False
-        self._ready = threading.Event()
+        self._task: asyncio.Task | None = None
+        self._ready = asyncio.Event()
+        self.received_at: datetime | None = None
+        self._http = httpx.AsyncClient(timeout=12)
         self._latest: LiveMarketState | None = None
         self._last_error: str | None = None
 
@@ -52,19 +53,32 @@ class UpstoxMarketDataV3Client:
         self.ensure_started()
         if self._latest is not None:
             return self._latest
-        await asyncio.to_thread(self._ready.wait, timeout)
+        try:
+            await asyncio.wait_for(self._ready.wait(), timeout)
+        except TimeoutError:
+            pass
         return self._latest
 
     def ensure_started(self) -> None:
-        with self._lock:
-            if self._started:
-                return
-            thread = threading.Thread(target=self._run_forever, daemon=True, name="upstox-market-data-v3")
-            thread.start()
-            self._started = True
+        if self._task is None or self._task.done():
+            self._task = asyncio.create_task(self._connection_loop())
 
-    def _run_forever(self) -> None:
-        asyncio.run(self._connection_loop())
+    async def close(self):
+        if self._task:
+            self._task.cancel()
+            await asyncio.gather(self._task, return_exceptions=True)
+        await self._http.aclose()
+
+    def _store_state(self, state: LiveMarketState):
+        if not math.isfinite(state.spot) or state.spot <= 0:
+            raise ValueError("Invalid streamed price")
+        if (self._latest and self._latest.updated_at and state.updated_at
+                and state.updated_at < self._latest.updated_at):
+            return
+        self._latest = state
+        self.received_at = datetime.now(timezone.utc)
+        self._last_error = None
+        self._ready.set()
 
     async def _connection_loop(self) -> None:
         backoff = 1.0
@@ -72,35 +86,30 @@ class UpstoxMarketDataV3Client:
             try:
                 authorized_uri = await self._fetch_authorized_uri()
                 await self._consume_feed(authorized_uri)
+                self._last_error = "Upstox stream disconnected"
                 backoff = 1.0
             except Exception as exc:
-                self._last_error = str(exc)
-                await asyncio.sleep(backoff)
-                backoff = min(backoff * 2, 15.0)
+                # Exception URLs can contain the feed authorization token.
+                self._last_error = f"Upstox stream unavailable ({type(exc).__name__})"
+            await asyncio.sleep(backoff + random.uniform(0, 0.5))
+            backoff = min(backoff * 2, 15.0)
 
     async def _fetch_authorized_uri(self) -> str:
         headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Accept": "application/json",
         }
-        async with httpx.AsyncClient(timeout=15) as client:
-            for endpoint in (
-                "https://api.upstox.com/v3/feed/market-data-feed/authorize",
-                "https://api.upstox.com/v2/feed/market-data-feed/authorize",
-            ):
-                response = await client.get(endpoint, headers=headers)
-                if response.status_code == 404:
-                    continue
-                response.raise_for_status()
-                payload = response.json()
-                uri = payload.get("data", {}).get("authorized_redirect_uri")
-                if not uri:
-                    raise RuntimeError("Upstox authorize response did not include authorized_redirect_uri")
-                return uri
-        raise RuntimeError("Upstox Market Data Feed V3 authorize endpoint was not available")
+        response = await self._http.get(
+            "https://api.upstox.com/v3/feed/market-data-feed/authorize", headers=headers,
+        )
+        response.raise_for_status()
+        uri = response.json().get("data", {}).get("authorized_redirect_uri")
+        if not uri:
+            raise RuntimeError("Upstox authorize response did not include authorized_redirect_uri")
+        return uri
 
     async def _consume_feed(self, authorized_uri: str) -> None:
-        async with websockets.connect(authorized_uri, ping_interval=20, ping_timeout=20, max_size=None) as ws:
+        async with websockets.connect(authorized_uri, ping_interval=20, ping_timeout=20, max_size=2**20) as ws:
             request = {
                 "guid": str(uuid.uuid4()),
                 "method": "sub",
@@ -148,10 +157,9 @@ class UpstoxMarketDataV3Client:
                 interval_close=float(ltpc.ltp),
                 interval_volume=None,
                 traded_volume=None,
-                updated_at=self._ts_to_dt(payload.currentTs or ltpc.ltt),
+                updated_at=self._ts_to_dt(ltpc.ltt or payload.currentTs),
             )
-            self._latest = state
-            self._ready.set()
+            self._store_state(state)
             return
 
         if feed_kind == "firstLevelWithGreeks":
@@ -170,10 +178,9 @@ class UpstoxMarketDataV3Client:
                 interval_close=float(first.ltpc.ltp),
                 interval_volume=None,
                 traded_volume=float(first.vtt),
-                updated_at=self._ts_to_dt(payload.currentTs or first.ltpc.ltt),
+                updated_at=self._ts_to_dt(first.ltpc.ltt or payload.currentTs),
             )
-            self._latest = state
-            self._ready.set()
+            self._store_state(state)
             return
 
         if feed_kind != "fullFeed":
@@ -186,8 +193,7 @@ class UpstoxMarketDataV3Client:
             state = self._state_from_market_feed(feed.fullFeed.marketFF, payload.currentTs)
         else:
             return
-        self._latest = state
-        self._ready.set()
+        self._store_state(state)
 
     def _state_from_index_feed(self, full_feed: upstox_market_data_v3_pb2.IndexFullFeed, current_ts: int) -> LiveMarketState:
         ltpc = full_feed.ltpc
@@ -208,7 +214,7 @@ class UpstoxMarketDataV3Client:
             interval_close=float(intraday.close) if intraday else float(ltpc.ltp),
             interval_volume=float(intraday.vol) if intraday else None,
             traded_volume=None,
-            updated_at=self._ts_to_dt(current_ts or ltpc.ltt),
+            updated_at=self._ts_to_dt(ltpc.ltt or current_ts),
         )
 
     def _state_from_market_feed(self, full_feed: upstox_market_data_v3_pb2.MarketFullFeed, current_ts: int) -> LiveMarketState:
@@ -230,10 +236,10 @@ class UpstoxMarketDataV3Client:
             interval_close=float(intraday.close) if intraday else float(ltpc.ltp),
             interval_volume=float(intraday.vol) if intraday else None,
             traded_volume=float(full_feed.vtt),
-            updated_at=self._ts_to_dt(current_ts or ltpc.ltt),
+            updated_at=self._ts_to_dt(ltpc.ltt or current_ts),
         )
 
-    def _ts_to_dt(self, timestamp_ms: int) -> datetime:
+    def _ts_to_dt(self, timestamp_ms: int) -> datetime | None:
         if not timestamp_ms:
-            return datetime.now(timezone.utc)
+            return None
         return datetime.fromtimestamp(timestamp_ms / 1000, tz=timezone.utc)

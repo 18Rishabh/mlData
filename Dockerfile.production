@@ -1,0 +1,24 @@
+FROM node:24-alpine AS frontend
+WORKDIR /build
+RUN npm install --global pnpm@11.19.0
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY frontend/index.html frontend/vite.config.mjs ./
+COPY frontend/src ./src
+RUN pnpm build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /srv/backend
+COPY backend/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    && groupadd --gid 10001 desk \
+    && useradd --uid 10001 --gid desk --no-create-home desk \
+    && mkdir -p /srv/backend/data /srv/backend/secrets \
+    && chown desk:desk /srv/backend/data /srv/backend/secrets \
+    && chmod 700 /srv/backend/secrets
+COPY backend/app ./app
+COPY --from=frontend /build/dist /srv/frontend/dist
+USER 10001:10001
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

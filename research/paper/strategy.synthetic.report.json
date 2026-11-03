@@ -1,0 +1,117 @@
+{
+  "mode": "PAPER",
+  "data_kind": "SYNTHETIC",
+  "experiment": {
+    "mode": "PAPER",
+    "data_kind": "SYNTHETIC",
+    "symbol": "NIFTY",
+    "lots": 1,
+    "capital": "10000",
+    "max_entry_spend": "2000",
+    "daily_loss_limit": "100",
+    "sessions": {
+      "2026-09-22": [
+        "2026-09-22T03:45:00+00:00",
+        "2026-09-22T10:00:00+00:00"
+      ]
+    },
+    "fill_assumptions": {
+      "latency_ms": 0,
+      "max_age_ms": 5000,
+      "adverse_slippage": "0.05",
+      "fee_per_unit": "0.1"
+    },
+    "strategy_version": "opening-range-15m-two-closes-v1",
+    "entry_rule": "Two contiguous closed 1m bars outside first 15m range; one entry attempt per session.",
+    "exit_rule": "Closed bar returns inside range or at/after 15:15 IST; later valid book required.",
+    "contract_rule": "From supplied dated contracts: NIFTY long CE/PE; nearest expiry strictly after session date; closest strike to signal close, lower-strike tie.",
+    "cost_assumption": "Explicit per-unit fees and adverse slippage on entry and exit; not exchange-verified charges."
+  },
+  "closed_trades": 1,
+  "wins": 1,
+  "losses": 0,
+  "flat": 0,
+  "net_pnl": "97.00",
+  "ending_closed_equity": "10097.00",
+  "max_closed_trade_drawdown": "0",
+  "max_consecutive_losses": 0,
+  "win_rate_pct": 100.0,
+  "curve": [
+    {
+      "id": "opening-range-15m-two-closes-v1:2026-09-22T04:02:00.100000+00:00:BUY",
+      "closed_at": "2026-09-22T04:03:01+00:00",
+      "net_pnl": "97.00",
+      "closed_equity": "10097.00"
+    }
+  ],
+  "limitations": [
+    "Explicit supplied signal events replayed; strategy evidence and recorded provenance are not independently authenticated.",
+    "Partial exits grouped by position; open positions excluded from closed-trade metrics.",
+    "Minute snapshots cannot establish intraminute execution order or guaranteed fills.",
+    "No broker connection or live orders.",
+    "Opening-range research experiment; no verified profitability. Missing exit books leave positions open. Costs and calendar are supplied assumptions."
+  ],
+  "replay": {
+    "events": 4,
+    "results": [
+      {
+        "mode": "PAPER",
+        "status": "FILLED",
+        "quantity": 10,
+        "remaining": 0,
+        "price": "100.05",
+        "fee": "1.0",
+        "reason": "HYPOTHETICAL_TOP_OF_BOOK",
+        "remainder_policy": "CANCELLED_AFTER_SNAPSHOT"
+      },
+      {
+        "status": "FRESH",
+        "reason": null,
+        "as_of": "2026-09-22T04:02:01+00:00",
+        "unrealized_net": "-12.50",
+        "equity": "9987.50",
+        "combined_risk_pnl": "-12.50",
+        "baseline_equity": "10000",
+        "source_at": "2026-09-22T04:02:01+00:00"
+      },
+      {
+        "status": "FRESH",
+        "reason": null,
+        "as_of": "2026-09-22T04:02:59+00:00",
+        "unrealized_net": "97.50",
+        "equity": "10097.50",
+        "combined_risk_pnl": "97.50",
+        "baseline_equity": "10000",
+        "source_at": "2026-09-22T04:02:59+00:00"
+      },
+      {
+        "mode": "PAPER",
+        "status": "FILLED",
+        "quantity": 10,
+        "remaining": 0,
+        "price": "109.95",
+        "fee": "1.0",
+        "reason": "HYPOTHETICAL_TOP_OF_BOOK",
+        "remainder_policy": "CANCELLED_AFTER_SNAPSHOT"
+      }
+    ],
+    "cash": "10097.00",
+    "realized_pnl": "97.00",
+    "open_position": null,
+    "valuation": null,
+    "halted_days": [],
+    "daily_pnl": {
+      "day": "2026-09-22",
+      "as_of": "2026-09-22T04:03:01+00:00",
+      "baseline_equity": "10000",
+      "equity": "10097.00",
+      "net": "97.00"
+    },
+    "settlements": {}
+  },
+  "strategy_audit": {
+    "version": "opening-range-15m-two-closes-v1",
+    "records": 22,
+    "skipped": []
+  }
+}

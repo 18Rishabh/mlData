@@ -1,0 +1,148 @@
+{
+  "experiment": {
+    "mode": "PAPER",
+    "data_kind": "SYNTHETIC",
+    "capital": "10000",
+    "max_entry_spend": "2000",
+    "daily_loss_limit": "100",
+    "strategy_version": "synthetic-confirmation-fixture-v1",
+    "entry_rule": "Synthetic CONFIRMED event; not a market strategy",
+    "exit_rule": "Explicit synthetic exits",
+    "contract_rule": "Fixed synthetic contract; no automatic selection",
+    "cost_assumption": "Synthetic fee 0.1 per unit; zero adverse slippage",
+    "sessions": {
+      "2026-09-22": [
+        "2026-09-22T03:45:00+00:00",
+        "2026-09-22T10:00:00+00:00"
+      ]
+    },
+    "fill_assumptions": {
+      "latency_ms": 0,
+      "max_age_ms": 1000,
+      "adverse_slippage": "0",
+      "fee_per_unit": "0.1"
+    }
+  },
+  "events": [
+    {
+      "kind": "ORDER",
+      "at": "2026-09-22T04:00:01+00:00",
+      "submitted_at": "2026-09-22T04:00:01+00:00",
+      "evidence_available_at": "2026-09-22T04:00:01+00:00",
+      "intent": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "event_id": "event-1",
+        "strategy_version": "synthetic-confirmation-fixture-v1",
+        "action": "BUY",
+        "quantity": 20,
+        "limit_price": "99"
+      },
+      "quote": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "source_at": "2026-09-22T04:00:01+00:00",
+        "received_at": "2026-09-22T04:00:01+00:00",
+        "bid": "99",
+        "ask": "99",
+        "bid_quantity": 20,
+        "ask_quantity": 20
+      },
+      "contract": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "tick_size": "0.05",
+        "valid_from": "2026-09-22T03:00:00+00:00",
+        "valid_until": "2026-09-23T03:00:00+00:00"
+      }
+    },
+    {
+      "kind": "ORDER",
+      "at": "2026-09-22T04:00:02+00:00",
+      "submitted_at": "2026-09-22T04:00:02+00:00",
+      "evidence_available_at": "2026-09-22T04:00:02+00:00",
+      "intent": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "event_id": "event-2",
+        "strategy_version": "synthetic-confirmation-fixture-v1",
+        "action": "SELL",
+        "quantity": 10,
+        "limit_price": "110"
+      },
+      "quote": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "source_at": "2026-09-22T04:00:02+00:00",
+        "received_at": "2026-09-22T04:00:02+00:00",
+        "bid": "110",
+        "ask": "110",
+        "bid_quantity": 10,
+        "ask_quantity": 10
+      },
+      "contract": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "tick_size": "0.05",
+        "valid_from": "2026-09-22T03:00:00+00:00",
+        "valid_until": "2026-09-23T03:00:00+00:00"
+      }
+    },
+    {
+      "kind": "ORDER",
+      "at": "2026-09-22T04:00:03+00:00",
+      "submitted_at": "2026-09-22T04:00:03+00:00",
+      "evidence_available_at": "2026-09-22T04:00:03+00:00",
+      "intent": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "event_id": "event-3",
+        "strategy_version": "synthetic-confirmation-fixture-v1",
+        "action": "SELL",
+        "quantity": 10,
+        "limit_price": "111"
+      },
+      "quote": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "source_at": "2026-09-22T04:00:03+00:00",
+        "received_at": "2026-09-22T04:00:03+00:00",
+        "bid": "111",
+        "ask": "111",
+        "bid_quantity": 10,
+        "ask_quantity": 10
+      },
+      "contract": {
+        "security_id": "fake",
+        "symbol": "NIFTY",
+        "expiry": "2026-09-29",
+        "option_side": "CE",
+        "lot_size": 10,
+        "tick_size": "0.05",
+        "valid_from": "2026-09-22T03:00:00+00:00",
+        "valid_until": "2026-09-23T03:00:00+00:00"
+      }
+    }
+  ]
+}

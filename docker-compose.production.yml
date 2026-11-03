@@ -1,0 +1,44 @@
+name: index-desk
+services:
+  app:
+    image: index-desk:local
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    env_file:
+      - .env.production
+    environment:
+      APP_ENV: production
+      DHAN_TOKEN_STORE_PATH: /srv/backend/secrets/dhan-token.json
+      SNAPSHOT_DB_PATH: /srv/backend/data/history.sqlite3
+      NOTIFICATION_DB_PATH: /srv/backend/data/notifications.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - desk-data:/srv/backend/data
+      - desk-secrets:/srv/backend/secrets
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 700m
+    pids_limit: 128
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  desk-data:
+  desk-secrets:

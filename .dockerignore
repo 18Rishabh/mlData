@@ -1,0 +1,16 @@
+**
+!Dockerfile.production
+!backend/
+!backend/requirements.txt
+!backend/app/
+!backend/app/**/*.py
+!frontend/
+!frontend/package.json
+!frontend/pnpm-lock.yaml
+!frontend/index.html
+!frontend/vite.config.mjs
+!frontend/src/
+!frontend/src/**
+**/__pycache__
+**/*.pyc
+**/.env*

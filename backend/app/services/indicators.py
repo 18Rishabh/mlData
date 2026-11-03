@@ -1,36 +1,36 @@
-from __future__ import annotations
-import numpy as np
+"""Indicators return None until there is sufficient valid history."""
+import math
 
 
-def ema(values: list[float], period: int) -> float:
-    if not values:
-        return 0.0
+def ema(values: list[float], period: int) -> float | None:
+    if period < 1 or len(values) < period or not all(math.isfinite(v) for v in values):
+        return None
+    result = sum(values[:period]) / period
     alpha = 2 / (period + 1)
-    result = values[0]
-    for value in values[1:]:
-        result = alpha * value + (1 - alpha) * result
-    return round(float(result), 2)
+    for value in values[period:]:
+        result += alpha * (value - result)
+    return round(result, 2)
 
 
-def rsi(values: list[float], period: int = 14) -> float:
-    if len(values) <= period:
+def rsi(values: list[float], period: int = 14) -> float | None:
+    if period < 1 or len(values) <= period or not all(math.isfinite(v) for v in values):
+        return None
+    diffs = [right - left for left, right in zip(values, values[1:])]
+    gain = sum(max(diff, 0) for diff in diffs[:period]) / period
+    loss = sum(max(-diff, 0) for diff in diffs[:period]) / period
+    for diff in diffs[period:]:
+        gain = (gain * (period - 1) + max(diff, 0)) / period
+        loss = (loss * (period - 1) + max(-diff, 0)) / period
+    if gain == 0 and loss == 0:
         return 50.0
-    diff = np.diff(np.asarray(values, dtype=float))
-    gains = np.where(diff > 0, diff, 0.0)
-    losses = np.where(diff < 0, -diff, 0.0)
-    avg_gain = gains[-period:].mean()
-    avg_loss = losses[-period:].mean()
-    if avg_loss == 0:
-        return 100.0
-    rs = avg_gain / avg_loss
-    return round(float(100 - 100 / (1 + rs)), 2)
+    return 100.0 if loss == 0 else round(100 - 100 / (1 + gain / loss), 2)
 
 
-def vwap(highs: list[float], lows: list[float], closes: list[float], volumes: list[float]) -> float:
-    if not closes:
-        return 0.0
-    tp = (np.asarray(highs) + np.asarray(lows) + np.asarray(closes)) / 3
-    vol = np.asarray(volumes, dtype=float)
-    if vol.sum() == 0:
-        return round(float(closes[-1]), 2)
-    return round(float((tp * vol).sum() / vol.sum()), 2)
+def vwap(highs, lows, closes, volumes) -> float | None:
+    if not closes or not (len(highs) == len(lows) == len(closes) == len(volumes)):
+        return None
+    if any(v is None or not math.isfinite(v) for seq in (highs, lows, closes, volumes) for v in seq):
+        return None
+    if any(v < 0 for v in volumes) or sum(volumes) <= 0:
+        return None
+    return round(sum((h + l + c) / 3 * v for h, l, c, v in zip(highs, lows, closes, volumes)) / sum(volumes), 2)

@@ -1,57 +1,49 @@
-from __future__ import annotations
-from datetime import datetime, timezone
-import math, random
-from app.models.schemas import MarketSnapshot, OptionChainResponse, OptionRow
-from app.services.indicators import ema, rsi, vwap
+"""Deterministic five-second mock batches. Never used as a live-provider fallback."""
+import math
+import random
+from datetime import timedelta
+
+from app.models.schemas import Candle, Greeks, MarketInputs, OptionRow, Quote
+from app.services.market_data import build_chain, utcnow
 
 
 class MockMarketProvider:
-    def __init__(self):
-        self.base = 24980.0
+    def supported_symbols(self):
+        return ["NIFTY", "BANKNIFTY", "SENSEX"]
 
-    async def market_snapshot(self) -> MarketSnapshot:
-        closes = [self.base + math.sin(i / 4) * 22 + i * 0.9 for i in range(40)]
-        closes[-1] += random.uniform(-8, 8)
-        highs = [x + random.uniform(3, 10) for x in closes]
-        lows = [x - random.uniform(3, 10) for x in closes]
-        vols = [random.randint(8000, 25000) for _ in closes]
-        spot = round(closes[-1], 2)
-        vw = vwap(highs, lows, closes, vols)
-        e20 = ema(closes, 20)
-        r14 = rsi(closes, 14)
-        score = 0
-        score += 25 if spot > vw else -25
-        score += 20 if spot > e20 else -20
-        score += 10 if r14 > 55 else (-10 if r14 < 45 else 0)
-        regime = "BULLISH" if score >= 25 else "BEARISH" if score <= -25 else "NEUTRAL"
-        prev = 24950.0
-        return MarketSnapshot(
-            spot=spot, change=round(spot-prev,2), change_pct=round((spot-prev)/prev*100,2),
-            open=24960.0, high=round(max(highs),2), low=round(min(lows),2), prev_close=prev,
-            vwap=vw, ema20=e20, rsi14=r14, support=24900.0, resistance=25050.0,
-            regime=regime, score=score, updated_at=datetime.now(timezone.utc)
-        )
-
-    async def option_chain(self) -> OptionChainResponse:
-        snap = await self.market_snapshot()
-        atm = round(snap.spot / 50) * 50
-        rows = []
-        for strike in range(int(atm - 250), int(atm + 251), 50):
-            distance = abs(strike - snap.spot)
-            ce_oi = int(1_200_000 + max(0, 250-distance)*6200 + random.randint(-120000,120000))
-            pe_oi = int(1_250_000 + max(0, 250-distance)*5900 + random.randint(-120000,120000))
-            ce_prev = max(1, ce_oi-random.randint(-140000,180000))
-            pe_prev = max(1, pe_oi-random.randint(-140000,180000))
-            rows.append(OptionRow(
-                strike=float(strike), ce_ltp=round(max(4, snap.spot-strike)+70*math.exp(-distance/180),2),
-                ce_oi=ce_oi, ce_prev_oi=ce_prev, ce_oi_change=ce_oi-ce_prev, ce_volume=random.randint(50000,350000), ce_iv=round(random.uniform(11,18),2),
-                pe_ltp=round(max(4, strike-snap.spot)+70*math.exp(-distance/180),2),
-                pe_oi=pe_oi, pe_prev_oi=pe_prev, pe_oi_change=pe_oi-pe_prev, pe_volume=random.randint(50000,350000), pe_iv=round(random.uniform(11,18),2)
+    async def fetch(self, symbol):
+        if symbol not in self.supported_symbols():
+            raise ValueError("Unsupported index")
+        now = utcnow()
+        base, step = {"NIFTY": (24980.0, 50), "BANKNIFTY": (55320.0, 100), "SENSEX": (81200.0, 100)}[symbol]
+        rng = random.Random(f"{symbol}:{int(now.timestamp()) // 5}")
+        minute = now.replace(second=0, microsecond=0)
+        candles = []
+        for index in range(60):
+            close = base + math.sin(index / 5) * 20 + index * 0.9
+            candles.append(Candle(
+                time=minute - timedelta(minutes=60 - index), open=close - 1,
+                high=close + 5, low=close - 5, close=close, volume=None,
             ))
-        total_ce = sum(r.ce_oi for r in rows)
-        total_pe = sum(r.pe_oi for r in rows)
-        return OptionChainResponse(
-            expiry="MOCK-WEEKLY", spot=snap.spot, pcr=round(total_pe/total_ce,2),
-            max_call_oi_strike=max(rows,key=lambda r:r.ce_oi).strike,
-            max_put_oi_strike=max(rows,key=lambda r:r.pe_oi).strike, rows=rows
-        )
+        spot = round(candles[-1].close + rng.uniform(-2, 2), 2)
+        atm = round(spot / step) * step
+        rows = []
+        for strike in range(int(atm - 5 * step), int(atm + 5 * step + 1), step):
+            values = {}
+            for side, delta in (("ce", 0.5), ("pe", -0.5)):
+                oi = rng.randint(500000, 2500000)
+                prev = oi - rng.randint(-100000, 150000)
+                values.update({
+                    f"{side}_ltp": round(70 + abs(spot - strike) * 0.2, 2),
+                    f"{side}_oi": oi, f"{side}_prev_oi": prev, f"{side}_oi_change": oi - prev,
+                    f"{side}_volume": rng.randint(50000, 350000), f"{side}_iv": round(rng.uniform(11, 18), 2),
+                    f"{side}_greeks": Greeks(delta=delta, gamma=0.001, theta=-12, vega=10),
+                })
+            rows.append(OptionRow(strike=strike, **values))
+        chain = build_chain(symbol, "MOCK", spot, rows, now)
+        quote = Quote(spot=spot, prev_close=base-30, open=base, high=max(c.high for c in candles),
+                      low=min(c.low for c in candles), source_at=now, received_at=now)
+        return MarketInputs(quote=quote, chain=chain, candles=candles, simulated=True)
+
+    async def close(self):
+        pass
