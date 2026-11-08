@@ -3787,3 +3787,19 @@ Tests: backend/tests/test_chain_gex.py (13 tests: formula, sign-model negation, 
 multiplier/OI, PARTIAL, flip found for OI sign change, equal-OI flip at spot, route).
 Full offline suite: 586 tests OK.
 Not verified: OI units from Dhan, NSE sign convention, live data. No UI yet.
+
+## 2026-11-08 IST: Phase 3 slice 1, dated contract terms and cost model (LOCAL, not deployed)
+
+Phase 3 (options backtester) is started with its data model and cost model. The engine is not built yet.
+- backend/app/services/options_contract_terms.py: lot sizes, weekly expiry weekday and BANKNIFTY
+  monthly-only flag, each looked up by the date they apply to. Dates before the first documented
+  change return None; nothing is assumed for earlier periods. Values come from the build report
+  (secondary sources cited there) and are labelled as unverified against NSE/BSE circulars.
+- backend/app/services/options_costs.py: per-leg and round-trip cost (brokerage Rs20, exchange
+  NSE 0.03553% / BSE 0.0325%, SEBI, GST 18%, stamp on buys, STT on sells 0.10%->0.15% and exercise
+  STT 0.13%->0.15% from 1 Apr 2026). Matches the report's worked example (Rs100 premium, lot 65,
+  round trip about Rs63; computed Rs62.61). Rates are not yet checked against broker schedules.
+- Invalid or missing inputs return None.
+- Tests: backend/tests/test_options_contract_terms.py (11 tests, boundaries and invalid input).
+Still to do in Phase 3: spread model for fills, expiry-rollover rule, backtest engine on recorded
+data, walk-forward validation and holdout. Full offline suite: 597 tests OK.
