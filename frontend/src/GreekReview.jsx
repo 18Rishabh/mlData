@@ -1,8 +1,9 @@
 import React from 'react';
 import {formatPrice as fmt,formatTimestamp as stamp} from './presentation.mjs';
 const exact=v=>typeof v==='number'&&Number.isFinite(v)?Number(v.toFixed(6)).toString():'Unavailable';
-export default function GreekReview({review={}}){
- return <details><summary>Current Greeks &amp; IV impact</summary>
+export default function GreekReview({review={},label='Current Greeks & IV impact'}){
+ review=review||{};
+ return <details><summary>{label}</summary>
   {!review.contracts?.length?<p>Fresh Greeks and a matched IV comparison are unavailable.</p>:review.contracts.map(c=><article key={c.side}>
    <h4>{fmt(c.strike)} {c.side} / expiry {c.expiry}</h4><small>Snapshot received {stamp(c.received_at)}; per-contract update time unverified.</small>
    <p><b>IV {fmt(c.iv)}% / {c.iv_state}</b> / change {fmt(c.iv_change_pp)} percentage points.</p>

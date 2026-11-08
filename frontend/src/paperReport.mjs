@@ -1,4 +1,6 @@
+import {validateIndexStudy} from './indexStudy.mjs';
 export function validatePaperReport(data){
+ if(data?.mode==='INDEX_STUDY'||data?.schema==='index-study-report-v1')return validateIndexStudy(data);
  if(data?.mode!=='PAPER'||!['SYNTHETIC','RECORDED'].includes(data.data_kind)||!Array.isArray(data.curve)||data.curve.length>10000)throw new Error('Choose an offline PAPER report, not an input or broker file.');
  for(const key of ['net_pnl','ending_closed_equity','max_closed_trade_drawdown'])if(typeof data[key]!=='string'||!data[key].trim()||!Number.isFinite(Number(data[key])))throw new Error('Report contains invalid totals.');
  if(!Number.isInteger(data.closed_trades)||data.closed_trades!==data.curve.length)throw new Error('Report trade count does not match its records.');
