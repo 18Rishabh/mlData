@@ -3944,3 +3944,11 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   Gate result: PASS under the assumption that Mon to Fri are regular sessions.
 - Not verified: NSE holiday calendar; 28 Sep 2026 has no rows (a missed session or a holiday?); bid/ask null rate.
 - Roadmap 0.4 set to PASS, to confirm. Local backend/data/history.sqlite3 holds only 18 Sep (8 snapshots).
+
+## 2026-11-08 IST: holiday check for the exit gate window (docs only)
+
+- Equity holidays in 21 Sep to 12 Oct 2026, per a web search of several broker and exchange-calendar pages: 2 Oct
+  (Gandhi Jayanti, Fri) and 14 Sep and 20 Oct are outside or only edge the window. No holiday falls on 28 Sep.
+- So the copy has 14 weekdays with data, and 2 Oct is correctly absent. 28 Sep 2026 (Mon) is a trading day with no rows:
+  a recorder outage or a copy gap. The exit gate only sees days that have rows, so it cannot detect this.
+- Not verified against the NSE circular itself (web search only). The Phase 0 gate result stands with this caveat.
