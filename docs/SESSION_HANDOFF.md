@@ -3834,3 +3834,34 @@ Full offline suite: 611 tests OK.
   /api stubbed with backend-generated greeks/GEX for NIFTY): PASS at 1366, 390 and 320 px, no page overflow,
   one row per strike, flip shown after entering multiplier 75, no mutating requests, no page errors.
   Not yet: live-data check against a running backend with real Dhan chain.
+
+
+## 2026-11-08 IST: backlog committed (LOCAL, not deployed)
+
+Earlier uncommitted work is now in git, so HEAD matches the code that production runs:
+- c59517b backend services, routes, config, tests (chart and paper Telegram, options evidence/catalog/quotes,
+  equity research/audit/backtest/replay/paper, decision workspace, dashboard/provider changes).
+  Also removes the development PostgreSQL host-port publication from docker-compose.yml (earlier scan fix).
+- 876c809 frontend pages, guides and node/browser tests (frontend/dist not included).
+- a67f58b docs, research notes, project configuration and agent guidance.
+Not committed on purpose: audit/ (generated, 133 MB), reports/ (generated session reviews),
+options-cockpit-claude-kit/ (planning kit, not reviewed), frontend/dist/index.html (generated build).
+Verification: working tree 610 backend tests and 91 frontend node tests passed before commit;
+clean export of HEAD (backend + research) passes 610 tests and create_app.
+Not deployed. Production still runs the earlier release.
+
+## 2026-11-08 IST: HEAD deployed to production (DEPLOYED)
+
+Release: /opt/index-desk/releases/head-20261108T122441Z (manifest, backup and result.json inside).
+Source: committed HEAD at the time (after backlog commits c59517b, 876c809, a67f58b, and recorder_health 2c384da).
+- Backend: 16 files replaced or added (12 new modules, routes.py, main.py, config.py, history_store.py).
+  Production's other backend files differed from HEAD only in line endings, so they were not replaced.
+- Frontend: index.html replaced, 2 new immutable assets added; 47 older assets kept for browsers on the old page.
+- Service restarted once (MainPID 217832 -> 221291). Health ok, renewal owner and auto-renew enabled, no persistence pending.
+- Chart bot settings, paper bot, news and context workers verified after restart. Routes present: /api/v1/options/greeks,
+  /api/v1/options/gex, /api/v1/risk/assess. Served index returns 200 and matches the build.
+- Secrets and environment files: signatures unchanged. Data database inodes preserved.
+Behaviour change to note: history_store default is now retention_days=None (keep all chain snapshots).
+Production previously pruned chain snapshots older than 30 days. Disk at deploy time: 38 GB free, data 853 MB.
+Not verified on production: the options page in a real browser against live data, and live Dhan chain values
+through the new greeks/GEX routes. Those need a live-data check next.
