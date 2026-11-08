@@ -3030,3 +3030,26 @@ User requested analysis-first cleanup and tabular view of the dense expanded Tre
 Verified current official Telegram rich API tables/details support and entity-nesting limits. Cloud empty POST sendRichMessage with no chat/message returned400 recognised method; impossible to deliver. Combined-index alerts now use telegram_request -> sendRichMessage with rich_message.html, skip_entity_detection and existing reply markup. Other events stay sendMessage. Exact payload persisted before I/O, whitelisted acknowledgement metadata, no retry/fallback on uncertain outcomes. Rich budget30KB HTML/12000renderedUTF16, suppliedsample6378bytes/6tables. Plain legacy formatter remains for historical tooling with4000limit. Audit manifest includes new module.
 326backendtests pass, includingnewrichschema/HTML/tablewidth/missingzero/escape/duplicatecontract/legacytransport checks and real NotificationMonitor audit-before-send timeout test. No frontendasset changes/rebuild; prior85SSRcases retained. Offline .verification/index-tables-preview.html uses exact rich HTML, expandedforreview; advancedcollapse/expanded tested360/390/1366px no horizontal/tableoverflow. Nativephoneclient not observed. No synthetic alert sent.
 Backendonly4files deployed backup/opt/index-desk/releases/index-tables-20261103T193406Z. Guarded baseline from priorindexreleasezip plusHEADnotifications; existingenv/source/data invariants preserved. Healthok; news/contextworkersrunning; renewalownertrue/persistencefalse. Cloudofflinecheck versionindex-tables-v1/methodsendRichMessage/6tables/6378bytes/auditmanifest correct. Deployrunner .verification/deploy_index_tables_20261104.py parses only olddeployer CODEliteral to reuse reviewed preservation/rollback guards; never imports/executes previous deployer. Docs/TELEGRAM_INDEX_LAYOUT.md updated with latest transport/layout and priorrelease history retained. New eligible combined index messages use native tables; no actual phone receipt verified. Existing dirty work preserved, no commit.
+
+## Update 2026-11-08: Phase 7 risk score and Phase 0 daily report (local only)
+
+Local implementation, not deployed. No secrets, no runtime or database changes.
+
+- Added `backend/app/services/risk_score.py`: separate risk score, required move to
+  break even (half spread + round-trip cost + theta over the holding window, divided by
+  |delta|, first-order) against typical move (IV-implied, else ATR-scaled). Missing inputs
+  return INSUFFICIENT DATA with no score. Penalties: spread, theta, IV percentile, expiry-day
+  afternoon far-OTM, event window, strike distance in ATR. Optional lot flag
+  "Minimum lot exceeds risk budget". Not wired into any route or UI yet.
+- Added `backend/tests/test_risk_score.py` (9 tests, pass).
+- Added `backend/scripts/recorder_daily_report.py` (read-only): per-index snapshots,
+  distinct minutes, expiries, feed gaps over 150 s, longest gap, latest bid/ask null rate.
+  Run from backend/: `python -B -m scripts.recorder_daily_report [--day YYYY-MM-DD] [--json]`.
+  Reads the configured SNAPSHOT_DB_PATH; the local history.sqlite3 was last written
+  19 Sep, so it shows no recent days. The live recorder runs in the cloud.
+- Added `backend/tests/test_recorder_daily_report.py` (2 tests, pass).
+- Full offline suite: 548 tests OK.
+
+Not yet done: wiring the risk score into the options API/UI; Phase 0 Monday check on
+live cloud data (run the report there after the 9 Nov session); IV percentile and
+event-flag inputs are not yet sourced from live data.
