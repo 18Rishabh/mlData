@@ -3803,3 +3803,18 @@ Phase 3 (options backtester) is started with its data model and cost model. The 
 - Tests: backend/tests/test_options_contract_terms.py (11 tests, boundaries and invalid input).
 Still to do in Phase 3: spread model for fills, expiry-rollover rule, backtest engine on recorded
 data, walk-forward validation and holdout. Full offline suite: 597 tests OK.
+
+## 2026-11-08 IST: options build roadmap and Phase 3 slice 2 (LOCAL, not deployed)
+
+- Full remaining plan written to docs/OPTIONS_BUILD_ROADMAP.md with status (DONE/LOCAL/NEXT/BLOCKED/LATER)
+  and what unblocks each item. Blocked items need live data, time, credentials or owner approval.
+- backend/app/services/options_fills.py: quote fill (buy at ask, sell at bid, report rule), mid
+  reference, tick rounding against the trader (buy up, sell down). Modelled fill when only a mid is
+  known: default 2% half-spread with multipliers for far OTM (>10% moneyness, x2) and open/close
+  windows (x1.5). Multipliers are design assumptions, labelled "modelled". Missing or crossed quotes -> None.
+- backend/app/services/options_selection.py: expiry on or after the as-of date, rolling past
+  15:30 IST on expiry day; nearest strike to spot (ties to lower) with distance reported as drift.
+- Tests: backend/tests/test_options_fills_selection.py (14 tests).
+- Found: backend/app/services/recorder_health.py is untracked but imported by committed routes.py and
+  scripts/recorder_daily_report.py. Pending commit with its test, not yet committed.
+Full offline suite: 611 tests OK.
