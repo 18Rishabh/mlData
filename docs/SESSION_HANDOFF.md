@@ -3040,7 +3040,7 @@ Local implementation, not deployed. No secrets, no runtime or database changes.
   |delta|, first-order) against typical move (IV-implied, else ATR-scaled). Missing inputs
   return INSUFFICIENT DATA with no score. Penalties: spread, theta, IV percentile, expiry-day
   afternoon far-OTM, event window, strike distance in ATR. Optional lot flag
-  "Minimum lot exceeds risk budget". Not wired into any route or UI yet.
+  "Minimum lot exceeds risk budget". Exposed read-only at GET /api/v1/risk/assess (ad1fcb5); no UI yet.
 - Added `backend/tests/test_risk_score.py` (9 tests, pass).
 - Added `backend/scripts/recorder_daily_report.py` (read-only): per-index snapshots,
   distinct minutes, expiries, feed gaps over 150 s, longest gap, latest bid/ask null rate.
@@ -3050,6 +3050,6 @@ Local implementation, not deployed. No secrets, no runtime or database changes.
 - Added `backend/tests/test_recorder_daily_report.py` (2 tests, pass).
 - Full offline suite: 548 tests OK.
 
-Not yet done: wiring the risk score into the options API/UI; Phase 0 Monday check on
+Not yet done: wiring the risk score into the options UI; Phase 0 Monday check on
 live cloud data (run the report there after the 9 Nov session); IV percentile and
 event-flag inputs are not yet sourced from live data.
