@@ -58,7 +58,8 @@ def chain_dict(chain):
     rows = []
     for r in chain.rows:
         rows.append({"strike": r.strike, "ce_bid": r.ce_bid, "ce_ask": r.ce_ask,
-                     "pe_bid": r.pe_bid, "pe_ask": r.pe_ask})
+                     "pe_bid": r.pe_bid, "pe_ask": r.pe_ask,
+                     "ce_oi": getattr(r, "ce_oi", None), "pe_oi": getattr(r, "pe_oi", None)})
     return {"spot": chain.spot, "expiry": chain.expiry, "rows": rows}
 
 

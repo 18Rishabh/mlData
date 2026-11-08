@@ -3767,3 +3767,23 @@ no writes, no orders.
 Tests: backend/tests/test_chain_greeks.py (11 tests: recovered vol/forward, units, null-not-zero,
 crossed quote, no-forward, expired, bad input, route 404/200/422).
 Full offline suite: 573 tests OK. Not verified against live Dhan data; the UI does not use the route yet.
+
+## 2026-11-08 IST: GEX per strike and zero-gamma flip (LOCAL, not deployed)
+
+New backend/app/services/chain_gex.py, built on chain_greeks output.
+- GEX per leg = sign * gamma * OI * multiplier * S^2 * 0.01 (rupees per 1% spot move).
+- Sign convention is an explicit choice: calls_positive (common US convention) or calls_negative.
+  NSE dealer positioning is unverified, so both are exposed and labelled.
+- multiplier (shares per OI unit) is required and has no default: the provider does not populate
+  lot sizes or confirm OI units. Missing -> NO_MULTIPLIER, null.
+- Missing gamma or OI on a leg is excluded from totals and counted in legs_missing (status PARTIAL);
+  never treated as zero. A row's net is null if either leg is missing.
+- Zero-gamma flip: re-prices gamma on a +/-8% spot grid (0.5% steps), holding each strike's IV and
+  time, and interpolates the sign change nearest spot. None if no sign change in the grid.
+- Route: GET /api/v1/options/gex?symbol=NIFTY&multiplier=75&sign_model=calls_positive
+  (backend/app/api/chain_greek_routes.py). Read-only.
+- chain_dict now carries ce_oi/pe_oi (missing read as None).
+Tests: backend/tests/test_chain_gex.py (13 tests: formula, sign-model negation, null on missing
+multiplier/OI, PARTIAL, flip found for OI sign change, equal-OI flip at spot, route).
+Full offline suite: 586 tests OK.
+Not verified: OI units from Dhan, NSE sign convention, live data. No UI yet.
