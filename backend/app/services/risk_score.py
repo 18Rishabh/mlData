@@ -23,6 +23,10 @@ def _pos(value):
     return value is not None and math.isfinite(value) and value > 0
 
 
+def _nonneg(value):
+    return value is not None and math.isfinite(value) and value >= 0
+
+
 @dataclass(frozen=True)
 class RiskInputs:
     premium: float | None = None  # option price per unit (rupees)
@@ -50,11 +54,11 @@ def assess(inp: RiskInputs) -> dict:
         missing.append("option premium")
     if inp.delta is None or not (0 < inp.delta <= 1):
         missing.append("option delta (0 < |delta| <= 1)")
-    if inp.theta_per_hour is None or not math.isfinite(inp.theta_per_hour) or inp.theta_per_hour < 0:
+    if not _nonneg(inp.theta_per_hour):
         missing.append("theta per hour (non-negative magnitude)")
-    if inp.spread is None or inp.spread < 0:
+    if not _nonneg(inp.spread):
         missing.append("bid-ask spread")
-    if inp.round_trip_cost is None or inp.round_trip_cost < 0:
+    if not _nonneg(inp.round_trip_cost):
         missing.append("round-trip cost")
     if not _pos(inp.holding_minutes):
         missing.append("holding window")

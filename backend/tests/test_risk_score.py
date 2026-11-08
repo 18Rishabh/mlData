@@ -49,6 +49,14 @@ class RiskScoreTests(unittest.TestCase):
         self.assertEqual(result["status"], "INSUFFICIENT DATA")
         self.assertIsNone(result["required_move_points"])
 
+    def test_nan_inputs_are_missing_not_scored(self):
+        nan = float("nan")
+        self.assertEqual(assess(base(spread=nan))["status"], "INSUFFICIENT DATA")
+        self.assertEqual(assess(base(round_trip_cost=nan))["status"], "INSUFFICIENT DATA")
+        self.assertEqual(assess(base(theta_per_hour=nan))["status"], "INSUFFICIENT DATA")
+        self.assertEqual(assess(base(premium=nan))["status"], "INSUFFICIENT DATA")
+        self.assertEqual(assess(base(delta=nan))["status"], "INSUFFICIENT DATA")
+
     def test_zero_atr_is_not_treated_as_a_typical_move(self):
         result = assess(base(spot=None, iv_pct=None, atr_points=0.0))
         self.assertEqual(result["status"], "INSUFFICIENT DATA")

@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.core.config import ROOT_DIR
 from app.api.routes import router
+from app.api.risk_routes import router as risk_router
 from app.core.config import Settings, settings
 from app.services.dashboard import DashboardService
 from app.services.provider import get_provider, get_provider_name
@@ -61,6 +62,7 @@ def create_app(config: Settings = settings, provider=None):
         allow_credentials=False, allow_methods=["GET"], allow_headers=["*"],
     )
     app.include_router(router)
+    app.include_router(risk_router)
 
     frontend = ROOT_DIR / "frontend" / "dist"
     if frontend.is_dir():
