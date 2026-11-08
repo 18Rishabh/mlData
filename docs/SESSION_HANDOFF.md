@@ -3896,3 +3896,12 @@ Next: backtest engine (3.5) on recorded snapshots, then apply 3.6 to 3.8 to its 
 - Found and fixed during testing: lot_size returns a dict, not a number.
 Full offline suite: 654 tests OK.
 Next: real data run once the recorder has enough days; then apply 3.6-3.8 to the engine output.
+
+## 2026-11-08 IST: Phase 0 exit gate (LOCAL, not deployed)
+
+- backend/app/services/recorder_exit_gate.py: evaluates daily recorder reports against the Phase 0 exit
+  criteria (five clean regular sessions). A symbol is clean with at least 300 distinct minutes, no feed gap over
+  150 s and at least one snapshot; a day is clean when every symbol is. Non-regular days (set by the caller) do not
+  count. Missing gap fields are unknown, not clean. The bid/ask null rate per day is reported as not evaluated.
+- Tests: backend/tests/test_recorder_exit_gate.py (10 tests).
+The gate stays PENDING until five clean regular sessions exist; it cannot pass from synthetic data.

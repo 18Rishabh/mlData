@@ -14,7 +14,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 0.1 | Chain recorder writes every snapshot (bid/ask, OI) | DONE | options_evidence pilot, regular session only |
 | 0.2 | Recorder daily health report | DONE | recorder_daily_report.py, test_recorder_daily_report.py |
 | 0.3 | `recorder_health.py` committed | NEXT | Imported by committed code, but untracked. HEAD does not import cleanly on a fresh checkout. Commit with its test. |
-| 0.4 | Five clean regular-session health logs (Phase 0 exit gate) | BLOCKED | Needs market time. Run the daily report each session. |
+| 0.4 | Five clean regular-session health logs (Phase 0 exit gate) | LOCAL, uncommitted | recorder_exit_gate.py evaluates the daily report. Gate is PENDING until five clean regular sessions exist (needs market time). Null rate per day not yet measured. |
 | 0.5 | Dhan SENSEX coverage check | BLOCKED | Needs live Dhan access. |
 | 0.6 | Storage in DuckDB / Parquet (report's target) | LATER | Current store is SQLite. Migrate only after 0.4, since the data format matters for backtests. |
 
