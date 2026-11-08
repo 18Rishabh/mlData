@@ -16,7 +16,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 0.3 | `recorder_health.py` committed | NEXT | Imported by committed code, but untracked. HEAD does not import cleanly on a fresh checkout. Commit with its test. |
 | 0.4 | Five clean regular-session health logs (Phase 0 exit gate) | LOCAL, uncommitted | recorder_exit_gate.py evaluates the daily report. Gate is PENDING until five clean regular sessions exist (needs market time). Null rate per day not yet measured. |
 | 0.5 | Dhan SENSEX coverage check | BLOCKED | Needs live Dhan access. |
-| 0.6 | Storage in DuckDB / Parquet (report's target) | LATER | Current store is SQLite. Migrate only after 0.4, since the data format matters for backtests. |
+| 0.6 | Storage in DuckDB / Parquet (report's target) | LOCAL, uncommitted | recorder_parquet_export.py writes read-only daily Parquet partitions (nulls kept). SQLite stays the source of record; DuckDB not added. |
 
 ## Phase 1: options cockpit
 
@@ -47,7 +47,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | LOCAL, uncommitted | backtest_engine.py. Tested on a synthetic fixture only. Real results need recorded history (0.4). |
 | 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | LOCAL, uncommitted | options_exercise.py. Exercise net is a lower bound: settlement charges are not modelled (not in report). |
 | 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | LOCAL, uncommitted | validation_splits.py and deflated_sharpe.py. Applying them to real results needs 3.5. |
-| 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | LOCAL, uncommitted | validation_splits.py. Thin regimes flagged INSUFFICIENT. |
+| 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | LOCAL, uncommitted | validation_splits.py and validation_report.py (folds, holdout, regimes, DSR per run). Thin regimes flagged INSUFFICIENT. |
 
 ## Phase 4: positioning analytics
 
@@ -56,7 +56,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 4.1 | GEX per strike, sign model, zero-gamma flip | DONE | chain_gex.py, GET /api/v1/options/gex. Sign convention and OI units unverified. |
 | 4.2 | Confirm OI units and NSE sign convention | BLOCKED | Needs a source or a check against known NSE data. |
 | 4.3 | IV rank and skew from recorded IV history | LOCAL, uncommitted | iv_stats.py. Needs recorded daily IV history (min 20 values); skew offset is an assumption. |
-| 4.4 | Volume profile and TPO on the future | BLOCKED | Needs futures candles (see 1.3). |
+| 4.4 | Volume profile and TPO on the future | LOCAL, uncommitted | volume_profile.py (POC and value area; excludes candles without volume). TPO not built. Needs futures candles (see 1.3). |
 | 4.5 | Order-flow / footprint approximation (labelled approximate) | LATER | Report says it can only be approximated from depth snapshots; NSE-only. |
 
 ## Cross-cutting

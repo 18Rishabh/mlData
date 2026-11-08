@@ -3905,3 +3905,16 @@ Next: real data run once the recorder has enough days; then apply 3.6-3.8 to the
   count. Missing gap fields are unknown, not clean. The bid/ask null rate per day is reported as not evaluated.
 - Tests: backend/tests/test_recorder_exit_gate.py (10 tests).
 The gate stays PENDING until five clean regular sessions exist; it cannot pass from synthetic data.
+
+## 2026-11-08 IST: validation report, Parquet export, volume profile (LOCAL, not deployed)
+
+- backend/app/services/validation_report.py: joins engine trades with holdout, walk-forward folds, regime
+  counts and per-run deflated Sharpe. Holdout is labelled REPORT_ONLY and kept out of fold statistics.
+- backend/app/services/recorder_parquet_export.py: copies one IST day of recorder snapshots to partitioned
+  Parquet (underlying/date), zstd. Opens SQLite read-only. Missing values stay null.
+- backend/app/services/volume_profile.py: POC and 70% value area from candle volume; candles without volume
+  or with bad range are excluded and counted, never zero.
+- Tests: test_validation_report, test_recorder_parquet_export, test_volume_profile (19 tests).
+- Found and fixed: holdout status key was overwritten by window status; regime test assumed the wrong regime.
+Full offline suite: 683 tests OK.
+Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forward (needs futures quotes).
