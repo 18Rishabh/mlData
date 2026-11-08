@@ -6,6 +6,7 @@ import OptionLiquidity from './OptionLiquidity.jsx';
 import OptionExplorer from './OptionExplorer.jsx';
 import NiftyPlan from './NiftyPlan.jsx';
 import StrikeGuide from './StrikeGuide';
+import OptionsGreeksGex from './OptionsGreeksGex.jsx';
 function Options({options,research,guided,usable=false}){
  const [all,setAll]=useState(false),[greeks,setGreeks]=useState(false);
  const {rows,atm}=selectOptionRows(options,all);
@@ -15,6 +16,7 @@ function Options({options,research,guided,usable=false}){
  <div className="explainStrip"><span>Largest call OI at <b>{fmt(options.max_call_oi_strike,0)}</b></span><span>Largest put OI at <b>{fmt(options.max_put_oi_strike,0)}</b></span><span>Concentrations can shift; these levels are not guaranteed resistance or support.</span></div><OptionPositioning research={research}/>
  <OIDistribution key={`${options.symbol}-${options.expiry}`} options={options} usable={usable}/>
  <StrikeGuide key={`${options.symbol}-${options.expiry}`} options={options} usable={usable}/>
+ <OptionsGreeksGex key={`greeks-${options.symbol}-${options.expiry}`} symbol={options.symbol} expiry={options.expiry}/>
  <OptionLiquidity options={options} usable={usable}/>
  <OptionExplorer key={options.symbol} options={options} usable={usable}/>
  <section className="card"><div className="tableHeader"><div><h3>Option chain</h3><span className="muted">{rows.length} of {options.rows.length} strikes / nearest ATM {fmt(atm,0)}</span></div><div className="controls"><label><input type="checkbox" checked={all} onChange={e=>setAll(e.target.checked)}/> All strikes</label><label><input type="checkbox" checked={greeks} onChange={e=>setGreeks(e.target.checked)}/> Greeks</label></div></div>

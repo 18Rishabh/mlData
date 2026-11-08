@@ -43,6 +43,8 @@ try{
   ['/src/OptionWatch.jsx','default',{watch:{status:'UNAVAILABLE',signal:'WAIT',observations:{status:'UNAVAILABLE',reason:'Fresh same-session snapshots about five minutes apart are required.'}}},'Fresh same-session snapshots'],
   ['/src/OptionWatch.jsx','default',{watch:{status:'UNAVAILABLE',signal:'WAIT',observations:{status:'READY',from:'2026-09-30T04:00:00Z',to:'2026-09-30T04:05:00Z',seconds:300,expiry:'2026-10-06',contracts:[{strike:25000,side:'CE',oi_change:0,oi_pct:null,ltp_change:1,iv_change:-0.2}]}}},'IV change -0.20 percentage points'],
   ['/src/StrikeGuide.jsx','default',{options,usable:false},'Live interpretation paused'],
+  ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Greeks and gamma exposure'],
+  ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Enter the OI multiplier'],
   ['/src/MarketAssessment.jsx','default',{usable:false},'Broader market view paused'],
   ['/src/MarketAssessment.jsx','RecordedAssessment',{view:{status:'READY',direction:'UP',phase:'EARLY WATCH',bullish_score:50,bearish_score:20,coverage:70,confidence:'LOW',supporting:['<unsafe>'],opposing:[],missing:[]}},'Historical assessment, not the current market view.'],
   ['/src/PaperTrading.jsx','PaperReport',{report:paper},'SYNTHETIC TEST DATA'],

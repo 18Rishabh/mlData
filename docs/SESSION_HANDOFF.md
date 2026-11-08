@@ -3818,3 +3818,19 @@ data, walk-forward validation and holdout. Full offline suite: 597 tests OK.
 - Found: backend/app/services/recorder_health.py is untracked but imported by committed routes.py and
   scripts/recorder_daily_report.py. Pending commit with its test, not yet committed.
 Full offline suite: 611 tests OK.
+
+## 2026-11-08 IST: Options page greeks and GEX section (LOCAL, not built or browser-tested)
+
+- frontend/src/optionsGreeksPresentation.mjs: pure helpers (URLs with encoded params, multiplier parsing,
+  dash for missing values, rupee formatting, reason-code text). Tests in
+  frontend/tests/optionsGreeksPresentation.test.mjs (7 tests, not yet run).
+- frontend/src/OptionsGreeksGex.jsx: read-only section reading /api/v1/options/greeks and /api/v1/options/gex;
+  the OI multiplier is user-entered with no default; sign convention selectable; missing values as dash.
+- Mounted in frontend/src/Options.jsx before the liquidity section. Options.jsx also has earlier
+  uncommitted changes that are NOT part of this entry.
+- Verified locally: Node 26.13.0 installed via winget (project needs 22.13+). 91 frontend node tests pass
+  (7 new). Vite build passes (output to a temp folder; tracked frontend/dist not overwritten). Server-render
+  check: 165 cases pass (2 new for this section). Browser check (Chrome via playwright-core, dev server,
+  /api stubbed with backend-generated greeks/GEX for NIFTY): PASS at 1366, 390 and 320 px, no page overflow,
+  one row per strike, flip shown after entering multiplier 75, no mutating requests, no page errors.
+  Not yet: live-data check against a running backend with real Dhan chain.
