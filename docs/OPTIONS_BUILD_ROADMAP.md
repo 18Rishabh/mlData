@@ -46,7 +46,7 @@ production release `head-20261108T122441Z`; see docs/SESSION_HANDOFF.md.
 | 3.3 | Fill model (ask/bid, tick rounding, spread multipliers) | DONE | options_fills.py. Multipliers are assumptions; replace with recorder-measured spreads. |
 | 3.4 | Expiry rollover and ATM-relative strike selection | DONE | options_selection.py. |
 | 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | DONE | backtest_engine.py in 4fd04a6. Tested on a synthetic fixture only. Real results need recorded history (0.4). |
-| 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | DONE | options_exercise.py in 6ecfc12. Exercise net is a lower bound: settlement charges are not modelled (not in report). Not yet wired into the engine. |
+| 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | DONE | options_exercise.py in 6ecfc12. Exercise net is a lower bound: settlement charges are not modelled (not in report). Wired into backtest_engine as an opt-in annotation (`expiry_compare=True`, LOCAL, uncommitted): compares square-off with exercise for trades open on expiry day. P&L still assumes square-off; making exercise change P&L needs a decision on settlement charges. |
 | 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | DONE | validation_splits.py and deflated_sharpe.py in 6ecfc12. Applying them to real results needs 3.5 output on real data. |
 | 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | DONE | validation_report.py in c4c3875 (folds, holdout, regimes, DSR per run). Thin regimes flagged INSUFFICIENT. Synthetic tests only. |
 

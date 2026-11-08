@@ -11,7 +11,10 @@ Rules, fixed so that results are reproducible:
 - A position is closed after `exit_after_bars` bars, or at the square-off time, whichever comes
   first. The exit fills at the bid. If the square-off bar has no usable quote the trade is
   UNCLOSED and is excluded from P&L, never valued at zero.
-- One position at a time. Exercise is not modelled: positions are always squared off.
+- One position at a time. P&L always assumes the position is squared off. With
+  `expiry_compare=True`, a trade that is still open on its expiry day is also compared with
+  letting it exercise (options_exercise.compare_policies). That comparison is an annotation only:
+  it does not change P&L, and the exercise figure excludes settlement charges (lower bound).
 - Costs come from options_costs.round_trip_cost. A trade whose costs cannot be computed is
   excluded from P&L and labelled.
 
@@ -23,6 +26,7 @@ from datetime import time, timedelta, timezone
 
 from app.services.options_contract_terms import lot_size
 from app.services.options_costs import round_trip_cost
+from app.services.options_exercise import compare_policies
 from app.services.options_fills import fill_prices
 from app.services.options_selection import select_expiry, select_strike
 
@@ -93,7 +97,7 @@ def _exit(pos, snap):
 
 
 def run_backtest(snapshots, signal, underlying, lots=1, exit_after_bars=3,
-                 square_off=DEFAULT_SQUARE_OFF, exchange="NSE"):
+                 square_off=DEFAULT_SQUARE_OFF, exchange="NSE", expiry_compare=False):
     if not _valid_snapshots(snapshots) or not callable(signal):
         return None
     if type(lots) is not int or lots < 1 or type(exit_after_bars) is not int or exit_after_bars < 1:
@@ -115,7 +119,7 @@ def run_backtest(snapshots, signal, underlying, lots=1, exit_after_bars=3,
                         unclosed += 1
                         pos = None
                     continue
-                trades.append(_close(pos, snap, exit_fill, exchange))
+                trades.append(_close(pos, snap, exit_fill, exchange, expiry_compare))
                 pos = None
         if pos is None and pending is not None:
             if t.time() < square_off:
@@ -129,33 +133,55 @@ def run_backtest(snapshots, signal, underlying, lots=1, exit_after_bars=3,
                 pending = decision
     if pos is not None:
         unclosed += 1
-    return _report(trades, skipped, unclosed, underlying, lots, exit_after_bars, square_off)
+    return _report(trades, skipped, unclosed, underlying, lots, exit_after_bars, square_off,
+                   expiry_compare)
 
 
-def _close(pos, snap, exit_fill, exchange):
+def _exercise_compare(pos, snap, exit_fill, exchange, t_exit):
+    """Annotation: square-off versus exercise for a trade still open on its expiry day."""
+    if pos["expiry"] != t_exit.date().isoformat():
+        return None
+    spot, strike = snap.get("spot"), pos["strike"]
+    if type(spot) not in (int, float):
+        return None
+    intrinsic = max(spot - strike, 0.0) if pos["kind"] == "CE" else max(strike - spot, 0.0)
+    return compare_policies(intrinsic, exit_fill, pos["qty"], t_exit.date(), exchange)
+
+
+def _close(pos, snap, exit_fill, exchange, expiry_compare=False):
     t_exit = snap["time"].astimezone(IST)
     costs = round_trip_cost(pos["fill"], exit_fill, pos["qty"], pos["day"], t_exit.date(), exchange)
     gross = round((exit_fill - pos["fill"]) * pos["qty"], 2)
+    compare = _exercise_compare(pos, snap, exit_fill, exchange, t_exit) if expiry_compare else None
     base = {"side": pos["kind"], "strike": pos["strike"], "expiry": pos["expiry"],
             "entry_time": pos["time"].astimezone(IST).isoformat(), "exit_time": t_exit.isoformat(),
-            "qty": pos["qty"], "entry_fill": pos["fill"], "exit_fill": exit_fill, "gross": gross}
+            "qty": pos["qty"], "entry_fill": pos["fill"], "exit_fill": exit_fill, "gross": gross,
+            "exercise_compare": compare}
     if costs is None:
         return {**base, "status": "COST_UNAVAILABLE", "costs": None, "net": None}
     return {**base, "status": "CLOSED", "costs": round(costs, 2), "net": round(gross - costs, 2)}
 
 
-def _report(trades, skipped, unclosed, underlying, lots, exit_after_bars, square_off):
+def _report(trades, skipped, unclosed, underlying, lots, exit_after_bars, square_off,
+            expiry_compare=False):
     closed = [t for t in trades if t["status"] == "CLOSED"]
     nets = [t["net"] for t in closed]
     wins = sum(1 for n in nets if n > 0)
     summary = {"trades": len(closed), "net_pnl": round(sum(nets), 2) if closed else None,
                "wins": wins, "win_rate": round(wins / len(closed), 4) if closed else None,
                "max_drawdown": max_drawdown(nets) if closed else None}
+    compared = [t["exercise_compare"] for t in trades if t.get("exercise_compare")]
+    summary["expiry_compare"] = None if not expiry_compare else {
+        "compared": len(compared),
+        "exercise_better": sum(1 for c in compared if c["better"] == "EXERCISE"),
+        "square_off_better": sum(1 for c in compared if c["better"] == "SQUARE_OFF"),
+        "note": "Annotation only; P&L assumes square-off. Exercise excludes settlement charges.",
+    }
     return {"status": "OK" if trades else "NO_TRADES", "underlying": underlying, "lots": lots,
             "trades": trades, "summary": summary, "skipped": skipped, "unclosed": unclosed,
             "assumptions": {"signal_timing": "bar close, fill next bar",
                             "entry_fill": "ask (buy)", "exit_fill": "bid (sell)",
                             "exit_after_bars": exit_after_bars, "square_off": square_off.isoformat(),
                             "contract": "nearest expiry on/after trade day; nearest strike to spot at fill",
-                            "exercise": "not modelled; positions squared off",
+                            "exercise": "not modelled in P&L; expiry-day comparison only if enabled",
                             "pnl_excludes": "UNCLOSED and COST_UNAVAILABLE trades"}}

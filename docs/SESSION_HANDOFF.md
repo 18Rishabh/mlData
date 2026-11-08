@@ -3952,3 +3952,11 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - So the copy has 14 weekdays with data, and 2 Oct is correctly absent. 28 Sep 2026 (Mon) is a trading day with no rows:
   a recorder outage or a copy gap. The exit gate only sees days that have rows, so it cannot detect this.
 - Not verified against the NSE circular itself (web search only). The Phase 0 gate result stands with this caveat.
+
+## 2026-11-08 IST: exercise comparison wired into backtest engine (LOCAL, not committed)
+
+- backend/app/services/backtest_engine.py: `run_backtest(..., expiry_compare=False)`. When True, a trade still open
+  on its expiry day gets `exercise_compare` (square-off vs exercise, from options_exercise.compare_policies) and
+  the summary gets counts. Annotation only: P&L is unchanged. Default off, so existing results are unchanged.
+- Tests: 4 new cases in backend/tests/test_backtest_engine.py (ExpiryCompareTests). Backend suite: 696 tests OK.
+- Not done: exercise changing P&L (needs a decision on settlement charges, which the report does not give).

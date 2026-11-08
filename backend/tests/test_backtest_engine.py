@@ -126,6 +126,43 @@ class EngineTests(unittest.TestCase):
         self.assertIsNone(run_backtest(snaps, always("CE"), "NIFTY", exit_after_bars=0))
 
 
+def expiry_day_snaps(exit_spot):
+    """Enter on 6 May (expiry 7 May), exit on the expiry day at exit_spot."""
+    entry = build([22500] * 2, start=datetime(2026, 5, 6, 15, 0, tzinfo=IST))
+    exit_ = build([exit_spot] * 3, start=datetime(2026, 5, 7, 9, 20, tzinfo=IST))
+    return entry + exit_
+
+
+class ExpiryCompareTests(unittest.TestCase):
+    def test_default_off_reports_no_comparison(self):
+        out = run_backtest(expiry_day_snaps(22800), always("CE"), "NIFTY", exit_after_bars=1)
+        self.assertIsNone(out["summary"]["expiry_compare"])
+        self.assertIsNone(out["trades"][0]["exercise_compare"])
+
+    def test_comparison_on_expiry_day_is_annotation_only(self):
+        snaps = expiry_day_snaps(22800)
+        off = run_backtest(snaps, always("CE"), "NIFTY", exit_after_bars=1)
+        on = run_backtest(snaps, always("CE"), "NIFTY", exit_after_bars=1, expiry_compare=True)
+        self.assertEqual(off["trades"][0]["net"], on["trades"][0]["net"])   # P&L unchanged
+        cmp = on["trades"][0]["exercise_compare"]
+        self.assertIsNotNone(cmp)
+        self.assertTrue(cmp["exercise_is_lower_bound"])
+        self.assertEqual(on["summary"]["expiry_compare"]["compared"], 1)
+
+    def test_square_off_beats_exercise_when_time_value_remains(self):
+        # Premium is intrinsic + 10 in the fixture, so selling keeps time value that exercise loses.
+        out = run_backtest(expiry_day_snaps(22800), always("CE"), "NIFTY", exit_after_bars=1,
+                           expiry_compare=True)
+        self.assertEqual(out["trades"][0]["exercise_compare"]["better"], "SQUARE_OFF")
+        self.assertEqual(out["summary"]["expiry_compare"]["square_off_better"], 1)
+
+    def test_trade_not_open_on_expiry_day_is_not_compared(self):
+        out = run_backtest(build([22500] * 8), always("CE"), "NIFTY", exit_after_bars=2,
+                           expiry_compare=True)
+        self.assertIsNone(out["trades"][0]["exercise_compare"])
+        self.assertEqual(out["summary"]["expiry_compare"]["compared"], 0)
+
+
 class DrawdownTests(unittest.TestCase):
     def test_max_drawdown_is_largest_peak_to_trough_fall(self):
         # cumulative: 100, 50, -30, 0, -10 -> peak 100, trough -30 -> 130
