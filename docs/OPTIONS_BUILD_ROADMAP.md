@@ -44,7 +44,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 3.2 | Round-trip cost model (incl. STT change 1 Apr 2026) | DONE | options_costs.py. Matches report example (about Rs63). Verify rates against broker schedule. |
 | 3.3 | Fill model (ask/bid, tick rounding, spread multipliers) | DONE | options_fills.py. Multipliers are assumptions; replace with recorder-measured spreads. |
 | 3.4 | Expiry rollover and ATM-relative strike selection | DONE | options_selection.py. |
-| 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | LATER | Needs enough recorded history from 0.4. Build against a fixture first. |
+| 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | LOCAL, uncommitted | backtest_engine.py. Tested on a synthetic fixture only. Real results need recorded history (0.4). |
 | 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | LOCAL, uncommitted | options_exercise.py. Exercise net is a lower bound: settlement charges are not modelled (not in report). |
 | 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | LOCAL, uncommitted | validation_splits.py and deflated_sharpe.py. Applying them to real results needs 3.5. |
 | 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | LOCAL, uncommitted | validation_splits.py. Thin regimes flagged INSUFFICIENT. |

@@ -3882,3 +3882,17 @@ Built and tested in one batch (no backtest engine yet):
 Tests: test_options_exercise, test_validation_splits, test_deflated_sharpe, test_iv_stats (32 tests).
 Full offline suite: 642 tests OK.
 Next: backtest engine (3.5) on recorded snapshots, then apply 3.6 to 3.8 to its results.
+
+## 2026-11-08 IST: backtest engine (roadmap 3.5) (LOCAL, not deployed)
+
+- backend/app/services/backtest_engine.py: event-driven option backtest over recorded snapshots.
+  Signal on bar close with only past snapshots; entry fills next bar at the ask; exit after N bars or at the
+  15:20 square-off, at the bid; contract = nearest expiry on/after trade day and nearest strike to spot at fill;
+  size = lots x documented lot size (no lot size before 20 Nov 2024, so those days are skipped); costs from the
+  cost model. A missing entry quote is skipped; a missing square-off quote leaves the trade UNCLOSED and out of P&L.
+  Exercise not modelled (positions squared off). Engine signal is pluggable; no trading signal is chosen here.
+- Tests: backend/tests/test_backtest_engine.py (12 tests on a synthetic fixture: fill rules, costs, no look-ahead,
+  square-off, missing quotes, lot-size boundary, summary, invalid input, drawdown).
+- Found and fixed during testing: lot_size returns a dict, not a number.
+Full offline suite: 654 tests OK.
+Next: real data run once the recorder has enough days; then apply 3.6-3.8 to the engine output.
