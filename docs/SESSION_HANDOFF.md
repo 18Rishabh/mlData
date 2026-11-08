@@ -3731,3 +3731,23 @@ Local implementation, not deployed. No secrets, no runtime or database changes.
 Not yet done: wiring the risk score into the options UI; Phase 0 Monday check on
 live cloud data (run the report there after the 9 Nov session); IV percentile and
 event-flag inputs are not yet sourced from live data.
+
+## 2026-11-08 IST: build-report phased plan and Phase 1 Black-76 slice (LOCAL, not deployed)
+
+Source: docs/Indian options trading app build.md. Phased plan (repo status as of this entry):
+- Phase 0 recorder: partly built (options_evidence pilot, regular-session-only capture). Exit gate
+  open: five clean regular sessions with health log. Not complete.
+- Phase 1 cockpit: Black-76 pricing/greeks/IV module built (this entry). Still to do: wire
+  chain-level greeks to a forward (ATM synthetic future or put-call parity), read-only route, UI panel.
+- Phase 2 storage/feeds: Dhan integrated; Kite/Breeze fallback not built; SENSEX Dhan coverage unverified.
+- Phase 3 backtester: options backtester not built (equity backtester exists). Must include dated
+  STT (1 Apr 2026), lot-size history, NSE Tuesday / BSE Thursday expiries, BANKNIFTY monthly-only.
+- Phase 4 positioning: GEX not built. Use explicit sign-model choice and lot-based multiplier for NSE.
+
+Implemented:
+- backend/app/services/black76.py: pure Black-76 price, greeks (delta, gamma, vega per 1.00 vol,
+  calendar theta per year) and bisection implied vol. Returns None on missing/invalid input.
+- backend/tests/test_black76.py: 10 tests (known ATM value, put-call parity, finite-difference greeks,
+  IV round trip, invalid inputs return None).
+- Full offline suite: 562 tests OK (project venv, backend/.venv, unittest discover -s tests).
+- Not wired into any route or UI. No network, no deployment, no secrets or credentials touched.
