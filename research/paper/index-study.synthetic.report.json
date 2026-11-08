@@ -1,0 +1,90 @@
+{
+  "schema": "index-study-report-v1",
+  "mode": "INDEX_STUDY",
+  "symbol": "NIFTY",
+  "exchange": "NSE",
+  "data_kind": "SYNTHETIC",
+  "as_of": "2026-11-04T10:15:00+05:30",
+  "source": {
+    "name": "Fabricated unit-test candles",
+    "retrieved_at": "2026-11-04T10:15:00+05:30",
+    "availability_assumption": "BAR_END_ASSUMED"
+  },
+  "strategy_version": "index-orb-15m-two-closes-v1",
+  "rule": "First 15 completed 1m bars; first two consecutive closes strictly outside the same range boundary; one signal per supplied session.",
+  "session_coverage": {
+    "signal": 1
+  },
+  "excluded_unclosed_bars": 0,
+  "summary": {
+    "5": {
+      "coverage": {
+        "measured": 1
+      },
+      "measured": 1,
+      "median_directional_points": 0.0,
+      "median_favourable_points": 1.0,
+      "median_adverse_points": 1.0
+    },
+    "15": {
+      "coverage": {
+        "measured": 1
+      },
+      "measured": 1,
+      "median_directional_points": 0.0,
+      "median_favourable_points": 1.0,
+      "median_adverse_points": 1.0
+    },
+    "30": {
+      "coverage": {
+        "measured": 1
+      },
+      "measured": 1,
+      "median_directional_points": 0.0,
+      "median_favourable_points": 1.0,
+      "median_adverse_points": 1.0
+    }
+  },
+  "sessions": [
+    {
+      "date": "2026-11-04",
+      "status": "signal",
+      "reason": null,
+      "completed_bars": 60,
+      "expected_bars": 60,
+      "signal_at": "2026-11-04T09:32:00+05:30",
+      "direction": "UP",
+      "reference_close": 103.0,
+      "opening_high": 101.0,
+      "opening_low": 99.0,
+      "horizons": {
+        "5": {
+          "status": "measured",
+          "directional_points": 0.0,
+          "favourable_points": 1.0,
+          "adverse_points": 1.0
+        },
+        "15": {
+          "status": "measured",
+          "directional_points": 0.0,
+          "favourable_points": 1.0,
+          "adverse_points": 1.0
+        },
+        "30": {
+          "status": "measured",
+          "directional_points": 0.0,
+          "favourable_points": 1.0,
+          "adverse_points": 1.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Index-point observations only; no option returns, fills, account P&L or win probabilities.",
+    "Historical bars are assumed available at bar end; original live availability is unverified.",
+    "Session windows and source attribution are supplied, not exchange-calendar verified.",
+    "Excursions use later bar highs/lows; signal-bar extremes are excluded. Intrabar event order is unknown.",
+    "An offline research rule, distinct from production confirmation rules. No parameter optimization or out-of-sample validation."
+  ],
+  "input_sha256": "2a9ba2b098ede4c6760d3b54c4562d0211f744dd62a6610f0288eb14867f3bf4"
+}

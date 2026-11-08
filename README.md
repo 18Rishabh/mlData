@@ -12,6 +12,7 @@ and replay remain subsequent milestones.
 ## Dashboard navigation
 
 - **Overview:** guided market summary, price chart, timeframe comparison and conditional setups. Expand Technical details for daily pivots and MACD/Bollinger/Supertrend readings with explanations; optional chart overlays are off by default.
+  The deployed [clear chart workspace](docs/CLEAR_CHART_20261105.md) adds Clean/Levels/Custom presets, separate synchronized indicator panels and a candle inspector with grouped historical events. See that document for verification and deployment status.
 - **DEMA & support/resistance:** separate 5m/15m chart with DEMA10/20/50, optional EMA50/200,
   nearest previous-day/opening-range references and closed-candle crosses, failed breaks
   and wick tests. Telegram combines level observations with numeric references and
@@ -32,13 +33,29 @@ and replay remain subsequent milestones.
   lead with status, reason and next step, then labelled nearby levels. One
   expandable panel holds technical detail; chart/options/help buttons open the
   matching index and a plain-language guide.
-- **Paper Trading (More):** browser-local offline JSON report viewer, with provenance warnings and closed-trade/replay account summaries. No strategy execution or broker connection.
+- **Paper:** direct server paper monitor, also available from the prominent Server paper trading shortcut. Virtual cash/positions, sampled-fill assumptions, costs and replay evidence; a configured run can continue while the browser is closed. Opening the page does not start a run. See [automatic charts and paper access](docs/AUTOMATIC_CHARTS_PAPER_ACCESS_20261107.md).
+- **Offline reports (More):** browser-local JSON report viewer, with provenance warnings and closed-trade/replay account summaries. No strategy execution or broker connection.
+- **Stocks & paper (More):** independent NSE cash watchlist, explainable closed-bar research and evidence exports; a historical bar-study lab with chronological holdouts and cost sensitivity; persistent automatic paper simulation, decision replay and market-hours evidence. The [deployed stock lab workflow and qualification plan](docs/STOCK_LAB_RELEASE_20261105.md) explains the 09:15–15:15 pilot prefix and its earlier cutoff/exit rules. Explicit assumptions and controls are required; real order execution is absent.
+  The deployed [historical data-quality audit](docs/STOCK_DATA_AUDIT_20261105.md) separates candle gaps from annual-schedule holidays, flags identity/adjustment uncertainty and exports the evidence before a study.
 - **Learn:** a short reading workflow and expandable indicator/market-structure explanations. Experimental concepts are labelled separately from available calculations.
 
 Guided view is on by default. Desktop navigation becomes a bottom bar on phones.
 See [UI research and verification](docs/ui-redesign.md).
 
+The deployed [news and Stocks & paper usage guides](docs/USAGE_GUIDES_20261105.md) add expandable reading routines, practical setup instructions and shortcuts to the real controls on each page.
+
+The separate [Telegram paper monitor](docs/PAPER_TELEGRAM_BOT_20261107.md), **@PaprTedBot**, provides read-only private commands, virtual-trade/data notifications, account-chart images and a four-tab Paper Mini App. Owner-only Start pairing keeps it separate from the chart/news bots. It reads the existing paper account; opening it never starts a session or enables real orders.
+
+A [separate Telegram chart bot and interactive chart page](docs/TELEGRAM_CHART_BOT_20261106.md) are deployed. More → Chart alerts provides Clean/Levels/Full + DEMA views, zoom/pan, full screen, a next-level ladder and explanations. The new Telegram Mini App opens the actual chart inside Telegram, with candle-linked readings, zoom-linked range text and adjustable text size. Private Tailscale access remains required on the device. Photos include separate option OI/volume panels when timing is verified. [Automatic NIFTY delivery](docs/AUTOMATIC_CHARTS_PAPER_ACCESS_20261107.md) is enabled every 15 minutes in the regular-session window, plus qualifying completed-candle support/resistance crossings. Combined photo + Mini App buttons remain the preferred format. Completed-session reviews are explicitly labelled, with no order execution.
+
 ## Implemented
+
+The [CE/PE simulation lab and bounded evidence foundation](docs/OPTIONS_LAB_FOUNDATION_20261107.md) is deployed at `?view=ce-pe`, with premium-risk failure scenarios, interactive observation charts, NIFTY full-chain snapshots, and separate exact-quote cohorts for NIFTY, BANKNIFTY and SENSEX. A [controlled recording pilot and quality report](docs/OPTIONS_RECORDING_PILOT_20261107.md) is enabled through 16 November 2026, with regular-session gates and a 1.5 GiB quota. Exact-quote capture is sampled from existing dashboard refreshes, not continuous; market options paper/probabilities remain unavailable pending qualification.
+
+Start with the [CE/PE lab user guide](docs/CE_PE_LAB_USER_GUIDE.md): step-by-step use, 28 worked exercises/examples, verified default results, chart/journal interpretation, quality reports and troubleshooting.
+The guide is also [available inside the application](https://index-desk-oracle.tailacb64c.ts.net/?view=ce-pe-guide), including on phones. Choose **How to use this lab** in the CE/PE lab to read it while preserving the current exercise's inputs and result. Chapter search, example shortcuts, adjustable text and a full-guide download are included.
+
+The [exact-contract catalog stage](docs/OPTIONS_CONTRACT_CATALOG_20261107.md) adds dated public metadata observations, strict identity matching, observed lots and visible freshness. The [exact-contract quote extension](docs/EXACT_OPTION_QUOTES_20261107.md) adds a durable daily research cohort and bounded sampled REST observations through the shared broker client. Historical lot rules, tick-price units and book timestamps remain unverified; market-hours qualification is next.
 
 - FastAPI backend and responsive React/Vite dashboard.
 - Mock, Dhan REST, and Upstox REST + Market Data Feed V3 adapters.
@@ -103,6 +120,9 @@ The application uses local SQLite at `backend/data/history.sqlite3` for chain
 history, retained for 30 days. The backend bind mount preserves it across container
 recreation. `SNAPSHOT_DB_PATH` overrides the location; an empty value disables it.
 Redis/PostgreSQL are not yet used by the application. Run one backend worker.
+PostgreSQL is reachable only inside the Compose network; no database host port
+is published. Existing `pgdata` storage is retained. This configuration change
+takes effect only when that development stack is recreated.
 
 ## Run locally
 
