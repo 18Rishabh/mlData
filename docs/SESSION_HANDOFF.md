@@ -3865,3 +3865,20 @@ Behaviour change to note: history_store default is now retention_days=None (keep
 Production previously pruned chain snapshots older than 30 days. Disk at deploy time: 38 GB free, data 853 MB.
 Not verified on production: the options page in a real browser against live data, and live Dhan chain values
 through the new greeks/GEX routes. Those need a live-data check next.
+
+## 2026-11-08 IST: Phase 3 validation modules and Phase 4 IV statistics (LOCAL, not deployed)
+
+Built and tested in one batch (no backtest engine yet):
+- backend/app/services/options_exercise.py: square-off versus exercise at expiry. Exercise pays intrinsic
+  less exercise STT (0.13% before 1 Apr 2026, 0.15% after) and brokerage with GST. Settlement charges are NOT
+  modelled, so the exercise figure is a lower bound. Out-of-the-money expires worthless with no charges.
+- backend/app/services/validation_splits.py: holdout split; expanding walk-forward folds with purge and embargo
+  (calendar days); returns None when no fold can be trained; regime labels for Nov 2024, Sep 2025 and Apr 2026
+  cuts, thin regimes flagged INSUFFICIENT.
+- backend/app/services/deflated_sharpe.py: Bailey and Lopez de Prado deflated Sharpe. Needs the variance of
+  trial Sharpe ratios; without it the result is None.
+- backend/app/services/iv_stats.py: IV rank and percentile (min 20 history values) and symmetric-offset skew
+  (offset 3% is an assumption).
+Tests: test_options_exercise, test_validation_splits, test_deflated_sharpe, test_iv_stats (32 tests).
+Full offline suite: 642 tests OK.
+Next: backtest engine (3.5) on recorded snapshots, then apply 3.6 to 3.8 to its results.

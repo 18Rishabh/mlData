@@ -45,9 +45,9 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 3.3 | Fill model (ask/bid, tick rounding, spread multipliers) | DONE | options_fills.py. Multipliers are assumptions; replace with recorder-measured spreads. |
 | 3.4 | Expiry rollover and ATM-relative strike selection | DONE | options_selection.py. |
 | 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | LATER | Needs enough recorded history from 0.4. Build against a fixture first. |
-| 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | LATER | Needs 3.5. Exercise STT function exists in options_costs.py. |
-| 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | LATER | Needs 3.5. |
-| 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | LATER | Needs 3.5 and enough data on each side. |
+| 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | LOCAL, uncommitted | options_exercise.py. Exercise net is a lower bound: settlement charges are not modelled (not in report). |
+| 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | LOCAL, uncommitted | validation_splits.py and deflated_sharpe.py. Applying them to real results needs 3.5. |
+| 3.8 | Regime splits (Nov 2024, Sep 2025, Apr 2026) | LOCAL, uncommitted | validation_splits.py. Thin regimes flagged INSUFFICIENT. |
 
 ## Phase 4: positioning analytics
 
@@ -55,7 +55,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 |---|---|---|---|
 | 4.1 | GEX per strike, sign model, zero-gamma flip | DONE | chain_gex.py, GET /api/v1/options/gex. Sign convention and OI units unverified. |
 | 4.2 | Confirm OI units and NSE sign convention | BLOCKED | Needs a source or a check against known NSE data. |
-| 4.3 | IV rank and skew from recorded IV history | LATER | Needs history from 0.4. |
+| 4.3 | IV rank and skew from recorded IV history | LOCAL, uncommitted | iv_stats.py. Needs recorded daily IV history (min 20 values); skew offset is an assumption. |
 | 4.4 | Volume profile and TPO on the future | BLOCKED | Needs futures candles (see 1.3). |
 | 4.5 | Order-flow / footprint approximation (labelled approximate) | LATER | Report says it can only be approximated from depth snapshots; NSE-only. |
 
