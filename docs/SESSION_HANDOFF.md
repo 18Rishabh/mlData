@@ -3926,3 +3926,13 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   4fd04a6 (3.5), 6ecfc12 (3.6, 3.7, 4.3). Statuses updated to match git. 0.4 is now BLOCKED on market time.
 - No item is NEXT. Remaining work needs market time, live Dhan access, futures data, credentials or your decision.
 - No code changed. Not deployed. Not committed in this entry.
+
+## 2026-11-08 IST: Phase 4 pass (LOCAL, not committed or deployed)
+
+- backend/app/services/tpo_profile.py: market profile (30-minute letter brackets per price bin, POC, 70% value
+  area, initial balance). Bad or out-of-session bars are excluded and counted. Tests: backend/tests/test_tpo_profile.py (9).
+- Roadmap 4.4 now DONE as a module; running it on the future still needs futures candles (1.3).
+- Roadmap 4.2 PARTIAL: NSE option-chain page says OI is shown in contracts. Bhavcopy unit not verified. No
+  India-validated GEX sign convention found; the sign stays a user decision.
+- Phase 4 is NOT complete: 4.5 (order-flow approximation) is LATER and needs depth snapshots, which the recorder does not store.
+- Backend suite: 692 tests OK (project venv, backend/.venv, unittest discover -s tests).

@@ -55,9 +55,9 @@ production release `head-20261108T122441Z`; see docs/SESSION_HANDOFF.md.
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 4.1 | GEX per strike, sign model, zero-gamma flip | DONE | chain_gex.py, GET /api/v1/options/gex. Sign convention and OI units unverified. |
-| 4.2 | Confirm OI units and NSE sign convention | BLOCKED | Needs a source or a check against known NSE data. |
+| 4.2 | Confirm OI units and NSE sign convention | PARTIAL, BLOCKED for sign | OI units: NSE's option-chain page states volume and OI are shown in contracts (https://www.nseindia.com/products-services/equity-derivatives-nifty50). The multiplier stays a user input (lot size if contracts). Bhavcopy OI unit NOT verified; one old third-party snippet implies notional value. Sign convention: no India-validated source found (search 2026-11-08); it stays a user decision. |
 | 4.3 | IV rank and skew from recorded IV history | DONE | iv_stats.py in 6ecfc12. Needs recorded daily IV history at run time (min 20 values); skew offset is an assumption. |
-| 4.4 | Volume profile and TPO on the future | BLOCKED (partial) | Volume profile (POC, value area) DONE in c4c3875. TPO not built; needs futures candles (see 1.3). |
+| 4.4 | Volume profile and TPO on the future | DONE (module); input BLOCKED | volume_profile.py (c4c3875) and tpo_profile.py (LOCAL, uncommitted: letter brackets, POC, value area, initial balance). Both tested on synthetic candles only. Running them on the future needs futures candles (see 1.3). |
 | 4.5 | Order-flow / footprint approximation (labelled approximate) | LATER | Report says it can only be approximated from depth snapshots; NSE-only. |
 
 ## Cross-cutting
