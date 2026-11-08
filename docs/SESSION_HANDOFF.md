@@ -3918,3 +3918,11 @@ The gate stays PENDING until five clean regular sessions exist; it cannot pass f
 - Found and fixed: holdout status key was overwritten by window status; regime test assumed the wrong regime.
 Full offline suite: 683 tests OK.
 Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forward (needs futures quotes).
+
+## 2026-11-08 IST: roadmap status corrected (docs only)
+
+- docs/OPTIONS_BUILD_ROADMAP.md still labelled 0.3, 0.4, 0.6, 3.5 to 3.8 and 4.3 as LOCAL or uncommitted.
+  Those are committed: 2c384da (0.3), 389ca29 (0.4 gate code), c4c3875 (0.6, 3.8, 4.4 volume profile),
+  4fd04a6 (3.5), 6ecfc12 (3.6, 3.7, 4.3). Statuses updated to match git. 0.4 is now BLOCKED on market time.
+- No item is NEXT. Remaining work needs market time, live Dhan access, futures data, credentials or your decision.
+- No code changed. Not deployed. Not committed in this entry.
