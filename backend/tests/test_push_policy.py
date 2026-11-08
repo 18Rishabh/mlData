@@ -14,7 +14,8 @@ class PushPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'audit.db'
             monitor=NotificationMonitor(None,SimpleNamespace(notification_db_path=str(path)))
-            now=datetime.now(timezone.utc)
+            # Keep this intraday policy fixture away from the IST date boundary.
+            now=datetime(2026, 11, 9, 5, 0, tzinfo=timezone.utc)
             event=dict(id='a',symbol='NIFTY',kind='SETUP CONFIRMED',key='level-a',created_at=now.isoformat(),setup={'trigger':100,'invalidation':90})
             with closing(sqlite3.connect(path)) as db, db:
                 db.execute('CREATE TABLE notifications(id TEXT,created REAL,payload TEXT)')

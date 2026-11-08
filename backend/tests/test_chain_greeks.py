@@ -113,12 +113,16 @@ class ChainGreekRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_known_symbol_returns_read_only_analytics(self):
-        response = self.client.get("/api/v1/options/greeks", params={"symbol": "nifty", "rate": 0.065})
+        from unittest import mock
+        with mock.patch("app.api.chain_greek_routes.datetime") as dt:
+            dt.now.return_value = NOW
+            response = self.client.get("/api/v1/options/greeks", params={"symbol": "nifty", "rate": 0.065})
         self.assertEqual(response.status_code, 200)
         body = response.json()
-        self.assertIn("rows", body)
-        self.assertIn("rate_assumed", body)
-        self.assertIn(body["status"], ("READY", "UNAVAILABLE"))
+        self.assertEqual(body["status"], "READY")
+        self.assertEqual(body["rate_assumed"], 0.065)
+        self.assertIsNotNone(body["forward"])
+        self.assertGreater(len(body["rows"]), 0)
 
     def test_rate_out_of_range_is_rejected(self):
         response = self.client.get("/api/v1/options/greeks", params={"symbol": "NIFTY", "rate": 9})

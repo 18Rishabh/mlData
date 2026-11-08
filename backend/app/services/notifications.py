@@ -446,6 +446,10 @@ class NotificationMonitor:
                             event['provenance']={'provider':snapshot.provider,'snapshot_id':snapshot.snapshot_id,
                                 'captured_at':checked.isoformat(),'quality':snapshot.quality.model_dump(mode='json'),
                                 'frames':[f.model_dump(mode='json') for f in snapshot.research.frames]}
+                            decision = getattr(snapshot.research, 'options_decision', {})
+                            event['provenance']['options_decision'] = {
+                                key: decision.get(key) for key in
+                                ('schema', 'decision_id', 'state', 'action', 'eligible', 'reason_codes')}
                             if await self.save(event):
                                 await self.deliver(event)
                             else:

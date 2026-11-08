@@ -183,6 +183,7 @@ class Scenario(Model):
 
 class ResearchView(Model):
     buying_watch: dict = Field(default_factory=dict)
+    options_decision: dict = Field(default_factory=dict)
     level_watch: dict = Field(default_factory=dict)
     market_view: dict = Field(default_factory=dict)
     broader_frames: list[TrendFrame] = Field(default_factory=list)

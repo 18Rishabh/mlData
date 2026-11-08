@@ -88,13 +88,6 @@ class GexTests(unittest.TestCase):
         out = gex_profile(chain(ce_oi=1000, pe_oi=3000), NOW, rate=RATE, multiplier=75)
         self.assertIsNone(out["zero_gamma_flip"])
 
-    def test_zero_gamma_flip_is_inside_sweep_or_none(self):
-        out = gex_profile(chain(ce_oi=1000, pe_oi=3000), NOW, rate=RATE, multiplier=75)
-        flip = out["zero_gamma_flip"]
-        if flip is not None:
-            self.assertGreaterEqual(flip, SPOT * 0.92 - 1e-6)
-            self.assertLessEqual(flip, SPOT * 1.08 + 1e-6)
-
     def test_unknown_sign_model_raises(self):
         with self.assertRaises(ValueError):
             gex_profile(chain(), NOW, rate=RATE, multiplier=75, sign_model="bogus")
@@ -134,12 +127,16 @@ class GexRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
 
     def test_with_multiplier_returns_profile(self):
-        response = self.client.get("/api/v1/options/gex",
-                                   params={"symbol": "NIFTY", "multiplier": 75})
+        from unittest import mock
+        with mock.patch("app.api.chain_greek_routes.datetime") as dt:
+            dt.now.return_value = NOW
+            response = self.client.get("/api/v1/options/gex",
+                                       params={"symbol": "NIFTY", "multiplier": 75})
         body = response.json()
         self.assertEqual(response.status_code, 200)
-        self.assertIn(body["status"], ("READY", "PARTIAL"))
+        self.assertEqual(body["status"], "READY")
         self.assertIsNotNone(body["total_gex"])
+        self.assertIsNotNone(body["zero_gamma_flip"])
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ class DashboardService:
         self.last_refresh_ms: float | None = None
         self.last_success_at = None
         self.news_bars = {}
+        self.options_evidence = None
 
     async def _refresh(self, symbol):
         started = time.perf_counter()
@@ -34,10 +35,22 @@ class DashboardService:
             async with asyncio.timeout(25):
                 inputs = await self.provider.fetch(symbol)
         except TimeoutError:
+            if self.options_evidence and symbol == 'NIFTY':
+                self.options_evidence.failure()
             raise ProviderError("Dashboard refresh exceeded its time budget", status_code=504) from None
+        except Exception:
+            if self.options_evidence and symbol == 'NIFTY':
+                self.options_evidence.failure()
+            raise
         self.refresh_count += 1
         self.last_refresh_ms = round((time.perf_counter() - started) * 1000, 2)
         self.last_success_at = utcnow()
+        if self.options_evidence:
+            # Optional bounded, non-blocking sink. It never initiates a source request.
+            try:
+                self.options_evidence.observe(inputs, self.provider_name, self.last_success_at)
+            except Exception:
+                self.options_evidence.failure()
         if not inputs.simulated and self.provider_name != 'mock':
             today = self.last_success_at.astimezone(IST).date()
             self.news_bars[symbol] = [bar for bar in inputs.candles if bar.time.astimezone(IST).date() == today]
@@ -105,6 +118,10 @@ class DashboardService:
             research.scenarios = []
         if self.recording_error:
             research.notes.append(self.recording_error)
+        from app.services.decision_workspace import build_decision
+        research.options_decision = build_decision(
+            symbol=symbol, source_symbol=inputs.chain.symbol, provider=self.provider_name, snapshot_id=revision,
+            quality=quality, view=research.market_view, watch=research.buying_watch, now=utcnow())
         return DashboardResponse(
             snapshot_id=revision, provider=self.provider_name, generated_at=created_at,
             market=market, options=inputs.chain, quality=quality,
