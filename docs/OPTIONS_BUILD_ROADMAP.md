@@ -25,7 +25,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 | 1.1 | Black-76 price, greeks, IV module | DONE | black76.py, 10 tests |
 | 1.2 | Chain greeks (put-call parity forward, per-strike IV) | DONE | chain_greeks.py, GET /api/v1/options/greeks |
 | 1.3 | Forward from ATM synthetic future instead of parity | BLOCKED | Needs futures quotes from the feed. Confirm the Dhan futures payload first. |
-| 1.4 | UI panel for greeks and GEX (beginner-friendly, mobile) | NEXT | Needs the frontend changes. Build against the two read-only routes. |
+| 1.4 | UI panel for greeks and GEX on the Options page (beginner-friendly, mobile) | DONE | OptionsGreeksGex.jsx, commit 6ef5fa8. Browser-checked at 1366/390/320 px with stubbed data. Not yet checked against live data. |
 | 1.5 | Live check of greeks against Dhan quotes | BLOCKED | Needs live market data. |
 
 ## Phase 2: data feeds
@@ -42,8 +42,8 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 |---|---|---|---|
 | 3.1 | Dated lot sizes, expiry weekday, BANKNIFTY monthly-only | DONE | options_contract_terms.py. Values are from the report; verify against NSE/BSE circulars. |
 | 3.2 | Round-trip cost model (incl. STT change 1 Apr 2026) | DONE | options_costs.py. Matches report example (about Rs63). Verify rates against broker schedule. |
-| 3.3 | Fill model (ask/bid, tick rounding, spread multipliers) | LOCAL, uncommitted | options_fills.py. Multipliers are assumptions; replace with recorder-measured spreads. |
-| 3.4 | Expiry rollover and ATM-relative strike selection | LOCAL, uncommitted | options_selection.py. |
+| 3.3 | Fill model (ask/bid, tick rounding, spread multipliers) | DONE | options_fills.py. Multipliers are assumptions; replace with recorder-measured spreads. |
+| 3.4 | Expiry rollover and ATM-relative strike selection | DONE | options_selection.py. |
 | 3.5 | Backtest engine on recorded snapshots (signal on bar close, fill on next bar) | LATER | Needs enough recorded history from 0.4. Build against a fixture first. |
 | 3.6 | Exercise policy (square off before 15:30 vs exercise, with exercise STT) | LATER | Needs 3.5. Exercise STT function exists in options_costs.py. |
 | 3.7 | Walk-forward folds with purge and embargo, untouched holdout, deflated Sharpe | LATER | Needs 3.5. |
@@ -71,7 +71,7 @@ or your approval), LATER (depends on a NEXT or BLOCKED item).
 
 ## What I will do next, in order
 
-1. Commit the uncommitted slices (3.3 fill model and 3.4 selection, with tests and handoff), and 0.3 `recorder_health.py` with its test.
-2. Build the UI panel (1.4) against the two read-only routes.
-3. Build the backtest engine (3.5) against a recorded-data fixture.
-4. Wait for the recorder to produce data, then run 0.4 and the holdout validation (3.7, 3.8).
+1. Commit `recorder_health.py` with its test (0.3). Committed code depends on it.
+2. Build the backtest engine (3.5) against a recorded-data fixture.
+3. Once the recorder has data: the Phase 0 exit check (0.4), then holdout validation (3.7, 3.8).
+4. Live checks when Dhan access is available: 1.5, 2.3, 4.2.
