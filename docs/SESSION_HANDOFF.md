@@ -3751,3 +3751,19 @@ Implemented:
   IV round trip, invalid inputs return None).
 - Full offline suite: 562 tests OK (project venv, backend/.venv, unittest discover -s tests).
 - Not wired into any route or UI. No network, no deployment, no secrets or credentials touched.
+
+## 2026-11-08 IST: chain-level Black-76 greeks endpoint (LOCAL, not deployed)
+
+Builds on the Black-76 module. New backend/app/services/chain_greeks.py computes per-strike IV and
+greeks from the existing option-chain snapshot (bid/ask mids only; last-traded prices are not used).
+- Forward from put-call parity (median over strikes within +/-3% of spot, at least 3 strikes); no
+  forward means no greeks, with reason NO_FORWARD.
+- Expiry = 15:30 IST on the expiry date; expired or past-close returns UNAVAILABLE (EXPIRED).
+- Risk-free rate is an explicit assumption (default 6.5%, not sourced); echoed in the output.
+- Missing or crossed quotes return null with a reason (NO_QUOTE, NO_IV), never zero.
+New read-only route: GET /api/v1/options/greeks?symbol=NIFTY&expiry=YYYY-MM-DD&rate=0.065
+(backend/app/api/chain_greek_routes.py, registered in main.py). Reads through the cached provider;
+no writes, no orders.
+Tests: backend/tests/test_chain_greeks.py (11 tests: recovered vol/forward, units, null-not-zero,
+crossed quote, no-forward, expired, bad input, route 404/200/422).
+Full offline suite: 573 tests OK. Not verified against live Dhan data; the UI does not use the route yet.

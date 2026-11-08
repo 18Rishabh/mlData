@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from app.core.config import ROOT_DIR
 from app.api.routes import router
 from app.api.risk_routes import router as risk_router
+from app.api.chain_greek_routes import router as chain_greek_router
 from app.core.config import Settings, settings
 from app.services.dashboard import DashboardService
 from app.services.provider import get_provider, get_provider_name
@@ -63,6 +64,7 @@ def create_app(config: Settings = settings, provider=None):
     )
     app.include_router(router)
     app.include_router(risk_router)
+    app.include_router(chain_greek_router)
 
     frontend = ROOT_DIR / "frontend" / "dist"
     if frontend.is_dir():
