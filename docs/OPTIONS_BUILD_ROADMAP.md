@@ -15,7 +15,7 @@ production release `head-20261108T122441Z`; see docs/SESSION_HANDOFF.md.
 | 0.1 | Chain recorder writes every snapshot (bid/ask, OI) | DONE | options_evidence pilot, regular session only |
 | 0.2 | Recorder daily health report | DONE | recorder_daily_report.py, test_recorder_daily_report.py |
 | 0.3 | `recorder_health.py` committed | DONE | Committed in 2c384da with its test. |
-| 0.4 | Five clean regular-session health logs (Phase 0 exit gate) | BLOCKED | Gate code committed in 389ca29 (recorder_exit_gate.py). Needs five clean regular sessions of real recorder data (market time). Null rate per day not yet measured. |
+| 0.4 | Five clean regular-session health logs (Phase 0 exit gate) | PASS on local copy, to confirm | Gate code in 389ca29. Run 2026-11-08 on backend/data/cloud-migration-20261013/history.sqlite3 (read-only): 14 weekday sessions 21 Sep to 12 Oct 2026 clean (about 375 minutes per index, no feed gap over 150 s). Assumes Mon to Fri are regular sessions; no NSE holiday calendar was checked; 28 Sep has no rows and was not checked. Bid/ask null rate per day not evaluated. Confirm the calendar, and whether the live recorder matches this copy. |
 | 0.5 | Dhan SENSEX coverage check | BLOCKED | Needs live Dhan access. |
 | 0.6 | Storage as Parquet export (report's target) | DONE | recorder_parquet_export.py in c4c3875: read-only daily partitions, nulls kept. Tested on synthetic data only. SQLite stays the source of record; DuckDB not added. |
 

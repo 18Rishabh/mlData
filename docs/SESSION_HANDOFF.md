@@ -3936,3 +3936,11 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   India-validated GEX sign convention found; the sign stays a user decision.
 - Phase 4 is NOT complete: 4.5 (order-flow approximation) is LATER and needs depth snapshots, which the recorder does not store.
 - Backend suite: 692 tests OK (project venv, backend/.venv, unittest discover -s tests).
+
+## 2026-11-08 IST: Phase 0 exit gate run on recorder copy (no code change)
+
+- Ran the exit gate read-only on backend/data/cloud-migration-20261013/history.sqlite3 with the daily report
+  logic: 14 clean weekday sessions (21 Sep to 12 Oct 2026); 18 Sep (partial) and 13 Oct (partial, feed gap) excluded.
+  Gate result: PASS under the assumption that Mon to Fri are regular sessions.
+- Not verified: NSE holiday calendar; 28 Sep 2026 has no rows (a missed session or a holiday?); bid/ask null rate.
+- Roadmap 0.4 set to PASS, to confirm. Local backend/data/history.sqlite3 holds only 18 Sep (8 snapshots).
