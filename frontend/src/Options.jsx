@@ -7,6 +7,7 @@ import OptionExplorer from './OptionExplorer.jsx';
 import NiftyPlan from './NiftyPlan.jsx';
 import StrikeGuide from './StrikeGuide';
 import OptionsGreeksGex from './OptionsGreeksGex.jsx';
+import ExpiryPinNote from './ExpiryPinNote.jsx';
 function Options({options,research,guided,usable=false}){
  const [all,setAll]=useState(false),[greeks,setGreeks]=useState(false);
  const {rows,atm}=selectOptionRows(options,all);
@@ -14,7 +15,7 @@ function Options({options,research,guided,usable=false}){
  {['NIFTY','BANKNIFTY','SENSEX'].includes(options.symbol)&&<NiftyPlan key={options.symbol} symbol={options.symbol} research={research} usable={usable}/>}
  {guided&&<div className="explainStrip"><b>Start here</b><span>CE = calls. PE = puts. OI = outstanding contracts. The highlighted strike is nearest to the index. Changes are versus the previous day. ATM means the strike nearest to the index. IV means implied volatility: the movement priced into options, not a guaranteed forecast.</span></div>}
  <div className="explainStrip"><span>Largest call OI at <b>{fmt(options.max_call_oi_strike,0)}</b></span><span>Largest put OI at <b>{fmt(options.max_put_oi_strike,0)}</b></span><span>Concentrations can shift; these levels are not guaranteed resistance or support.</span></div><OptionPositioning research={research}/>
- </div><div id="options-risk" className="jumpTarget" tabIndex="-1"><OIDistribution key={`distribution-${options.symbol}-${options.expiry}`} options={options} usable={usable}/>
+ </div><div id="options-risk" className="jumpTarget" tabIndex="-1"><ExpiryPinNote options={options}/><OIDistribution key={`distribution-${options.symbol}-${options.expiry}`} options={options} usable={usable}/>
   <StrikeGuide key={`strikes-${options.symbol}-${options.expiry}`} options={options} usable={usable}/>
  <OptionsGreeksGex key={`greeks-${options.symbol}-${options.expiry}`} symbol={options.symbol} expiry={options.expiry}/>
  <OptionLiquidity options={options} usable={usable}/>

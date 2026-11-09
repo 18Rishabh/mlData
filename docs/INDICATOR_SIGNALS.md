@@ -27,6 +27,10 @@ Rules:
   This is a three-candle range pattern, not proof no trades occurred in the region.
 - BOS: first close across latest two-left/two-right confirmed pivot in an 80-bar
   search window. Pivot must be known before the crossing candle.
+- BOS structure label (2026-11-10): the break is compared with the last two confirmed swing highs and lows.
+  Against an earlier lower-high/lower-low (or higher-high/higher-low) sequence = CHOCH (change of character);
+  with it = CONTINUATION; otherwise UNCLEAR. Event key stays BOS_UP/BOS_DOWN (same alert families and
+  cooldowns); `structure` field and title carry the label. No independent evidence that CHoCH predicts.
 - Order-block candidate: full range of last opposite candle within ten bars before
   that BOS. Explicit heuristic; no institutional-order inference or retest promise.
 

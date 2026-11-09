@@ -96,3 +96,19 @@ showing how often the same setup worked before, on our own data, after costs.
 4. CHoCH label next to BOS (first opposite break after a trend), shown as structure description.
 5. A "setup history" line in alerts: how often this setup moved in its direction before, with sample
    size, instead of counting agreeing indicators.
+
+## First study run (2026-11-10, local recorder copy 21 Sep to 12 Oct 2026)
+
+Module: backend/app/services/intraday_momentum_study.py (`python -m app.services.intraday_momentum_study <history.sqlite3>`).
+13 usable days per index (18 and 21 Sep lack a previous close; 13 Oct lacks 15:00/15:29). Sample status TOO_FEW_DAYS.
+29 Sep follows 25 Sep because 28 Sep has no rows, so its "rest of day" spans two sessions.
+
+| Index | Last-30-min followed earlier direction | Best constant guess | Mean follow (bp) | t |
+|---|---|---|---|---|
+| NIFTY | 53.8% | 53.8% | +1.1 | 0.39 |
+| BANKNIFTY | 46.2% | 53.8% | -1.4 | -0.45 |
+| SENSEX | 46.2% | 53.8% | -0.6 | -0.15 |
+
+No edge visible; GEX splits have 2 to 9 days each and say nothing yet. Expiry pin: NIFTY 3 expiry days
+(closes 0.3, 1.4, 2.4 strike gaps from the 09:30 largest-OI strike), BANKNIFTY 1, SENSEX 3 (5.8 to 10.4 gaps,
+no pin). Rerun on the production store (keeps all snapshots since 8 Nov) once about 60 days exist.

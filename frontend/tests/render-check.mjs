@@ -123,6 +123,8 @@ try{
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Greeks and gamma exposure'],
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Enter the OI multiplier'],
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Understand GEX in the Indian market'],
+  ['/src/ExpiryPinNote.jsx','default',{options:{symbol:'NIFTY',expiry:'2026-11-10',spot:25970,rows:[{strike:25950,ce_oi:1,pe_oi:1},{strike:26000,ce_oi:9,pe_oi:8}]},now:new Date('2026-11-10T04:30:00Z')},'Expiry day: extra care for option buyers'],
+  ['/src/ExpiryPinNote.jsx','default',{options:{symbol:'NIFTY',expiry:'2026-11-10',spot:25970,rows:[{strike:25950,ce_oi:1,pe_oi:1},{strike:26000,ce_oi:9,pe_oi:8}]},now:new Date('2026-11-10T04:30:00Z')},'30 points below'],
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'India default: sellers short calls and puts'],
   ['/src/MarketAssessment.jsx','default',{usable:false},'Broader market view paused'],
   ['/src/MarketAssessment.jsx','RecordedAssessment',{view:{status:'READY',direction:'UP',phase:'EARLY WATCH',bullish_score:50,bearish_score:20,coverage:70,confidence:'LOW',supporting:['<unsafe>'],opposing:[],missing:[]}},'Historical assessment, not the current market view.'],

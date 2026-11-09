@@ -111,6 +111,40 @@ class PatternTests(unittest.TestCase):
         keys={e['key'] for e in observations(bars,1,now+timedelta(minutes=1))['events']}
         self.assertNotIn('BOS_UP',keys)
 
+class StructureLabelTests(unittest.TestCase):
+    def swing_bars(self,h1,h2,l1,l2,close):
+        bars=IndicatorTests().bars()
+        bars[35]=bars[35].model_copy(update={'high':h1})
+        bars[50]=bars[50].model_copy(update={'high':h2})
+        bars[40]=bars[40].model_copy(update={'low':l1})
+        bars[53]=bars[53].model_copy(update={'low':l2})
+        bars[-1]=bars[-1].model_copy(update={'close':close,'high':close+1})
+        return bars,bars[-1].time+timedelta(minutes=1)
+
+    def bos(self,bars,now):
+        return next(e for e in observations(bars,1,now)['events'] if e['key']=='BOS_UP')
+
+    def test_break_against_downtrend_is_change_of_character(self):
+        event=self.bos(*self.swing_bars(108,105,92,90,106))
+        self.assertEqual(event['structure'],'CHOCH')
+        self.assertIn('Change of character',event['title'])
+        self.assertIn('not a buy or sell signal',event['message'])
+
+    def test_break_with_uptrend_is_continuation(self):
+        event=self.bos(*self.swing_bars(105,108,90,92,109))
+        self.assertEqual(event['structure'],'CONTINUATION')
+
+    def test_mixed_swings_are_unclear(self):
+        event=self.bos(*self.swing_bars(105,108,92,90,109))
+        self.assertEqual(event['structure'],'UNCLEAR')
+
+    def test_prior_structure_needs_two_pivots_each(self):
+        from app.services.indicator_signals import prior_structure
+        self.assertEqual(prior_structure([(1,10)],[(2,5),(3,6)]),'UNKNOWN')
+        self.assertEqual(prior_structure([(1,10),(4,12)],[(2,5),(5,6)]),'UP')
+        self.assertEqual(prior_structure([(1,12),(4,10)],[(2,6),(5,5)]),'DOWN')
+        self.assertEqual(prior_structure([(1,10),(4,12)],[(2,6),(5,5)]),'MIXED')
+
 class SeriesConsistencyTests(unittest.TestCase):
     def test_streaming_panes_match_scalar_formulas(self):
         import math

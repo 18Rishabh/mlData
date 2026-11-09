@@ -5,6 +5,25 @@ from app.services.crossover_context import assess_cross
 from app.services.market_data import IST
 
 
+def confirmed_pivots(bars, minutes, attr, high):
+    """Two-left/two-right pivots in the last 80 bars, known before the latest bar (no look-ahead)."""
+    pivots=[]
+    for i in range(max(2,len(bars)-80),len(bars)-3):
+        window=bars[i-2:i+3]
+        if any(b.time-a.time!=timedelta(minutes=minutes) for a,b in zip(window,window[1:])):continue
+        value=getattr(bars[i],attr)
+        if all(value>getattr(b,attr) if high else value<getattr(b,attr) for b in window if b is not bars[i]):pivots.append((i,value))
+    return pivots
+
+
+def prior_structure(highs, lows):
+    """UP: higher high and higher low; DOWN: lower high and lower low; else MIXED or UNKNOWN (too few pivots)."""
+    if len(highs)<2 or len(lows)<2:return 'UNKNOWN'
+    hh,hl=highs[-1][1]>highs[-2][1],lows[-1][1]>lows[-2][1]
+    lh,ll=highs[-1][1]<highs[-2][1],lows[-1][1]<lows[-2][1]
+    return 'UP' if hh and hl else 'DOWN' if lh and ll else 'MIXED'
+
+
 def observations(bars, minutes, now):
     from app.services.structure_engine import frame_analysis
     if len(bars)<51:
@@ -59,19 +78,27 @@ def observations(bars, minutes, now):
         elif prior.close>=p['bb_lower'] and last.close<c['bb_lower']:
             add('BOLLINGER','DOWN','Close below lower Bollinger band','Price closed outside its 20/2 lower band: downward expansion, not a guaranteed breakout or reversal.')
         # Confirmed two-left/two-right pivots, known before the crossing bar.
+        swing_highs=confirmed_pivots(bars,minutes,'high',True)
+        swing_lows=confirmed_pivots(bars,minutes,'low',False)
+        structure_before=prior_structure(swing_highs,swing_lows)
         for direction,attr in [('UP','high'),('DOWN','low')]:
-            pivots=[]
-            for i in range(max(2,len(bars)-80),len(bars)-3):
-                window=bars[i-2:i+3]
-                if any(b.time-a.time!=timedelta(minutes=minutes) for a,b in zip(window,window[1:])):continue
-                value=getattr(bars[i],attr)
-                if all(value>getattr(b,attr) if direction=='UP' else value<getattr(b,attr) for b in window if b is not bars[i]):pivots.append((i,value))
+            pivots=swing_highs if direction=='UP' else swing_lows
             if pivots:
                 index,level=pivots[-1]
                 crossed=prior.close<=level<last.close if direction=='UP' else prior.close>=level>last.close
                 already=any(b.close>level if direction=='UP' else b.close<level for b in bars[index+3:-1])
                 if crossed and not already:
-                    add('BOS_'+direction,direction,'Confirmed swing break',f'Completed close crossed confirmed swing {attr} {level:.2f}. Two candles on each side confirmed the pivot; a close back across weakens continuation.')
+                    opposite_trend='DOWN' if direction=='UP' else 'UP'
+                    kind='CHOCH' if structure_before==opposite_trend else 'CONTINUATION' if structure_before==direction else 'UNCLEAR'
+                    word='upward' if direction=='UP' else 'downward'
+                    title={'CHOCH':'Change of character (swing break against the earlier trend)',
+                           'CONTINUATION':'Break of structure (trend continuation)',
+                           'UNCLEAR':'Confirmed swing break (earlier trend unclear)'}[kind]
+                    note={'CHOCH':f'Earlier swings made {"lower highs and lower lows" if direction=="UP" else "higher highs and higher lows"}; this {word} break is the first sign the trend may be changing. It often fails, so wait for follow-through.',
+                          'CONTINUATION':f'Earlier swings already pointed {word}; this break continues that trend.',
+                          'UNCLEAR':'Earlier swings were mixed or too few to call a trend.'}[kind]
+                    add('BOS_'+direction,direction,title,f'Completed close crossed confirmed swing {attr} {level:.2f}. {note} Two candles on each side confirmed the pivot; a close back across weakens it. Description of structure, not a buy or sell signal.')
+                    events[-1]['structure']=kind
                     opposite=next((b for b in reversed(bars[-11:-1]) if (b.close<b.open if direction=='UP' else b.close>b.open)),None)
                     if opposite:
                         add('OB_'+direction,direction,'Order-block price candidate',f'Last opposite candle within 10 bars before this swing break: {opposite.low:.2f}–{opposite.high:.2f}. Full candle range; no proof of institutional orders, no retest guarantee.')

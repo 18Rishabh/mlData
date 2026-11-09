@@ -4050,3 +4050,15 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   Weakest: BOS/CHoCH, heatmaps, profiles (no independent tests). Key data gap: index has no volume; futures feed (1.3) unlocks
   VWAP/profile/CVD. Proposed order: momentum+GEX and pin study, pin warning, futures feed, CHoCH label, setup-history line.
 - No code or deployment change.
+
+## 2026-11-10 IST: study, expiry-pin note, CHoCH label (LOCAL, committed, not deployed)
+
+- backend/app/services/intraday_momentum_study.py (+9 tests): last-30-minute momentum vs rest-of-day, split by GEX
+  (India default size; US-convention sign), and expiry pin vs 09:30 largest-OI strike. Read-only. Local copy run:
+  13 days per index, no edge, TOO_FEW_DAYS (results in MARKET_STRUCTURE_RESEARCH_20261110.md).
+  Production-store run was blocked by this session's permission policy (production read); rerun needs user approval.
+- Options page: ExpiryPinNote (expiryPin.mjs, 5 tests, 2 SSR cases) shown only when expiry == IST today: largest
+  total-OI strike, distance in points and strike gaps, plain buyer caution. Missing OI/price reported, not guessed.
+- indicator_signals.py: BOS events now carry structure CHOCH / CONTINUATION / UNCLEAR (prior two swing highs/lows);
+  key unchanged. 4 new tests. Backend 721 OK, frontend 98 OK, SSR 169 OK, build OK.
+- Not done: futures feed (1.3), setup-history line (needs enough study days).
