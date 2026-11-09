@@ -4032,3 +4032,12 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   secrets, systemd unit and database inodes unchanged.
 - Production backend now equals 8709e49 for backend/app. Not verified: the Options page in a real browser with live
   data (GEX needs a multiplier entered).
+
+## 2026-11-10 IST: indicator research (docs only)
+
+- docs/INDICATOR_RESEARCH_20261110.md: evidence review of MFI, BOP, AO, pivots, auto Fib, UO, RVI, TSI, TRIX, ROC,
+  WaveTrend, EMA for CE/PE support. Verdict: most are duplicate close-price momentum (AO~MACD, UO/TSI~RSI, TRIX~MACD);
+  MFI needs real volume (index spot has none); auto Fib has no statistical support; pivots weak vs random levels.
+  Candidates: ROC (stretch number), one of BOP/RVI (intrabar pressure), WaveTrend display-only.
+- Recommended: test candidates vs the 5-minute momentum baseline with existing validation modules before any alert use.
+- No code or deployment change.
