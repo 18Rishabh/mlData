@@ -3978,3 +3978,24 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 
 - Searched for NSE's F&O bhavcopy OI unit. Community answers lean to contracts; one GitHub reconciliation (2024-07-05
   data) matches contract counts; the NSE F&O technical specification PDF was not read. 4.2 units stay open.
+
+## 2026-11-09 IST: push and deploy requested, HELD (no deploy performed)
+
+- git push -u origin feature/phase7-risk-score-recorder-report failed: no GitHub credentials in this session (no terminal prompt).
+  Branch is local only; origin has no upstream for it.
+- Deploy NOT performed. Reasons: (1) production runs releases deployed file-by-file after HEAD (multi-index quotes,
+  practice catalog, decision ledger); a HEAD deploy could revert them and the committed tree was not compared with
+  production hashes. (2) The deploy runner stops index-desk, which interrupts the recorder; 9 Nov 2026 is a Monday
+  regular session. Needs a read-only preflight and an explicit decision on timing.
+
+## 2026-11-09 IST: push confirmed, local deploy preflight (no deploy performed)
+
+- Branch feature/phase7-risk-score-recorder-report is on origin at c4f71f5 (ls-remote matches local HEAD); upstream set.
+- The earlier worry that a HEAD deploy reverts file-by-file releases looks stale: those releases (multi-index quotes,
+  practice catalog, decision ledger) date 7-8 Nov before the 8 Nov 12:24Z HEAD deploy, and the backlog commits
+  recorded HEAD as matching production then. Deployed source commit: a67f58b.
+- a67f58b..HEAD app delta: 11 new backend modules, none imported by routes/main (offline research code); 3 live
+  changes: chain_greek_routes.py (sign_model pattern adds writers_short_both), chain_gex.py (new sign model),
+  frontend OptionsGreeksGex.jsx (one select option). A deploy would be a small scoped release + frontend rebuild.
+- Production hash comparison NOT run: the SSH read was blocked by this session's permission policy. Still needed
+  before deploy, to confirm production equals a67f58b. Deploy only after 15:30 IST or on a non-trading day.
