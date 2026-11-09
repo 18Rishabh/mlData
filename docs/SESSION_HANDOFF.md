@@ -4063,7 +4063,7 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   key unchanged. 4 new tests. Backend 721 OK, frontend 98 OK, SSR 169 OK, build OK.
 - Not done: futures feed (1.3), setup-history line (needs enough study days).
 
-## 2026-11-11 01:01 IST: study / expiry-pin note / CHoCH label DEPLOYED
+## 2026-11-10 01:01 IST: study / expiry-pin note / CHoCH label DEPLOYED
 
 - Runner .verification/deploy_structure_pin.py (copy of deploy_gex_explainer with base 8709e49). Release
   /opt/index-desk/releases/structure-pin-20261109T193105Z; result copy .verification/structure-pin-deploy-result.json.
