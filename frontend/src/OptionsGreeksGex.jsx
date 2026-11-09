@@ -8,7 +8,7 @@ import {
 // Nothing is placed or saved. Missing values show as a dash, never as zero.
 function OptionsGreeksGex({symbol, expiry}) {
   const [multiplierText, setMultiplierText] = useState('');
-  const [signModel, setSignModel] = useState('calls_positive');
+  const [signModel, setSignModel] = useState('writers_short_both');
   const [greeks, setGreeks] = useState(null);
   const [gex, setGex] = useState(null);
   const [error, setError] = useState(null);
@@ -59,9 +59,9 @@ function OptionsGreeksGex({symbol, expiry}) {
         <span id="multiplier-help" className="muted">{multiplier === null ? reasonText('NO_MULTIPLIER') : 'Used for GEX below.'}</span>
         <label>Sign convention
           <select value={signModel} onChange={e => setSignModel(e.target.value)}>
-            <option value="calls_positive">Calls positive, puts negative</option>
+            <option value="writers_short_both">Calls and puts both negative (writers short both; default)</option>
+            <option value="calls_positive">Calls positive, puts negative (US convention)</option>
             <option value="calls_negative">Calls negative, puts positive</option>
-            <option value="writers_short_both">Calls and puts both negative</option>
           </select>
         </label>
       </div>
@@ -74,7 +74,9 @@ function OptionsGreeksGex({symbol, expiry}) {
           Total GEX {formatRupees(gex.total_gex)} per 1% move.
           {gex.zero_gamma_flip !== null && gex.zero_gamma_flip !== undefined
             ? <> Zero-gamma flip near <b>{formatCell(gex.zero_gamma_flip, 0)}</b>.</>
-            : <> No zero-gamma flip inside ±8% of spot.</>}
+            : gex.sign_model === 'writers_short_both'
+              ? <> No zero-gamma flip with this convention: every leg counts as negative, so total GEX never crosses zero. Switch convention to look for a flip.</>
+              : <> No zero-gamma flip inside ±8% of spot.</>}
           {gex.status === 'PARTIAL' && <> {gex.legs_missing} option legs lack gamma or OI and are excluded.</>}
         </p>
       )}

@@ -55,6 +55,12 @@ class GexTests(unittest.TestCase):
         magnitude = sum(r["ce_gex"] for r in pos["rows"]) - sum(r["pe_gex"] for r in pos["rows"])
         self.assertAlmostEqual(both["total_gex"], -magnitude, delta=0.05)
 
+    def test_default_sign_model_is_writers_short_both(self):
+        c = chain(ce_oi=1000, pe_oi=1000)
+        default = gex_profile(c, NOW, rate=RATE, multiplier=75)
+        both = gex_profile(c, NOW, rate=RATE, multiplier=75, sign_model="writers_short_both")
+        self.assertAlmostEqual(default["total_gex"], both["total_gex"], delta=1e-9)
+
     def test_missing_multiplier_is_null_not_zero(self):
         out = gex_profile(chain(), NOW, rate=RATE, multiplier=None)
         self.assertEqual(out["reason"], "NO_MULTIPLIER")
@@ -88,12 +94,13 @@ class GexTests(unittest.TestCase):
             hi = r["strike"] >= SPOT
             r["ce_oi"] = 3000 if hi else 300
             r["pe_oi"] = 300 if hi else 3000
-        out = gex_profile(c, NOW, rate=RATE, multiplier=75)
+        out = gex_profile(c, NOW, rate=RATE, multiplier=75, sign_model="calls_positive")
         self.assertIsNotNone(out["zero_gamma_flip"])
         self.assertAlmostEqual(out["zero_gamma_flip"], 22430.31, delta=1.0)
 
     def test_equal_oi_has_zero_total_and_flip_at_spot(self):
-        out = gex_profile(chain(ce_oi=1000, pe_oi=1000), NOW, rate=RATE, multiplier=75)
+        out = gex_profile(chain(ce_oi=1000, pe_oi=1000), NOW, rate=RATE, multiplier=75,
+                          sign_model="calls_positive")
         self.assertAlmostEqual(out["total_gex"], 0.0, delta=0.01)
         self.assertAlmostEqual(out["zero_gamma_flip"], SPOT, delta=0.01)
 
@@ -150,12 +157,25 @@ class GexRouteTests(unittest.TestCase):
         with mock.patch("app.api.chain_greek_routes.datetime") as dt:
             dt.now.return_value = NOW
             response = self.client.get("/api/v1/options/gex",
-                                       params={"symbol": "NIFTY", "multiplier": 75})
+                                       params={"symbol": "NIFTY", "multiplier": 75,
+                                               "sign_model": "calls_positive"})
         body = response.json()
         self.assertEqual(response.status_code, 200)
         self.assertEqual(body["status"], "READY")
         self.assertIsNotNone(body["total_gex"])
         self.assertIsNotNone(body["zero_gamma_flip"])
+
+    def test_default_sign_model_has_no_flip(self):
+        from unittest import mock
+        with mock.patch("app.api.chain_greek_routes.datetime") as dt:
+            dt.now.return_value = NOW
+            response = self.client.get("/api/v1/options/gex",
+                                       params={"symbol": "NIFTY", "multiplier": 75})
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["sign_model"], "writers_short_both")
+        self.assertLess(body["total_gex"], 0)
+        self.assertIsNone(body["zero_gamma_flip"])
 
 
 if __name__ == "__main__":

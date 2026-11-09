@@ -11,7 +11,8 @@ Sign convention is an explicit choice, because it is uncertain for NSE:
   - "calls_negative": the reverse
   - "writers_short_both": calls and puts both negative (dealers short both legs). This is the
     third option in the build report. The report's flow-signed variant needs OI change between
-    snapshots and is not built.
+    snapshots and is not built. This is the DEFAULT (user decision 2026-11-09): Indian retail are
+    mostly option buyers, so writers are assumed short both legs. Still an assumption, not validated.
 Missing gamma or OI on a leg is treated as unknown: that leg is excluded from totals and counted
 in legs_missing, and the output is marked PARTIAL. It is never treated as zero.
 The zero-gamma flip re-prices gamma across a spot grid, holding each strike's IV and time fixed,
@@ -39,7 +40,7 @@ def _leg_gex(sign, gamma, oi, multiplier, spot):
 
 
 def gex_profile(chain: dict, now, rate: float = DEFAULT_RATE, multiplier=None,
-                sign_model: str = "calls_positive") -> dict:
+                sign_model: str = "writers_short_both") -> dict:
     """chain: dict with spot, expiry, rows (strike, ce_bid, ce_ask, pe_bid, pe_ask, ce_oi, pe_oi)."""
     if sign_model not in SIGN_MODELS:
         raise ValueError("unknown sign_model")

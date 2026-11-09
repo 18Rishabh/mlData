@@ -33,7 +33,7 @@ async def option_gex(
     expiry: str | None = Query(None, description="Expiry YYYY-MM-DD from the provider's list"),
     rate: float = Query(DEFAULT_RATE, ge=-0.05, le=0.5),
     multiplier: float | None = Query(None, gt=0, description="Shares per OI unit; required, no default"),
-    sign_model: str = Query("calls_positive", pattern="^(calls_positive|calls_negative|writers_short_both)$"),
+    sign_model: str = Query("writers_short_both", pattern="^(calls_positive|calls_negative|writers_short_both)$"),
 ) -> dict:
     normalized = normalize_symbol(symbol, request)
     chain = await service(request).provider.option_chain(normalized, expiry)

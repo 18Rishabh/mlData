@@ -23,7 +23,7 @@ export function greeksUrl(api, symbol, expiry, rate = 0.065) {
   return `${api}/api/v1/options/greeks?${params.toString()}`;
 }
 
-export function gexUrl(api, symbol, expiry, multiplier, signModel = 'calls_positive', rate = 0.065) {
+export function gexUrl(api, symbol, expiry, multiplier, signModel = 'writers_short_both', rate = 0.065) {
   const params = new URLSearchParams({ symbol: String(symbol || ''), rate: String(rate), sign_model: signModel });
   if (expiry) params.set('expiry', String(expiry));
   if (multiplier !== null && multiplier !== undefined && multiplier !== '') params.set('multiplier', String(multiplier));

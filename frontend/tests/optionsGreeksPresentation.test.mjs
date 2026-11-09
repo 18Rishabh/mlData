@@ -8,7 +8,7 @@ test('greeks and gex URLs carry symbol, expiry and rate, and omit missing multip
   assert.equal(greeksUrl('', 'NIFTY', '2026-11-12', 0.065),
     '/api/v1/options/greeks?symbol=NIFTY&rate=0.065&expiry=2026-11-12');
   assert.equal(gexUrl('', 'NIFTY', '2026-11-12', null),
-    '/api/v1/options/gex?symbol=NIFTY&rate=0.065&sign_model=calls_positive&expiry=2026-11-12');
+    '/api/v1/options/gex?symbol=NIFTY&rate=0.065&sign_model=writers_short_both&expiry=2026-11-12');
   assert.match(gexUrl('', 'NIFTY', null, 75, 'calls_negative'), /multiplier=75/);
   assert.match(gexUrl('', 'NIFTY', null, 75, 'calls_negative'), /sign_model=calls_negative/);
   assert.match(gexUrl('', 'NIFTY', null, 75, 'writers_short_both'), /sign_model=writers_short_both/);

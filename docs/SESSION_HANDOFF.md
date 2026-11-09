@@ -3999,3 +3999,13 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   frontend OptionsGreeksGex.jsx (one select option). A deploy would be a small scoped release + frontend rebuild.
 - Production hash comparison NOT run: the SSH read was blocked by this session's permission policy. Still needed
   before deploy, to confirm production equals a67f58b. Deploy only after 15:30 IST or on a non-trading day.
+
+## 2026-11-09 IST: GEX default sign model = writers_short_both (LOCAL, not deployed)
+
+- User decision: default sign convention is `writers_short_both` (calls and puts both negative), in chain_gex.gex_profile,
+  GET /api/v1/options/gex, the Options page select (now listed first) and gexUrl. Other models stay selectable.
+- Consequence: under this model total GEX is always negative and there is NO zero-gamma flip. The UI now says so
+  explicitly for this model instead of "No flip inside ±8% of spot".
+- Tests: 3 flip tests pinned to calls_positive (they test flip math); added default-model service and route tests.
+  Backend 708 OK, frontend unit 91 OK, vite build OK. Roadmap 4.2 updated.
+- Not deployed. The deploy delta from a67f58b now also includes this default change.
