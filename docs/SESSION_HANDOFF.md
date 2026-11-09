@@ -4145,3 +4145,11 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - Tests: test_batch_a_context.py (7), watchPlan.test.mjs (3), 5 SSR cases. Backend 756 OK, frontend 104 OK, SSR 177 OK,
   build OK. Offline browser check (fixture with plan/holiday/expiry) at 1366/390/320: content present, no overflow,
   no page errors. Not deployed.
+
+## 2026-11-10 01:40 IST: Batch A DEPLOYED; review archived
+
+- Runner .verification/deploy_batch_a.py (base b390e9c). Release /opt/index-desk/releases/batch-a-20261109T200939Z.
+  Preflight: production backend/app equalled b390e9c. Shipped 63aa43f (market_session.py new; buying_watch, dashboard,
+  decision_workspace, entry_risk, futures_recorder replaced; frontend). One restart; health, renewal owner/auto-renew,
+  workers, capture, futures recorder (4 contracts) OK; secrets, unit and database inodes unchanged.
+- External review moved from untracked review/ to docs/reviews/2026-11-10/ (scanned: no secrets) with a status README.
