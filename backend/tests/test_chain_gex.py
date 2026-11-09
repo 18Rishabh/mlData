@@ -42,6 +42,19 @@ class GexTests(unittest.TestCase):
         neg = gex_profile(c, NOW, rate=RATE, multiplier=75, sign_model="calls_negative")
         self.assertAlmostEqual(pos["total_gex"], -neg["total_gex"], delta=0.05)
 
+    def test_writers_short_both_makes_every_leg_negative(self):
+        c = chain(ce_oi=1000, pe_oi=1000)
+        pos = gex_profile(c, NOW, rate=RATE, multiplier=75, sign_model="calls_positive")
+        both = gex_profile(c, NOW, rate=RATE, multiplier=75, sign_model="writers_short_both")
+        self.assertEqual(both["status"], pos["status"])
+        self.assertEqual(both["legs_missing"], 0)
+        for row in both["rows"]:
+            self.assertLessEqual(row["ce_gex"], 0)
+            self.assertLessEqual(row["pe_gex"], 0)
+        # Same magnitudes as the calls-positive model, every leg flipped to negative.
+        magnitude = sum(r["ce_gex"] for r in pos["rows"]) - sum(r["pe_gex"] for r in pos["rows"])
+        self.assertAlmostEqual(both["total_gex"], -magnitude, delta=0.05)
+
     def test_missing_multiplier_is_null_not_zero(self):
         out = gex_profile(chain(), NOW, rate=RATE, multiplier=None)
         self.assertEqual(out["reason"], "NO_MULTIPLIER")
@@ -115,6 +128,12 @@ class GexRouteTests(unittest.TestCase):
         app.include_router(router)
         app.state.dashboard = SimpleNamespace(provider=FakeProvider())
         self.client = TestClient(app)
+
+    def test_writers_short_both_is_accepted_by_route(self):
+        response = self.client.get("/api/v1/options/gex",
+                                   params={"symbol": "NIFTY", "sign_model": "writers_short_both"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["sign_model"], "writers_short_both")
 
     def test_no_multiplier_returns_200_with_reason(self):
         response = self.client.get("/api/v1/options/gex", params={"symbol": "NIFTY"})

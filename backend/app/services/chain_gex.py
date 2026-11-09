@@ -9,6 +9,9 @@ GEX per leg = sign * gamma * OI * multiplier * S^2 * 0.01
 Sign convention is an explicit choice, because it is uncertain for NSE:
   - "calls_positive" (common US convention): call gamma +, put gamma -
   - "calls_negative": the reverse
+  - "writers_short_both": calls and puts both negative (dealers short both legs). This is the
+    third option in the build report. The report's flow-signed variant needs OI change between
+    snapshots and is not built.
 Missing gamma or OI on a leg is treated as unknown: that leg is excluded from totals and counted
 in legs_missing, and the output is marked PARTIAL. It is never treated as zero.
 The zero-gamma flip re-prices gamma across a spot grid, holding each strike's IV and time fixed,
@@ -20,7 +23,7 @@ from math import isfinite
 from app.services.black76 import greeks as b76_greeks
 from app.services.chain_greeks import DEFAULT_RATE, chain_greeks
 
-SIGN_MODELS = {"calls_positive": (1, -1), "calls_negative": (-1, 1)}
+SIGN_MODELS = {"calls_positive": (1, -1), "calls_negative": (-1, 1), "writers_short_both": (-1, -1)}
 GRID_STEP = 0.005
 GRID_SPAN = 0.08
 

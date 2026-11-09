@@ -61,6 +61,7 @@ function OptionsGreeksGex({symbol, expiry}) {
           <select value={signModel} onChange={e => setSignModel(e.target.value)}>
             <option value="calls_positive">Calls positive, puts negative</option>
             <option value="calls_negative">Calls negative, puts positive</option>
+            <option value="writers_short_both">Calls and puts both negative</option>
           </select>
         </label>
       </div>

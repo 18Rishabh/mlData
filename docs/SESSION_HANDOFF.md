@@ -3960,3 +3960,16 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   the summary gets counts. Annotation only: P&L is unchanged. Default off, so existing results are unchanged.
 - Tests: 4 new cases in backend/tests/test_backtest_engine.py (ExpiryCompareTests). Backend suite: 696 tests OK.
 - Not done: exercise changing P&L (needs a decision on settlement charges, which the report does not give).
+
+## 2026-11-09 IST: Phase 4 sequence (4.2, 4.4, 4.5). LOCAL, not committed or deployed
+
+- 4.2: added `writers_short_both` sign model to chain_gex (route pattern and UI option too). Tests: 2 new backend
+  (`test_chain_gex.py`), 1 frontend assertion. Units and sign convention remain as recorded: contracts per NSE option-chain
+  page; bhavcopy unit unverified; sign is a user decision. Flow-signed model not built.
+- 4.4: TPO run on cached 1-minute index candles (not futures) for NIFTY, BANKNIFTY and SENSEX. 6 sessions each, all 375
+  minutes used, no exclusions. Volume profile not run: cached index volume (about 9 million per minute) is implausible
+  for spot and unverified. Not stored anywhere; the results are reproducible from the cache.
+- 4.5: order_flow_approx.py (tick-rule buy/sell, labelled APPROXIMATE) with 8 tests. Not wired to data: the recorder does
+  not store trade volume or depth; the stream holds 5-level depth and cumulative volume in memory only.
+- Backend suite: 706 tests OK (project venv). Frontend unit suite: 91 tests OK.
+- Phase 4 is still not complete: 4.2 sign is a user decision, 4.4 volume and futures are open, 4.5 needs a recorder change.
