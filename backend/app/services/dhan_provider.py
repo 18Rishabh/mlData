@@ -101,6 +101,27 @@ class DhanProvider:
             daily = []
         return MarketInputs(quote=quote, chain=chain, candles=candles, daily_candles=daily, issues=issues, context_issues=context_issues)
 
+    async def evidence_quotes(self, security_ids, *, segment='NSE_FNO'):
+        """Internal bounded recorder helper. Same authenticated pool and quote budget."""
+        from app.services.options_quotes import project_quote
+        if segment not in ('NSE_FNO', 'BSE_FNO'):
+            raise ProviderError('Invalid evidence exchange segment')
+        if not isinstance(security_ids, (list, tuple)):
+            raise ProviderError('Invalid evidence contract batch')
+        ids = list(security_ids)
+        if (not 1 <= len(ids) <= 14 or
+                any(not isinstance(i, str) or not i.isascii() or not i.isdigit() or
+                    len(i) > 10 or not 0 < int(i) <= 2147483647 or str(int(i)) != i for i in ids) or
+                len(set(ids)) != len(ids)):
+            raise ProviderError('Invalid evidence contract batch')
+        payload = await self._post('marketfeed/quote', {segment: [int(i) for i in ids]})
+        received = utcnow()
+        data = payload.get('data') if isinstance(payload, dict) else None
+        rows = data.get(segment) if isinstance(data, dict) else None
+        if not isinstance(rows, dict):
+            raise ProviderError('Evidence quotes unavailable')
+        return [project_quote(rows.get(i), i, received) for i in ids]
+
     async def expiries(self, symbol):
         cfg = self._symbol_config(symbol)
         today = utcnow().astimezone(IST).date()

@@ -1,13 +1,13 @@
 """Headline evidence rules; eligibility is not predicted market impact."""
 import re
 
-VERSION = "news-impact-v3"
+VERSION = "news-impact-v4"
 
 
 def market_relevance(row):
     title = row.get('title', '').casefold()
     has = lambda pattern: bool(re.search(pattern, title))
-    official = row.get('source', '').startswith(('SEBI ', 'RBI '))
+    official = row.get('source', '').startswith(('SEBI ', 'RBI ', 'NSE '))
     authority = official or has(r'\b(fm|finance minist\w*|sitharaman|rbi|sebi|cabinet|government|nse|bse)\b|वित्त मंत्री|सीतारमण|सरकार|आरबीआई|सेबी')
     tax = has(r'\b(stt|ltcg|stcg|securities transaction tax|capital gains)\b|पूंजीगत लाभ|सिक्योरिटीज ट्रांजैक्शन')
     fx = has(r'\b(rupee|forex|foreign exchange|dollar liquidity)\b|रुपय[ाे]|विदेशी मुद्रा')
@@ -26,6 +26,10 @@ def market_relevance(row):
                     stage='Consultation' if has(r'\b(consultation|draft|propos\w*)\b') else 'Official policy notice',
                     reason='Regulatory notices can change market access, trading costs or risk limits.',
                     explanation='Read the official terms and effective date; a consultation is not an implemented rule.', rule_version=VERSION)
+    if row.get('source') == 'NSE Announcements' and row.get('symbols') and not speculative and not has(r'\b(consider|scheduled|intimation|notice|meeting date|record date)\b') and has(r'\b(financial results|quarterly results|acquisition|merger|default|fraud|buyback)\b'):
+        return dict(eligible=True, category='Major company development', priority='High watch', stage='Official company filing',
+                    reason='A tracked company has filed a potentially material development with NSE.',
+                    explanation='Read the filing. Its publication alone does not establish an earnings surprise or index direction.', rule_version=VERSION)
     if authority and (tax or fx or regulation) and (speech or decision or attributed) and not editorial and (not speculative or attributed):
         denial = has(r'\b(no plans?|not|denies|rules? out|rejects?|refuses?|declines?)\b|नहीं|इनकार')
         discussion = speech or speculative or has(r'\b(propos\w*|consult\w*|review|views)\b|प्रस्ताव|समीक्षा')
@@ -79,6 +83,15 @@ def _legacy_relevance(row):
         return {'eligible': False, 'reason': 'Forecast or speculative headline, not a reported catalyst', 'rule_version': VERSION}
     event = has(r'\b(announc\w*|approv\w*|report\w*|releas\w*|rais\w*|cut\w*|hik\w*|hold\w*|keeps?|unveil\w*|impos\w*|ban\w*|block\w*|halt\w*|suspend\w*|surge\w*|jump\w*|fall\w*|drop\w*|slump\w*|plung\w*|ris\w*|fell|rose|hit\w*|slid\w*|slip\w*|miss\w*|beat\w*|contract\w*|expand\w*|accelerat\w*|slow\w*|revis\w*|chang\w*|sign\w*|launch\w*|agree\w*|reject\w*|attack\w*|strik\w*|clos\w*|reopen\w*)\b|घोषणा|मंजूरी|जारी|बढ़|बढ|घट|कटौती|गिरावट|उछाल|तेजी|स्थिर|बरकरार|लागू|प्रतिबंध|रोक|बंद|हमला|समझौता|बदलाव')
     groups = [
+        (r'\b(treasury|bond yields?|dollar index|dxy)\b',
+         r'\b(yields?|dollar|dxy)\b',
+         'Global yields / dollar', 'Yield and dollar moves can change foreign-flow pressure and equity valuations; direction is not established by this headline.'),
+        (r'\b(nvidia|nasdaq|microsoft|alphabet|apple|amazon|meta platforms|semiconductors?)\b',
+         r'\b(earnings|results|guidance|revenue|profit|exports?|restrictions?|chips?|sales)\b',
+         'US technology', 'US technology developments may affect global risk appetite and Indian IT sentiment; company effects can differ.'),
+        (r'\b(supply chain|shipping|freight|ports?|suez|red sea)\b',
+         r'\b(disruption|closure|blockade|strike|shortage|delays?|halt|attack|shut)\b',
+         'Supply-chain disruption', 'Supply interruptions may affect freight costs, input availability and business margins.'),
         (r'\b(rbi|repo|crr|slr|mpc|federal reserve|fed|ecb|bank of japan|interest rates?)\b|आरबीआई|रेपो|रिजर्व बैंक|फेडरल रिजर्व|ब्याज दर',
          r'\b(rates?|repo|crr|slr|monetary policy|liquidity|reserve ratio|bond purchases?)\b|रेपो|ब्याज|मौद्रिक|तरलता|सीआरआर',
          'Rates / monetary policy', 'A rate or liquidity decision can affect bank funding and equity valuations.'),

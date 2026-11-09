@@ -40,13 +40,13 @@ try{
   await page.getByText('Chart settings & indicators',{exact:true}).click();
   await page.getByRole('heading',{name:/Indicator signals/}).waitFor();
   if(width>=700){
-   const box=await page.locator('.chartHost').boundingBox();
+   const box=await page.locator('.chartCard .chartHost').boundingBox();
    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
    await page.getByText(/Selected candle/).waitFor();
   }
   if(width<700){
-   await page.locator('.chartHost').scrollIntoViewIfNeeded();
-   const box=await page.locator('.chartHost').boundingBox();
+   await page.locator('.chartCard .chartHost').scrollIntoViewIfNeeded();
+   const box=await page.locator('.chartCard .chartHost').boundingBox();
    const touch=await context.newCDPSession(page);
    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
    await page.waitForTimeout(700);

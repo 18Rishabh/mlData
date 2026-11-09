@@ -35,5 +35,5 @@ export function useDashboard(symbol) {
     return () => { active = false; clearTimeout(timer); controller?.abort(); };
   }, [symbol]);
   // Render cannot briefly show the old index between the selection and effect.
-  return { ...state, data: state.data?.market.symbol === symbol ? state.data : null };
+  return { ...state, data: state.data?.market?.symbol === symbol ? state.data : null };
 }

@@ -1,5 +1,18 @@
 # Offline paper research
 
+The separate [equity decision replay](../../docs/EQUITY_DECISION_REPLAY_20261105.md)
+audits exported Stocks & paper journals and compares doubled fee/slippage inputs:
+`backend/.venv/Scripts/python.exe -B research/paper/equity_replay.py equity-paper-recording.json equity-paper-replay.json`.
+It uses the existing backend environment, makes no network requests and refuses
+existing output files. This schema is not imported by the older report viewer.
+It replays derived recorded decisions, not independently recomputed raw history.
+
+An additional [Indian index outcome study](../../docs/INDEX_STUDY.md) now measures
+5/15/30-minute index-point outcomes for NIFTY, BANKNIFTY and SENSEX using supplied
+dated sessions and completed one-minute bars. Its reports open in the same Paper
+Trading viewer, separately from option/account replay results. It includes an
+offline saved-Dhan-chart importer; automatic historical collection is not added.
+
 Index Desk places no orders. This directory is separate from the deployed app.
 The ledger and strategy run offline. Only the opt-in recording CLI has a read-only
 market-data transport; it never loads .env, renews tokens or calls order endpoints.

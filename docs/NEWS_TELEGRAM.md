@@ -1,4 +1,15 @@
-# Current release: 14 October 2026
+# Deployed update: 4 November 2026
+
+The deployed news update adds two NSE RSS sources, 30-second weekday daytime polling
+and 60-second polling otherwise, and a separate rule-based attention assessment.
+It also adds an optional Marketaux Free adapter, disabled without a private key,
+with durable quota accounting; Marketaux Free is now enabled on Oracle.
+Telegram alerts add publisher descriptions, explicit sentiment/confidence,
+conditional impact explanations, what to check next, and inline/button source
+links. See [deployment and validation](TELEGRAM_NEWS_UPDATE_20261103.md).
+The dated sections below preserve historical releases.
+
+# Historical deployment record: 14 October 2026
 
 Free-only source expansion is deployed: Mint Markets/Companies/News and NDTV
 Profit, bringing coverage to 17 feeds. See [verified free sources and deployment
@@ -53,3 +64,9 @@ The broader dashboard RSS feed remains unchanged. Messages add Why it matters.
 New candidates and pre-existing queued rows are checked before send. Filter reason
 and news-impact-v2 version are saved in payload.relevance. Existing freshness,
 baseline, deduplication and no-retry rules remain. 197 backend tests passed.
+# NSE market-context briefings
+
+The existing news bot also sends clearly labelled, dated NSE EOD briefings:
+weekday mornings at 08:45 IST and closing reviews after same-day EOD publication
+from 16:30IST. No additional bot token is required. The news delivery path remains
+independent. See [schedule, cache, safeguards and deployment](MARKET_CONTEXT.md).

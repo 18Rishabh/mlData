@@ -1,11 +1,9 @@
 import React,{useEffect,useState,useRef} from 'react';
 import {API,readJson} from './useDashboard';
 import PriceChange from './PriceChange';
-import {useReferenceLevels} from './ReferenceLevels';
 import {formatPrice as fmt,formatTimestamp,selectedQuote} from './presentation.mjs';
-export default function Overview({symbol,onSelect,now,dashboard,dashboardError}){
+export default function Overview({symbol,onSelect,now,dashboard,dashboardError,references={state:null,error:''},onRows}){
  const [state,setState]=useState({rows:[],error:''});
- const references=useReferenceLevels();
  const [detail,setDetail]=useState(null),[edges,setEdges]=useState({left:false,right:false});
  const rail=useRef(null);
  useEffect(()=>{
@@ -22,8 +20,8 @@ export default function Overview({symbol,onSelect,now,dashboard,dashboardError})
   let active=true,timer,controller;
   async function refresh(){
    controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
-   try{const rows=await fetch(API+'/api/v1/overview',{signal:controller.signal}).then(readJson);if(active)setState({rows,error:''});}
-   catch(e){if(active)setState(s=>({...s,error:'Index monitor disconnected'}));}
+   try{const rows=await fetch(API+'/api/v1/overview',{signal:controller.signal}).then(readJson);if(active){setState({rows,error:''});onRows?.({rows,error:false});}}
+   catch(e){if(active){setState(s=>({...s,error:'Index monitor disconnected'}));onRows?.({rows:[],error:true});}}
    finally{clearTimeout(timeout);if(active)timer=setTimeout(refresh,10000);}
   }
   refresh();return()=>{active=false;clearTimeout(timer);controller?.abort();};

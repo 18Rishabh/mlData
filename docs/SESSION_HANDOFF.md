@@ -2993,3 +2993,988 @@ User requested another one-time test after30seconds. Oracle transient timer inde
 
 ## 2026-10-15 IST: two-minute one-time renewal test succeeded
 User requested another test after120seconds and explanation of changes. Added only transient Oracle timer index-desk-renew-test-2min-20261015 invoking existing exclusive-owner operator script. No appsource/environment/normal interval changes; explained brief service stop, exclusive lock, real renewal, private persistence, restart, and distinction from natural expiry-window trigger. Renewal succeeded2026-10-14T19:43:42.966949Z (15October01:13:42IST), replacement profileHTTP200, pendingfalse. Restart reloaded same renewal metadata, owner/enabledtrue, healthok; test inactive/Resultsuccess. Independent saved-token profile also HTTP200. Expiry16October01:13:43IST; next normal due15October23:13:43IST. No recurring two-minute schedule or synthetic Telegram test; data preserved. Natural expiry-window trigger still requires observation.
+
+
+## 2026-11-03: live-news provider research
+User requested fastest India index-relevant media/social news plus impact scoring. Researched official vendor pages online: LSEG Reuters MRN, Bloomberg Event-Driven Feeds, Informist/NSE Cogencis, Newsquawk, TrueData, SwiftCog, RavenPack, Dataminr, Benzinga, X streams and aggregator limits. Findings and proposed benchmark/scoring architecture: docs/LIVE_NEWS_RESEARCH_20261103.md. No independently established universal speed winner; vendor packet speed is not original-event latency. Prior free-only preference preserved; no purchases/integration/deployment. Verified local source has 17 RSS feeds, 60s weekday daytime/180s otherwise and relevance gate rather than predictive score; Oracle runtime not inspected. Git initially clean. Only research documentation changed; no app tests required or run. Environment, renewal ownership and data untouched.
+
+
+## 2026-11-03: second live-news research pass
+Retained first-pass findings and researched user-provided Drishti comparison, NewsAPI India page and Finnhub executive link, plus exact requested search phrase and official provider docs/pricing. Chrome unavailable through connected UI; used web search and integrated browser for rendered Finnhub docs. New findings: Drishti paid streams symbol-restricted on Starter/Pro, no server replay; Global Datafeeds general news/webhooks documented at one-minute update frequency; Marketaux free100/day/3articles restrictive; Finnhub company news NorthAmerica, sentimentUS; GNews/Finlight/NewsData free delays; AlphaVantage NEWS_SENTIMENT currently premium. Corrected NewsAPI caching qualification: X-No-Cache bypass exists. Finlight pricing vs streaming-page entitlement conflict noted. Full research docs/LIVE_NEWS_RESEARCH_FOLLOWUP_20261103.md linked from original report. No independent latency benchmark or audited Indian trader usage ranking established. No subscriptions/accounts/integration/tests/deployment; existing free-only preference, credentials, renewal ownership and data preserved.
+
+
+## 2026-11-03: free news implementation completed locally (not deployed)
+Added NSE announcements/circulars (19 RSS sources), issuer-specific matching using limited existing aliases, full bounded NSE feed scan before issuer filter, description-based headlines, disclosed IST parsing and date-only circular handling. PIB retried empty after redirect; Income Tax newestDec2025, so neither enabled. Poll target30s weekdays08:30-16:00IST/60s otherwise; cache15s and validators retained. New news-attention-v1 score separates urgency, source confidence, uncertain index direction and observed reaction; stale/old/future/date-only/unsupported numeric scores withheld. UI and Telegram formatting updated; news-impact-v4 includes global yields/dollar, selected US tech, supply-chain and material official company filings. Baselines/dedup/expiry/no-retry and closed-bar reaction behavior preserved.
+Optional MarketauxFree adapter wired through config, disabled without private key; no key inspected/configured or live authenticated provider test. Dedicated persistent quota DB reserves before HTTP, at most90UTCday/oneper1000s across restart/midnight, failclosed on store failure, no paid fallback/pagination; source failures isolated from RSS. Source metadata excludes keys and sensitive query parameters; source attribution retained. Backend294tests and frontend79SSRcases pass, productionbuildpass(existingchunkwarning); mobile390/desktop1366staticcomponentpreview nooverflow/expansionworks. Read-only local19feedfetch alltransportok (coverage distinguishesquiet/empty/dateonly); no productionfreshness claim. docs/FREE_NEWS_IMPLEMENTATION_20261103.md has setup/limits/results; scripts.check_news_sources is read-only and keyless. Frontend built index-CXuBjEsv.js. No cloudaccess/deploy/restart, broker/token/environment/data changes, liveTelegramsend or commit. Prior research docs/dirty changes preserved. Oracle still last-verified olderrelease; deploy separately after scoped review.
+
+
+## 2026-11-03: detailed Telegram news deployed; NSE MCP reviewed
+User requested richer Telegram news with description, sentiment and actual-source link. Added bounded publisher RSS/API excerpts (no article scraping/model factual summary), conditional category transmission/what-to-check explanations, explicit index sentiment and confidence, attention/source confidence and inline plus button links; NSE originals labelled filings/circulars. HTML escaped, complete-section 4000 renderedUTF16 bound, sourcefooter retained. Formatter news-telegram-v2. Previous free-news update included (19RSS,30sday/60sotherwise,news-impact-v4,news-attention-v1,optionalMarketauxdisabled). 301backendtests including62news pass,buildpass; prior79SSR/mobilechecks retained.
+Read-only Oraclepreflight older17feedshealthy1124accepted/76followups. First deploy stoppedbeforeupload for LF/CRLF-only baseline mismatch; verified Gitcontent equivalence, correctedguard keeping rawremotehashpins. Scoped9Python+3builtfrontend deployed backup/opt/index-desk/releases/news-telegram-20261103T182404Z. Envbytes/permissions,unrelatedsourcehashes,existingSQLiteidentities preserved; no credentialcopy or extraowner. Postflight18:27:10UTC healthok workernewformatrunning/errornull,19/19RSSfetched19baselines,hashesmatch,NRestarts0atdeploy,accepted1124/followups76unchanged (nohistoricalflood),Marketauxdisabled,renewalowner/enabledtrue/persistencefalse/failurekindnull. No synthetic Telegramsend or forcedbrokercheck. Next genuine qualifying news needed to observephoneendtoendformat. Runners .verification/preflight_news_telegram_20261103.py,deploy_news_telegram_20261103.py,postflight_news_telegram_20261103.py; saferesultsnearby. docs/TELEGRAM_NEWS_UPDATE_20261103.md recordsrelease; no commit.
+Reviewed https://www.nseindia.com/nse-mcp and terms; public initialize/toolslist returned21bhavcopy+15cashmarkettools,nonews. Free/noapikey but stated1-3mindelayed/EOD informationaldata,notinstantnews or realtime-tradingfeed; marketmood isbreadth/volume notnewssentiment. No marketdatatoolscalled/no connector installed/noMCPintegration. docs/NSE_MCP_REVIEW_20261103.md. Supersedes previouslocal-onlydeploymentstatus.
+
+## 2026-11-04 IST: Marketaux activated and all 36 NSE MCP tools reviewed
+User supplied Marketaux key and authorized env connection. Saved only MARKETAUX_API_KEY in ignored local .env; no secret printed or tracked. Scoped SSH stdin runner .verification/connect_marketaux_20261104.py stopped service, backed up cloud env privately, changed only Marketaux setting, preserved other settings/owner/mode, restarted Oracle. First production fetch 2026-11-03T18:31:43Z succeeded with 2 eligible articles. Read-only postflight verified health ok, source ok, saved quota 1 attempt on UTC2026-11-03, Marketaux source baseline true, formatter news-telegram-v2, worker running/error null, broker renewal owner/enabled true and persistence false. No forced broker request, local owner, source deployment, synthetic Telegram message or order. Next genuine new qualifying story can alert; phone delivery not observed. Free adapter remains 90 attempts/day and 1000s spacing; not instant/exhaustive. docs/TELEGRAM_NEWS_UPDATE_20261103.md updated.
+Expanded docs/NSE_MCP_REVIEW_20261103.md with actual descriptions/input schemas for 21 bhavcopy +15 cash-market tools. Read-only samples: market mood resolves Nov4 request to Nov3 effective date; movers cache 5min, allstocks cache 1min; index movers returned sector/index rankings, contradicting stock-contribution marketing example. NIFTY index quote sample HTTP404; catalog presence is not availability proof. No connector/app integration. Useful proposed role: separate dated EOD/delayed breadth/VIX/sector/valuation/history research. No news stream, options chain or broker order execution tools; no automatic execution added. Raw stock history/comparisons need corporate-action checks; stock_vs_index already adjusts supported splits/bonuses. Existing dirty work preserved. No source changes this activation; verified live connection/persistent quota instead of repeating unchanged application tests.
+## 2026-11-04 IST: NSE EOD context and Telegram briefings implemented and deployed
+User requested implementation and asked whether a separate bot is needed. Reused the existing NEWS bot (technical/price bot unchanged). Added bounded read-only nse_mcp.py and persistent market_context.py worker, cache-only GET /api/v1/market-context, lifecycle/config flags and Pulse component. Three distinct tools/four queries per refresh: market mood, index movers, NIFTY and BANKNIFTY performance. EOD-first phase; no intraday fallback, arbitrary tools, LLM calls or order execution. Effective-date matching, exact index identities, period base dates, finite/count validation, missing-not-zero and source warnings preserved. Actual NSE notification404/session errors handled with one validating read-only call and at most one reinitialization on tool404; per-tool25s/600KB bounds.
+Cloud enables NSE_CONTEXT_ENABLED and NSE_BRIEFINGS_ENABLED only. Both defaultfalse locally; do not enable another delivery owner. Weekday morning08:45-09:10 IST uses prior published session retrieved that day, at most7calendar days old; weekday holiday morning can still describe prior session, without asserting today is trading. Closing16:30-20:00 requires same-day effective EOD. Collection windows08:30-09:10 and16:30-20:30, durable15min spacing/max24bundles daily; cold outside-window fetch once/day. UI reads shared persisted cache without network collection. Briefing record committed before Telegram send, unique per day/slot, no retry or historical catch-up, unknown outcomes retained. Same news token/chat, no new bot credentials.
+315 backend tests and83 SSR checks passed, productionbuild passed(existing chunk warning), final14 context tests passed after index-identity/API-cache assertions. Mobile390px anddesktop1366px static preview had no horizontal overflow; native details toggled programmatically in browser, pointer-click validation timed out in hidden browser surface. Local live adapter returned all sections. No synthetic Telegram send or broker request.
+Scoped8files deployed backup /opt/index-desk/releases/market-context-20261103T190005Z. Other env settings/owner/mode, unrelated source and existing SQLite identities preserved; hashes all verified. Postflight healthok, context enabled/running/briefingsenabled, saved newSQLite snapshot matchesAPI, newsworker running/errornull, renewal owner/enabledtrue/persistencefalse. Snapshot effective2026-11-03 retrieved2026-11-03T19:00:10Z has breadth,VIX,bothindexperformance; movers unavailable on initial cloud fetch, explicitly partial. Next collection window retries; no invented sectors. Zero briefing attempts at activation outside send windows. Next morning window4November08:45IST; first actual phone delivery not yet observed. Postflight runner corrected to read root-private manifest asroot, without changing permissions. Docs/MARKET_CONTEXT.md, README and NEWS_TELEGRAM updated; no commit. Delivery and collection audit use separate backend/data/market_context.sqlite3; broker/news history preserved.
+## 2026-11-04 IST: beginner-friendly Telegram index alerts deployed
+User supplied dense SENSEX WAIT example and requested clearer layout, icons/colours, explanations and interaction. Added telegram_index.py formatter index-beginner-v2 and routed combined LEVEL WATCH/SETUP CONFIRMED/SETUP INVALIDATED alerts with buying_watch through it. Status/reason first, 15m direction separate, rapid IV changes visible, next step, nearest correctly sided support/resistance with point distances, position/HOLD-EXIT limits, one expandable technical panel. No trading eligibility, alert throttle, freshness or retry changes; no orders. Safe finite values, explicit missing/zero, signed changes, escaped HTML and complete-block rendered UTF16 budget<=4000. Supplied sample3064units. Audit manifest now includes new module.
+Three URL buttons: index chart, options/risk, explain alert. Added allowlisted symbol/view initial navigation and a seven-topic expandable AlertGuide on Learn. URLs select exact index; latest dashboard is separate from historical alert snapshot. No callback/update poller or new bot token. Telegram native primary button style verified in current official docs; client controls native appearance. Local browser mock collapsed/expanded and390/1366px no overflow; programmatic details toggle. 321backendtests,85SSRcases,productionbuildpass(existingchunkwarning);15Telegramtests and9audittests passed. Updated legacy wording assertions to semantic new layout/rendered-unit bound. No synthetic Telegramsend, key/env edit or broker rotation.
+Scoped6files deployed backup /opt/index-desk/releases/index-alerts-20261103T191947Z. Hashes verified; environment bytes/owner/mode, unrelated source and existing SQLite identities preserved. Healthok, news/contextworkersrunning, renewalownertrue/persistencefalse. Server offline formattercheck versioncorrect/3064units/3buttons/auditmanifestincludesformatter. Actual deployed private dashboard URLs checked in browser: SENSEX selected for Learn guide and Options, proper page active, guide present,390px nooverflow. First phone receipt not observed; new eligible alerts use format, old messages not rewritten. Docs/TELEGRAM_INDEX_LAYOUT.md and README updated. Ignored .verification/index-alert-preview.html is offline browser approximation; deploy runner/results nearby. Previous dirty work preserved; no commit.
+## 2026-11-04 IST: expanded Telegram index details upgraded to native tables
+User requested analysis-first cleanup and tabular view of the dense expanded Trend/Greeks/OI/activity section. Identified repeated Call/Put labels, mixed metrics/definitions and difficult comparisons. Added telegram_index_tables.py (index-tables-v1): four numbered sections, six compact tables (max3columns), Call/Put comparisons, nested advanced Greeks details, plain explanations, explicit expiry/strike/window and readable durations. Missing em dash distinct from zero; signed values/precision preserved; duplicate-side contracts not silently joined; complete rows/sections retained. Top decision, risk warning, reference levels and buttons unchanged.
+Verified current official Telegram rich API tables/details support and entity-nesting limits. Cloud empty POST sendRichMessage with no chat/message returned400 recognised method; impossible to deliver. Combined-index alerts now use telegram_request -> sendRichMessage with rich_message.html, skip_entity_detection and existing reply markup. Other events stay sendMessage. Exact payload persisted before I/O, whitelisted acknowledgement metadata, no retry/fallback on uncertain outcomes. Rich budget30KB HTML/12000renderedUTF16, suppliedsample6378bytes/6tables. Plain legacy formatter remains for historical tooling with4000limit. Audit manifest includes new module.
+326backendtests pass, includingnewrichschema/HTML/tablewidth/missingzero/escape/duplicatecontract/legacytransport checks and real NotificationMonitor audit-before-send timeout test. No frontendasset changes/rebuild; prior85SSRcases retained. Offline .verification/index-tables-preview.html uses exact rich HTML, expandedforreview; advancedcollapse/expanded tested360/390/1366px no horizontal/tableoverflow. Nativephoneclient not observed. No synthetic alert sent.
+Backendonly4files deployed backup/opt/index-desk/releases/index-tables-20261103T193406Z. Guarded baseline from priorindexreleasezip plusHEADnotifications; existingenv/source/data invariants preserved. Healthok; news/contextworkersrunning; renewalownertrue/persistencefalse. Cloudofflinecheck versionindex-tables-v1/methodsendRichMessage/6tables/6378bytes/auditmanifest correct. Deployrunner .verification/deploy_index_tables_20261104.py parses only olddeployer CODEliteral to reuse reviewed preservation/rollback guards; never imports/executes previous deployer. Docs/TELEGRAM_INDEX_LAYOUT.md updated with latest transport/layout and priorrelease history retained. New eligible combined index messages use native tables; no actual phone receipt verified. Existing dirty work preserved, no commit.
+## 2026-11-04 IST: final handoff and GitHub publication blocker
+User requested GitHub push, then a handoff for a new session. Created local commit c0cab86, "Add market news, NSE briefings and clearer Telegram index alerts": 48 source/test/doc files, 2978 insertions and 84 deletions. Pre-stage and staged scans against actual private local environment values found no credential leakage. Ignored environment, secrets, runtime data and verification artifacts were excluded; tracked generated frontend/dist/index.html was deliberately left modified because matching built assets are ignored. Do not blindly stage generated outputs.
+GitHub publication did NOT succeed. Fetch and normal push to origin main (https://github.com/18Rishabh/mlData.git) failed because HTTPS terminal authentication is unavailable; no credential helper, gh or process GitHub token is available, and connected GitHub app repo lookup returned NOT_FOUND. Local commit is preserved; remote state has not been refreshed. After user signs into GitHub with repository access, fetch/review then normal push; no force or amend. Do not ask for secrets in chat or claim this commit reached GitHub. Git requires per-command -c safe.directory=D:/mlData/mlData in this environment.
+Updated docs/NEW_CHAT_PROMPT.md to replace stale September deployment/renewal claims with the current Oracle, news/context/table releases, validation, pending phone observations and GitHub blocker. These handoff/prompt edits are uncommitted after c0cab86; inspect live status next session. No source, deployment, broker renewal, environment or Telegram changes in this final handoff turn; no tests rerun for documentation-only changes.
+Latest prior production evidence remains .verification/index-tables-deploy-result-20261104.json: health ok, native formatter index-tables-v1/sendRichMessage/six tables/6378 bytes, news/context running, sole renewal owner true, persistence pending false, environment/data preserved and hashes verified. Latest release /opt/index-desk/releases/index-tables-20261103T193406Z. Actual native phone rendering/first genuine new-format receipt and first scheduled NSE briefing remain unobserved; initial context movers were unavailable. Observe real eligible events and acknowledgements in proper windows, without forced messages or invented data. Latest completed checks remain 326 backend tests, prior 85 SSR/render cases and production build. This handoff does not constitute a fresh runtime/profile check.
+## 2026-11-04 IST: Indian-market skill and repository integration research
+
+User asked about adapting Jakeschincariol/day-trader-skill to India and searching Indian-market GitHub repositories. Reviewed upstream rules/simulation, official dhan-oss/dhanhq-skills and DhanHQ-py, marketcalls vectorbt-backtesting-skills/OpenAlgo, jugaad-data, an Upstox forward collector and an NSE options backtester. Findings, source links, licensing qualifications and staged implementation plan: docs/INDIAN_MARKET_REPO_REVIEW_20261104.md. Verified existing offline NIFTY ORB replay/report tools locally; do not describe them as absent or production-ready. Recommended index setup-outcome research first, separate option OHLC studies and optional seeded scenarios later. Official Dhan expired options are rolling ATM-relative candles, not documented historical bid/ask books; changing-strike series cannot stand in for a held contract. No third-party skill/code installed or executed, application code changed, tests rerun, broker request, cloud access, deployment or Telegram send. Research only; implementation remains proposed. Existing local commit/authentication blocker and dirty generated/handoff changes preserved.
+
+## 2026-11-04 IST: Indian index outcome study implemented locally
+
+Implemented first integration stage in research/paper/index_study.py, with original project code (no upstream package installation or copied implementation). Offline NIFTY/NSE, BANKNIFTY/NSE and SENSEX/BSE support; explicit dated IST windows; first 15 completed 1m candles plus two consecutive strict closes; one signal/session. 5/15/30m directional index points and favourable/adverse excursions exclude confirmation-bar extremes. Gaps before signal withhold it; later gaps/pending/beyond-close outcomes remain distinct from measured zero. No trade fills, option returns, stop/target-order outcomes or win probabilities. Bounds, finite/OHLC/time/order validation, explicit assumed historical availability, saved columnar Dhan chart importer with declared epoch/start convention, input hashes and no-overwrite output. No fetching or environment loading.
+
+Paper Trading browser-local file import now accepts a separate index-study-report-v1 schema, with strict structural/value/count validation and mobile cards/details; legacy paper/account reports preserved. Deliberate synthetic input/report fixtures added. docs/INDEX_STUDY.md describes commands, schema, limitations and remaining work; research README/repo comparison linked. 58 offline paper tests, 51 frontend unit tests, 89 SSR cases and production build passed (existing chunk warning). Headless Chrome real file-import/details/error/escape/missing-vs-zero checks passed 1366/390/320px with no overflow/runtime errors; all API calls intercepted, no external or mutating requests; mobile screenshot inspected. Browser checks: frontend/tests/index-study-browser.mjs; ignored results .verification/index-study-browser/results.json. Build output .verification/index-study-build preserved existing tracked frontend/dist/index.html modification. Scoped whitespace check passed; full backend suite not rerun because backend app unchanged.
+
+Local only: no deploy, cloud access, credentials, renewal change, synthetic Telegram, commit or GitHub push. Automatic historical collection/cache workflow, real source/calendar verification, out-of-sample study, exact-contract option OHLC study and Monte Carlo remain pending. No real historical dataset was fetched or profitability result established. Existing local c0cab86/auth blocker and prior dirty handoff/prompt/generated changes preserved.
+
+## 2026-11-04 IST: index study report viewer deployed
+
+User explicitly requested deployment and feature/upstream explanation. Read-only Oracle preflight healthy: service active, news/context running, renewal owner/enabled true, failure_kind null, persistence false; frontend matched prior reviewed release. Revalidated 58 paper tests, 51 frontend unit tests, 89 SSR cases and production build (existing chunk warning). Frontend-only three-file release /opt/index-desk/releases/index-study-20261104T181703Z: JS index-Sqin-dyV.js, CSS index-DOXWNMAY.css. Published immutable assets first then atomic HTML replacement; previous assets retained. Verified local HTTP page/asset hashes and environment bytes/owner/mode/inode, all backend source hashes, existing SQLite identities and unchanged service identity/restart count. News/context running, renewal owner true, persistence false, health ok. No backend restart, environment/credential edit, broker request or Telegram send.
+
+Actual private HTTPS ?view=paper opened in integrated browser, new import guidance present, synthetic report selected through native file chooser (browser-local, no server upload); all outcome cards displayed, explanation expanded by click, 390px viewport no horizontal overflow, new JS confirmed. This does not verify real historical data or profitability. Only viewer deployed: offline index_study.py/importer remain local commands, not a scheduled cloud strategy/data collector/API. Upstream day-trader-skill supplies conceptual replay/closed-bar workflow inspiration only; no upstream code/package installed or vendored, no US broker/strategy pack or Monte Carlo enabled. Existing production signal/news/options/alert rules unchanged. docs/INDEX_STUDY.md updated. Ignored runner .verification/deploy_index_study_20261104.py and safe result .verification/index-study-deploy-result-20261104.json. Git publication still blocked/unattempted; local edits uncommitted and generated-file boundary preserved.
+
+## 2026-11-05 IST: page-by-page UI refresh implemented locally (not deployed)
+
+User requested a friendlier visual UI with icons/colour/tables/headers/symbols and page-specific priorities. Added PageGuide.jsx + workspace.css across all 8 pages: distinct section icons/accents, selected index + NSE/BSE badges only on scoped pages, explicit shared-page/report scope, snapshot/input status, numbered keyboard-focusable section jumps and compact phone navigation guides. Existing Guided view preference hides the reading guide without hiding the title/context. Reordered actual Alerts DOM so recorded changes precede monitoring/auth/delivery settings; hooks/polling/filters unchanged. Research import/results now precede prospective plans; richer local-only file picker/empty state, study coverage tiles, semantic desktop comparison table and phone cards. News EOD context collapsed by default; page anchors and options/context/history/learn sections identified. Existing component caveats/calculations/freshness and Telegram/broker rules preserved.
+
+Validation: 51 frontend tests, 97 SSR cases, production build (existing chunk warning), 24 page/width browser combinations at1366/390/320, legacy chart/crosshair/touch/report checks at3widths and dedicated index-import checks at3widths passed. Unique jump targets/focus/disclosure, correct shared scope, guide toggle, alert/report DOM priority, table/card visibility and no horizontal overflow verified. Desktop/mobile screenshots inspected. All browser APIs intercepted; no external/mutating requests or uncaught runtime errors. Existing synthetic options fixture logs duplicate mock-expiry React-key warnings; no live-provider validation. Legacy browser test had an outdated ambiguous chartHost locator because of existing second DEMA chart; scoped primary interactions to chartCard .chartHost. Ignored QA .verification/workspace-browser/results.json, .verification/browser/results.json, .verification/index-study-browser/results.json. docs/UI_REFRESH_20261105.md records details. Build .verification/workspace-build/index.html references index-agUiESJ5.js and index-C25VG-u6.css; folder also retains earlier generated assets, so future release packaging must select only current HTML-referenced assets.
+
+No new deployment, cloud access, environment/credential edit, backend code change, send, commit or GitHub push. Current production is still index-study-20261104T181703Z with prior design. Previous dirty work and tracked generated-file boundary preserved. Backend/paper suites were not rerun for this frontend-only presentation change. New UI awaits a new explicit deploy request; use reviewed baseline/atomic frontend rollout, preserving cloud renewal/service/data.
+
+## 2026-11-05 IST: UI refresh deployed and production tested
+
+User requested deploy and test. Revalidated51frontendtests/97SSR/build, matched production baseline to prior index-study release, uploaded only3current HTML-referenced frontend files. Release backup /opt/index-desk/releases/workspace-ui-20261104T183751Z (UTC), JSindex-agUiESJ5.js/CSSindex-C25VG-u6.css. Assets published before atomic HTML; old assets retained; no backend restart. Remote source/served hashes, environment bytes/ownership/mode/inode, backend source and existing SQLite identities preserved. Final read-only postflight after browser tests: healthok/serviceactive, news/contextrunning, renewalowner/enabledtrue, persistencefalse/failurekindnull.
+
+Actual private HTTPS shared browser: all8page headings/guide targets and no overflow at1366; bottomnav/More and allguide clicks/focused destinations at390/320. Total24page-width combinations passed; no desktop uncaught runtime errors. Guide toggle and explanation disclosure worked. Imported synthetic report using actual filechooser; desktop table visible1366, mobilecards390/320, no overflow, clear synthetic label; no server report upload. UI/navigation/viewer verification only, not market-hours freshness or real performance. No syntheticTelegram, credential/environmentchange, forced broker rotation, commit or GitHubpush. Docs/UI_REFRESH_20261105.md updated. Ignored runner .verification/deploy_workspace_ui_20261105.py reuses definitions of reviewed prior frontend-only deployer (main not executed), selecting only current referenced assets; preservation and rollback guards retained. Safe records .verification/workspace-ui-deploy-result-20261105.json and workspace-ui-postflight-20261105.json. This supersedes prior local-only UI status. Earlier local/dirty/generated boundaries preserved; GitHub auth blocker remains.
+
+## 2026-11-05 IST: structured recorded-alert cards implemented locally (not deployed)
+
+User supplied dense SENSEX DEMA screenshot and requested interpretable UI instead of semicolon text. Read-only cached production notifications confirmed saved structured events exactly match its3five-minute CLOSED ABOVE and2fifteen-minute FAILED BREAK BELOW observations; no broker request/send/write. Added AlertCard.jsx/alertPresentation.mjs/alertCards.css, integrated in Notifications while preserving polling/sound/read/filter logic. Historical symbol/time/read badges; recorded option WAIT/watch separate from line changes; timeframe sections with reference/event/level tables and plain explanations; FAILED BREAK BELOW correctly Returned above, inverse Returned below; unknownsneutral, missing notzero, source prices precision preserved, original message retained under details. Referenceboxes/visible nextcheck, setup/context facttiles and preserved pattern warnings. Archived Greek panel labelled atalerttime; default/current uses unchanged, nullreview tolerated. No market/entry decisions inferred or backend changes.
+
+55frontendtests/110SSR/buildpass(existingchunkwarning); Chrome1366/390/320 passed exact5observations/2frames, definitions, keyboard/pointer disclosures, original source, filter/read, escape, missing-vs-zero and pattern cautions; no page/table overflow, uncaught runtimeerrors or external/mutatingAPIrequests in intercepted offline tests. Desktop/mobile screenshot inspected; isolated screenshot hides navonly whilecapturing to avoid sticky overlay. docs/ALERT_CARD_LAYOUT_20261105.md. QA .verification/alert-card-browser/results.json; source fixture frontend/tests/alert-card.fixture.mjs; build .verification/alert-cards-build current HTML references index-InzdJwup.js/index-C0DWPQyq.css (olderassets retained in ignored folder; only package current references forfuturedeployment).
+
+Localonly, no new deployment/env/credential/renewal/Telegram changes, commit or GitHubpush. Production remains workspace-ui-20261104T183751Z with prior alert rendering. Previousdirtywork/generatedboundary preserved. Backend/paper suites notrerun for frontend presentation. Await new explicit deployment request and validate real production cards after release; this change does not rewrite existing Telegram messages.
+
+## 2026-11-05 IST: structured alert cards deployed
+
+User explicitly requested deploy. Revalidated55frontendtests/110SSR/build(existingchunkwarning). Baseline matched prior workspace release; frontend-only3files atomically published, oldassets retained, private backup /opt/index-desk/releases/alert-cards-20261104T185551Z. CurrentJSindex-InzdJwup.js/CSSindex-C0DWPQyq.css. HTTP/sourcehashesverified; backend source, envbytes/owner/mode/inode, existingSQLiteidentities and service identity preserved; no backendrestart. Actual privateHTTPS savedSENSEX LEVELWATCH verified2frames/5rows,2Returnedabove,recordedWAIT and full original source; no page/tableoverflow1366/390/320. Disclosures opened by keyboard. First production pointer click timed out waiting stable target in shared browser; localChrome pointer checks passed, no production pointer pass claimed. Final SSH postflight healthok/serviceactive/news+contextrunning/renewalowner+enabledtrue/persistencefalse/failurekindnull.
+
+No backend/Telegram/rule changes, synthetic message, credential edit, forced broker request, commit or GitHub push. docs/ALERT_CARD_LAYOUT_20261105.md updated; this supersedes local-only status. Ignored .verification/deploy_alert_cards_20261105.py reuses reviewed definitions with main guards and current HTML asset selection; safe deploy/postflight JSON nearby. Existingdirty/generatedboundaries preserved. Deployment verifies presentation and service health, notmarket-hoursfreshness or profitability.
+
+
+## 2026-11-05 IST: clearer chart workspace implemented locally (not deployed)
+
+User approved the detailed chart cleanup plan and requested implementation, tests and review. Replaced Chart internals with ClearChart.jsx while retaining Research export and exact-option reuse. Clean defaults: candles, EMA20/50, nearest enabled reference below/above and RSI; extra averages/markers/labels/zone families off. Clean/Levels/Custom, independent RSI/MACD/ADX-DI panes with shared time/range, Compare, expanded view, saved device preferences and dynamic legends. Persistent completed-candle inspector matches exact time/frame across OHLC/averages/all indicators; unavailable distinct from zero, close/start IST and historical/freshness labels. Multiple events per candle accessible, family filters, optional grouped markers respecting labels, gold selected event and existing evidence/concerns/next-check details. Setup transitions neutral; current references not historical evidence. Developing yellow snapshots remain freshness gated and separate. Exact-option Chart now receives its existing usable result; no identity/freshness rules changed.
+
+Review fixed range intent being lost because Lightweight Charts paints range commands asynchronously before pane recreation; synchronous initial dimensions and resize/range preservation checked. RSI/ADX 0-100 thresholds and MACD zero remain visible. 59 frontend unit tests,116 SSR/build pass(existing chunk warning). New chart browser suite and existing chart/report,momentum/history,exact-option,candle/developing and pattern/stale suites passed1366/390/320, no uncaught runtime errors/page overflow. New suite intercepts all external/API traffic, tests polling selection retention,touch,multi-event,escaping,preferences,missing/zero and empty history. Existing options mock-expiry duplicate-key fixture warnings remain. Desktop/mobile screenshots inspected. Docs/CLEAR_CHART_20261105.md records workflow/review/limits; README linked. Ignored QA .verification/clear-chart-browser/results.json and existing browser results; build .verification/clear-chart-build references index-DlGxeCwd.js/index-DpJ7CPz7.css. Preserve older generated assets and select current HTML references if later deploying.
+
+Local only: no cloud/deploy/environment/credential/renewal/broker/Telegram action, commit or GitHub push. Production remains alert-cards-20261104T185551Z. Existing dirty work and tracked generated-file boundary preserved. Backend/paper suites not rerun for presentation-only work. Production chart behavior and market-hours freshness not checked; deployment requires a new explicit request.
+
+
+## 2026-11-05 IST: clear chart deployed and production tested
+
+User explicitly requested deploy. Revalidated59frontendtests/116SSR/build(existingchunkwarning), Oracle preflight matched reviewed alert-card baseline. Frontend-only3files atomically published; priorassets retained. Release backup /opt/index-desk/releases/clear-chart-20261104T192726Z; JSindex-DlGxeCwd.js/CSSindex-DpJ7CPz7.css. Source/HTTP hashes, environmentbytes/metadata/inode, backend source, existingSQLiteidentities and service identity preserved; no backendrestart. Actual privateHTTPS Overview tested1366/390/320:Clean+RSI reset,Compare3panels,realhistoricaleventdetails,expand/open-close,nohorizontaloverflow. Additional1/15/5timeframe inspectormatch,Levelspreset,keyboardhelp passed; exactreleasedJS observed. Off-hours historical snapshot clearly labelled; notmarket-hoursfreshness verification. LocalChrome touch emulation passed previously; no physical phone touch claim.
+
+Final SSH postflight healthok/serviceactive/news+contextrunning/renewalowner+enabledtrue/persistencefalse/failurekindnull. No credential/environmentchange, forced broker rotation, syntheticTelegram, commit or GitHub push. Docs/CLEAR_CHART_20261105.md andREADME updated. Ignored deployrunner .verification/deploy_clear_chart_20261105.py reuses reviewed frontend-only guard definitions, reviewedalert-cardbaseline and current HTML assets. Safe .verification/clear-chart-preflight-20261105.json,clear-chart-deploy-result-20261105.json,clear-chart-postflight-20261105.json and production browser record. This supersedes local-onlychart status. Existingdirty/generatedboundary preserved.
+
+
+## 2026-11-05 IST: autonomous trading repository research and detailed plan
+
+User requested detailed review of tradermonty/claude-trading-skills and a reliable/fast personal autonomous-trading plan. Reviewed selected upstream README/canonical index/workflow/skill documents, sizing source, license/dependencies and official Dhan/SEBI/NSE sources. Deliverable docs/AUTONOMOUS_TRADING_PLAN_20261105.md maps research/screening/sizing/gates/journal reuse to India, current implementation gaps, cash-stock selection, data/provenance, chronological testing, deterministic strategy/risk/OMS, durable reservations and reconciliation, timeout/partial-fill/restart safety, operator controls, observability/performance targets, staged delivery and acceptance gates. Source main mutable; no exact commit pin/full security audit/upstream test execution claimed. Upstream explicitly not fully automatic execution platform; production lifecycle labels do not prove financial/security verification. Pre-trade CLI valid non-GO exit0 pitfall recorded. MIT upstream; dependency terms separate.
+
+Important official findings: Dhan sandbox is integration testing, not live-data virtual-money paper trading; account kill switch requires flat/no pending orders, separate from account-wide Exit All; API MARKET becomes MPP limit, no guaranteed fills; current support rate10order/s and external order staticIP. NSE allAPI tagging/threshold/hosting distinctions and newerApril2026application ZIP need broker-specific current confirmation. DhanCloud alternative documented10hcycle, externalDB support, usage estimator and exemption from externalstaticIP requirement; no adoption/credential-owner change. Local source has diagnostic Dhan Shadow Stream explicitly not alert/candle feed, not absence of all streaming. Existing offline index/replay tooling and strict missingbooktimestamp/provenance limits preserved.
+
+Optional questions pending: targetcash/ETF vsindexoptions,style,capital,monthlybudget. Plan assumesDhan/India/5-15m liquid cash pilot and options later, not user-confirmed thresholds. Research-only: no upstream installation/execution, applicationcode/policychange, test rerun, brokeraccount/cloudaccess, orders, paid resource, deployment, Telegram, commit orpush. Existing production clear-chart release and dirtytree preserved. Runtime remains analytics-only; future live implementation/enablement is a separate staged scope.
+
+
+## 2026-11-05 IST: stock research and automatic paper foundation implemented locally
+
+User requested implementation of the autonomous-trading first stage and review of the Medium seven-skills article. Added independent More -> Stocks & paper (?view=stocks): bounded NSE EQ watchlist, Dhan read-only instrument/daily/5m/quote adapter with shared pacing/caches, deterministic closed-bar daily trend/momentum/opening-range evidence, explicit missing/freshness blockers, checklist and source-hashed JSON brief. Article ideas adapted to business quality, verified earnings/cash flow, valuation scenarios and thesis risks; fundamentals/valuation unavailable until sourced. Checked primary Anthropic financial-services and Daloopa documentation; no skill/plugin/package installed or executed.
+
+New backend paper worker is dormant until explicit dated config/assumptions, persists SQLite alongside snapshot DB, independent of browser, 15sec observations only during regular weekday session. Cash/long-only fixed hypothesis, startup baseline/no historical replay, first-signal single attempt, durable cash/risk/capacity reservations, later-quote limit/depth simulated fills, sampled stop/2R/session/manual exits, stale/missing marks unavailable, latched loss halt, pause cancels pending, restart/gap recovery drops pending and re-baselines, generation guards and previous-run archives. No broker-order client or real execution endpoints; shared existing Dhan auth/renewal untouched. Source receipt+last-trade timing does not prove book freshness; costs illustrative, no queue/partial fills/calendar/tax completeness/profitability claim. Routes have same-origin/custom-header paper controls. Server errors sanitized; no mock fallback.
+
+Final validation:349backendtests,62frontendunit,123SSR,build passed(existing chunk warning). New intercepted browser checks1366/390/320 passed research/refresh/export, explicit start/pause/exit, persisted reload, unavailable-PnL, no overflow/runtime errors. Existing workspace24page-width cases passed; known synthetic option-key warnings persist. Desktop/mobile screenshots inspected. Tests use fixtures/mocks; no actual broker account/entitlement/feed or market-hours validation. docs/STOCK_RESEARCH_PAPER_20261105.md records operation, assumptions, article sources, gates and verification; README/roadmap linked. Ignored build .verification/stock-research-build currentHTML refs index-B79oORdH.js/index-Cr9Hwzb8.css; package only current references if later deploying. Requires backend and frontend rollout, not prior frontend-only deployer unchanged.
+
+Local only: no deployment, cloud access, credentials/environment/token-owner changes, paid resources, messages, commit/push or live orders. Production remains clear-chart-20261104T192726Z. Extensive prior dirty work preserved, including preexisting tracked frontend/dist/index.html. Two accidentally generated initially-clean backend pyc files were restored byte-for-byte from HEAD; no generated deliverables intentionally changed. Remaining autonomous-live roadmap gates are not complete. No new local renewal process. Handoff appended without rewriting its existing mixed-encoding bytes.
+
+
+## 2026-11-05 IST: chronological equity decision replay and cost sensitivity (local only)
+
+User asked to continue the plan. Added equity_replay.py service, journal integration in equity_paper.py, recording GET and same-origin replay POST, offline research/paper/equity_replay.py CLI and dashboard export/replay comparison. New equity_decisions table records INIT, observed snapshots, PAUSE, EXIT_REQUEST, recovery flags and sequence/previous-event/before-after hashes atomically with account updates. Replay constructs fresh state, preserves original decision timezone strings, verifies every transition/final state and rejects missing/reordered/tampered/unsupported recordings. Uses same pure observation/pause reducers as worker. New read transaction gives consistent export; replay is isolated from current account and single-flight per engine. CLI bounded64MiB, rejects nonfinite JSON, sanitizes failure and refuses output overwrite. No network transport or order interface in replay.
+
+Cost sensitivity doubles fee/slippage while recomputing cash/risk/quantity/fills on same observed path/operator controls. Report records coverage/unavailable/blocked rows, absent independent book times, gaps/recoveries, realized/marked PnL, observed drawdown and unresolved positions. Missing marks remain unavailable. Hashes are internal consistency evidence, not exchange authenticity. Recorded derived snapshots/source hashes do not include raw OHLCV/ticks; this is a paper-decision audit, not independent historical strategy recomputation, holdout or profitability evidence. Same-path controls can reflect hindsight. All results remain RESEARCH_ONLY/live_execution_qualified=false.
+
+Retention2500events/account,17500globally,7days; export64MiB. Pruned/legacy accounts lacking INIT are explicitly incomplete; never backfilled from current state. Start a fresh virtual run only through existing pause/flat controls. Added mobile comparison/report export; rejected replay clears prior result, account mismatch hides old report, end time distinguishes snapshot from current valuation. Existing offline Paper Trading viewer unchanged; new schema not supported there. Docs/EQUITY_DECISION_REPLAY_20261105.md, source README, research README and roadmap document usage/limits/remaining gates.
+
+Validation362backendtests pass (13new replay tests); final targeted13 pass after export-size guard. Frontend62unit/127SSR/build pass; existing bundle warning. Intercepted browser1366/390/320 pass recording/report downloads, null marks, doubled costs, unresolved warnings, keyboard disclosure, incomplete-error clearing, persistence reload, no overflow/runtime errors/external requests. Desktop/mobile screenshots inspected. Build .verification/equity-replay-build currentHTML refs index-7BQkJkFN.js/index-Cr9Hwzb8.css, only package current references if later deploying; QA .verification/stock-research-browser/results.json now includes replay checks. Source whitespace checks pass. Backend tracked pyc clean; preexisting frontend/dist/index.html dirty preserved.
+
+No deployment/cloud/account/credential/environment/renewal/message/commit/push action. Production remains clear-chart-20261104T192726Z. Only fixture/mocked transports tested; no authenticated broker request, real market-hours source qualification, live fill or measured strategy performance. Independent dated raw-data collection/recomputation, chronological holdouts and multi-session market-hours paper qualification remain next gates. Live execution remains absent. Prior dirty work preserved; handoff appended without rewriting mixed encoding.
+
+
+## 2026-11-05 IST: Codex Security Standard scan completed
+
+Scan aaa42f76-f980-44fc-b38b-f187f3ad37a8 completed with two LOW findings: default development Compose PostgreSQL uses a source-known initialization password with host-wide port publication; watchlist-specific full instrument-master caching permits repeated large refresh work under the lock shared with paper observations. Production/public exposure not established; PostgreSQL unused by current app and absent from production Compose. Current cash/paper feature documented local. Redis candidate rejected because remote unauthenticated access was not proved against image protected-mode semantics.
+
+Offline static review covered all 148 core Python/JSX/MJS source paths and 78 backend/frontend test files; 252 unique source/config/operational-doc paths overall. Historical docs sampled; private env/token/key stores, runtime databases, vendored dependencies and generated frontend bundles excluded. No current CVE/advisory audit or runtime tests/attack execution. Service ownership and private access based on current Oracle documentation, not live verification. Workbench warned working-tree contents changed during scan and saved results for original snapshot; refresh affected source before remediation. Existing dirty work preserved.
+
+Generated report and canonical artifacts retained in Codex Security scan state under mlData/c0cab86f4fe5b65b9a59c0438818ac71b67d0124_20261104T200834Z__zd6xhmb. Derived hardening portfolio recommends proportionate local fixes; no architectural rewrite or fixes implemented. No cloud/broker/network/credential/renewal/Telegram/deployment/commit/push action. This handoff append is the only repository edit by this scan.
+
+
+Final replay QA follow-up: final local-browser run completed with exit0 after all1366/390/320 assertions passed and Test cleanup complete. Windows browser shutdown was slow; isolated native port/process inspection and cleanup required approved escalation because sandbox denied inspection. Only the process verified as stock-research-browser.mjs and its children were stopped. Final browser tests ran with approved local escalation; external/API requests remained intercepted. A temporary remote-browser harness experiment was reverted; final harness uses local Chromium and closes remaining Vite HTTP connections. No product/cloud/credentials changes resulted. Build remains index-7BQkJkFN.js/index-Cr9Hwzb8.css. Final browser helper cleanup completed, not left pending.
+
+
+## 2026-11-05 IST: both security findings fixed locally
+
+User approved fixes for scan aaa42f76-f980-44fc-b38b-f187f3ad37a8. Refreshed live dirty sources before patching. Removed only development PostgreSQL host-port publication; retained service, backend dependency and pgdata volume. No existing database/password/volume changed. README documents internal-only access and recreation requirement. Production Compose and Oracle deployment unchanged.
+
+EquityData now owns a separate one-key hourly/IST-day master cache and global failure cooldown, unaffected by arbitrary watchlist/snapshot/bar cache eviction. Parses bounded20000 NSE EQ identities once; returned selections are copies retaining hash/date and conflicting/missing identities remain unavailable. Browser refresh admission permits one active refresh, rejects additional distinct refreshes without queueing, and blocks new browser work while scheduled paper refresh waits/runs. Paper worker explicitly selects scheduled mode with separate two-key cache capacity. Already-active research/upstream latency can still delay an observation; no freshness guarantee/general HTTP-flood protection claimed. Shutdown closes added caches. Shared provider pacing/auth/renewal unchanged.
+
+Verification: syntax parse4affectedPythonfiles;4new mocked security tests (distinct lists+100key churn one fetch, global failure cooldown/retry, conflict/day rollover,60request queue/cancellation/paper admission),23existing equity research tests and13replay tests PASS. Docker Compose canonical model check confirms no PostgreSQL host publication and retained pgdata; scoped whitespace check PASS. Windows restricted test run stalled before test setup in asyncio socketpair; stopped only its returned command sessions and reran mocked tests with approved local access, all passed. Initial fixture stub corrected; initial Compose unsupported flag replaced with installed supported config invocation, filtered output only. Fresh independent prepatch and postpatch read-only reviews completed; postpatch found no concrete bypass/regression. No tracked bytecode changes.
+
+Changes: docker-compose.yml, equity_data.py, equity_paper.py, new test_equity_refresh_security.py, existing test_equity_research.py fake-source keyword compatibility, README, STOCK_RESEARCH_PAPER_20261105.md and this append. No production deployment/recreation, cloud/broker call, credentials/environment/renewal/messages, commit/push, or unrelated dirty/generated reset. Completed scan remains historical; no sealed scan artifact/status edited. Deployment behavior unchanged until separately requested release. Existing dirty/untracked boundaries preserved.
+
+
+## 2026-11-05 IST: stock lab deployed, independent bar study and operations evidence
+
+User explicitly requested deploy, continued implementation and an easy interactive UI, with a plan for independent historical testing/market-hours qualification. Read handoff/README/dirty tree; preserved extensive prior edits. Added equity_backtest.py independent OHLC engine and bounded same-origin history/backtest routes (4MiB, one compute/request perinstance), raw dataset import/save/report export, chronological development/later holdout, doubled-cost sensitivity, session inspector and outcome curve stopping at missing data. One NSE EQ symbol/study; whole-share costed risk sizing, fixed capital reset/session, earliest first opening-range attempt, next-open entry, worse gap stop, stop-first ambiguous bars, explicit intrabar time unknown, missing daily/history/sessions unavailable. No precomputed paper scores used as historical signals. Source/hash/spec/cost/limitations retained; no untouched holdout/profitability qualification claimed.
+
+UI now has3numbered expandable workspaces, one open at a time: Inspect stocks, Test historical evidence, Monitor paper trading. Page guide opens/focuses matching section. Assumptions collapse and results scroll into view after study; input changes clear reports/consent. Replay/download controls grouped under evidence. New StockBacktest.jsx/equityStudy.mjs and responsive CSS, keyboard/select/large touch targets, desktop/phone cards. Added transactional equity_session_evidence daily summaries retained90days alongside7day raw journals, coverage/fresh quote/gap/clock/regression/recovery/book-time diagnostics,20date initial operations target; never live qualified. Paper account not auto-configured. Existing offline Paper Trading viewer unchanged. Concurrent security hardening of shared master cache/scheduled refresh priority was preserved/included and full-suite tested; development Compose changes not deployed.
+
+Important live-source corrections: detailed Dhan master SYMBOL_NAME is a company name; UNDERLYING_SYMBOL carries TCS etc. Fixed mapping plus public-row regression; no guessing when a present underlying field is blank. Real TCS data had72bars09:15..15:10, not75. Verified current official NSE CAS page: eligible cash names enter auction at15:15. Added equity_session.py common conservative cash pilot prefix09:15..15:15 for all symbols, entrycutoff15:00, exits from15:05, no auction quote fills/marks. This prefix is not a full exchange session or historical CAS membership classifier. Bumped bar/paper/replay models to v2; current policy cash-continuous-prefix-v1 explicitly required in accepted config. Stale clients must refresh. Legacy paper strategy entries enter REVIEW_REQUIRED and legacy summary evidence is excluded, not reinterpreted. Added tests for auction quote refusal,72bar coverage, old-policy rejection/review, legacy-summary exclusion. Corrected rupee/arrow labels using Unicode-safe editing; PowerShell-piped literal Unicode had produced '?' in a chart label during QA.
+
+Final local checks:385backendtests,66frontendunit,131SSR/build pass(existing bundle warning). Local intercepted Chrome1366/390/320 passes progressive nav, historical acquisition/holdout/session selection, research/export, paper/replay and errors, readiness, no overflow/runtimeerrors; screenshots inspected. Final real isolated production Chrome1366/390/320 passes off-hours BLOCKED TCS research, actual data acquisition and v2 study, session selection, paper no-account/readiness, oneopenstep/nooverflow, exact releasedJS,0uncaught errors/0unexpectedmutations. It blocks all nonGET except stateless history/backtest; no paper start/control invoked. Shared integrated-browser pointer/download instrumentation timedout on some actions; no shared-browser download-event pass claimed. Dedicated Chrome fixtures export checks pass, actual production screenshots inspected. Local browser helpers closed with exit0; approved local/network escalation used because sandbox restricts helper cleanup/SSH.
+
+Deployment reviewed against live preflight and last known manifest; all unrelated backend source hashes matched. Scoped runner .verification/deploy_stock_lab.py publishes only9backendPython+3currentfrontend files, stages/validates/backups, brief stop/start, preserves environment bytes/metadata/inode, unit and existing SQLite identities; no env writes/restores or data replacement. Earlier releases stock-lab-20261104T205837Z and211009Z superseded after real-source fixes. FINAL /opt/index-desk/releases/stock-lab-20261104T212325Z, JSindex-DnJR9x2S.js/CSSindex-JpEtzSqq.css. All12 source/served hashes verified. Final postflight healthok/serviceactive, news/context running, renewalowner/enabledtrue, persistencependingfalse/failurekindnull, worker available, accountNone, liveorderfalse, observedoperationsdates0/20. Cloud sole token renewal unchanged; private env/credentials never printed/copied/edited. Original snapshot/other DBs unchanged identities; new dedicated paper DB/tables persist. Prior immutable assets retained; rollback restores source/HTML without restoring env or deleting data. No forced credential refresh, paid resource, syntheticTelegram, commit/push.
+
+Real historical QA captured140daily/1296five-minute bars forTCS, requested2026-10-08..<2026-11-05:18complete72bar prefixdates from20declaredweekday candidates. Missing2026-10-20 and2026-11-04 withheld; not automatically classified as holidays. Current sample has been inspected and cannot be called untouched holdout. Report alwaysUNQUALIFIED_RESEARCH/liveexecutionfalse, full period net unavailable if declared data missing. Stateless smoke never configurespaper. Ignored evidence .verification/stock-lab-real-check.json, stock-lab-postflight.json, stock-lab-deploy-result.json andstock-lab-production/results.json/screenshots. Rawmarket QA data is private routine evidence, not promoted/share artifact. Final build .verification/stock-lab-build; selectonlycurrentHTMLassetrefs ifpackagingagain.
+
+Docs/STOCK_LAB_RELEASE_20261105.md contains full use/architecture/tests/production results/nextgates; README and prior plan/implementation docs link current release and supersede earlier local-only/clock status. Source whitespace checks pass, tracked backendpyc clean; preexisting frontend/dist/index.html dirty preserved (no generated dist build written there). Remaining: verified calendar/adjustments/historical identities/dated universe, genuinely reserved new holdout/baselines, explicit dated virtual settings and representative real market-hour sessions, operations/recovery drills, later separately reviewed execution lifecycle/broker/regulatory gates. No live orders exist. Cannot manufacture20 elapsed live observation dates during this off-hours deployment. Handoff appended in UTF8 without rewriting existing mixed-encoding bytes.
+
+
+## 2026-11-05 IST: historical dataset audit implemented locally
+
+Continued requested stock-lab implementation with new equity_audit.py and StockDataAudit.jsx. Server validates the same bounded raw bars as backtest, annotates annual NSE cash 2026 holiday baseline from official NSE/CMTR/71775 (2025-12-12, reviewed2026-11-05), distinguishes72bar pilot prefix/extra tail/missing/partial/holiday-data conflicts, detects omitted internal weekday candidates, exposes uncovered years and unsupported Muhurat. Annual schedule only; no complete amendments feed or historical-session-hours verification claimed. Uploaded verified/audit/source assertions cannot upgrade historical identity or corporate-action/adjustment evidence. All remain unqualified. Deterministic audit-method/calendar/data fingerprints; report recomputes audit and includes method in frozen spec. No silent holiday exclusion, sample/holdout change or missing-return-to-zero.
+
+Added bounded same-origin stateless POST equities/audit sharing study admission flag. UI audits both history downloads and JSON imports before accepting dataset, clears old report/consent, disables inputs during work, shows four quality cards, expandable date filter/actions/identity/calendar source, standalone audit save plus report evidence. No broker calls by audit. Offline captured TCS audit:18full windows,1scheduledOct20Dussehra,1missingNov4; latter unresolved, period P&L unavailable. No new broker source request or paper configuration.
+
+Verified local393backendtests (8newaudit cases),66frontendunit,137SSRrender, Vite buildpass(existing chunk warning; ignored .verification/stock-audit-build assets index-CipYiTzd.js/index-UAqRt4-A.css). Fixed new API test fixture duplicate router prefix after initial404; rerun full suite pass. Extended intercepted browser harness for audit import/filter/download at1366/390/320; run81426 started but did not return final result before environment/session refresh, afterwards process session unknown. DO NOT claim browser audit pass; completion/helper state needs rechecking. Last new screenshot study1366exists, no audit screenshot confirmed. A scoped native process inspection escalation was aborted by session/user environment refresh, no inspection or cleanup result. No native stop/delete performed. Existing full stock-lab browser prior-release pass remains historical, not current audit proof.
+
+Docs/STOCK_DATA_AUDIT_20261105.md describes local increment, official annual source, limitations, usage and next qualification. New test_equity_audit.py and fixture/render/browser test changes. Preserve extensive prior dirty tree; no commit/push/deploy/env/renewal/cloud/data replacement, no generated tracked dist or pyc edits. Need finish browser verification, review errors if any, append final status before release. User asked what we were doing; explained implemented local status, passing checks and pending browser, not deployed, live orders disabled. Handoff binary-appended UTF8 without rewriting mixed historical bytes.
+
+
+## 2026-11-05 IST: historical audit browser verification completed
+
+Resumed pending audit QA after user said continue. Scoped native read-only process inspection found no surviving node stock-research-browser helper from interrupted run. Added early error/cleanup progress logging to harness. Fresh isolated Chrome exposed date-filter getByLabel exact-name timeout; select label implicitly included option text. Added explicit aria-label Dates to inspect to StockDataAudit.jsx. Final harness65207 passes1366/390/320: history plus stateless audit, rawJSON import invalidating oldstudy/consent, holiday vs missingdate, all9declared-date filter, audit export unverified-claim refusal, study/session/report and prior paper/replay/readiness/errorflows,0runtimeerrors/externalrequests/overflow. Paper start/pause/exit only intercepted synthetic fixtures; no realbroker/cloud mutation. Exit0 and Test cleanup complete, no pending browser process. Inspected390audit and1366study screenshots; responsive cards/readabledates/expandableevidence confirmed. Scoped source whitespace check pass; trackedpyc unchanged. FinalSSR137pass; finalbuild rerun pending at time of this append. Docs/STOCK_DATA_AUDIT_20261105.md updated to supersede browser-pending status. Local only; production remains prior stock-lab release. No deploy/credentials/env/renewal/accountchange/commit/push. Continue with finalbuild result and concrete release preparation if needed.
+
+Final audit follow-up: build51305 exit0, JSindex-Bk7Ree10.js/CSSindex-UAqRt4-A.css; existing chunk-size advisory only. Prepared ignored stock-audit-release.zip/manifest with exactly3backend files(routes/backtest/audit)+HTML+2referencedassets, six payload files, no env/data/keys. LOCAL_PREPARED_NOT_DEPLOYED; requires fresh live preflight/account/source comparison before any publication. No pending test jobs.
+
+
+## 2026-11-05 IST: historical audit deployed and verified
+
+User explicitly requested deploy. Fresh read-only SSH preflight matched all backend sources and HTML against prior stock-lab archive/baseline; service healthy, sole cloud renewal owner/enabledtrue, persistencependingfalse/failurekindnull, no configuredpaperaccount/liveordersfalse. Prepared scoped runner deploy_stock_audit.py from previous guarded runner: exactly3backend(routes/backtest/newaudit)+HTML+2currentassets, six files; compares tested prepared manifest and unrelated source baseline, stages/hashchecks/importguard, assetsfirst, brief stop/startbackend, health before HTML, rollbacksource/HTML without touching env/data. First local runner-generation attempt had substring-match error before writing/uploading; corrected regex then compiled/reviewed runner. No remote action on failed generation.
+
+DEPLOYED /opt/index-desk/releases/stock-audit-20261105T035746Z; JSindex-Bk7Ree10.js/CSSindex-UAqRt4-A.css. Six source and served hashes pass; oldassets retained. Environmentbytes/metadata/inode unchanged, no envwrites/restores; existingSQLiteinodes/unitdefinition preserved. New/oldpaperpersistence unchanged. Postflight healthok/serviceactive, news/context running, renewalowner/autoenabledtrue, persistencependingfalse/failurekindnull; paperworkeravailable/accountNone,0operationsdates, live order execution false. No forcedrenewal/credentialsprinted/paidsvc/messages/commit/push. Deploymenttool/network/localChrome used approved escalation. Ignored evidence stock-audit-preflight.json, stock-audit-deploy.zip/result.json, stock-audit-postflight.json. Future deployment baseline is this audit deployzip plus prior backend baseline; do not blindly rerun oldstock-lab runner/proof.
+
+Actual production Chrome verify_live_stock_audit.mjs PASS1366/390/320, exit0 cleanupcomplete. Uses saved realTCS rawdataset import (no newhistory/researchbrokerrequest), onlyPOSTaudit+backtest allowed all paper control mutations blocked. Checks18complete/1missingNov4/1scheduledOct20/0conflicts, sourceclaimsuntrusted, adjustment unverified, exporteddatahash,20all-date/2issuefilters, audit included in report, full period net None, lastdeclaredholdoutNov4unchanged, exactreleasedJS, oneopenworkspace/nooverflow, noaccount/readiness.0uncaughterrors/0unexpectedmutations. Phone production screenshot inspected. PrivateQAdataset remains ignored routine evidence. Local priorchecks393backend/66frontend/137SSR/build and3widthbrowserpass remain valid. No pendingtool/testjobs. Docs/STOCK_DATA_AUDIT_20261105.md, STOCK_LAB_RELEASE_20261105.md andREADME updated currentdeployment/limitations; scoped whitespace pass. User can open https://index-desk-oracle.tailacb64c.ts.net/?view=stocks . Live orders absent; nextwork datedcalendaramendments/identity/corporateactions, untouched future holdout andrealmarket-hour paper qualification. Handoff binary-appendedUTF8 preserving historical bytes.
+
+
+## 2026-11-05 IST: news and Stocks & paper usage guides deployed
+
+User asked how to use news and requested develop/deploy; added Stocks & paper guidance in follow-up. Read handoff/README/relevant sources; preserved extensive dirty work. Added NewsGuide.jsx, StockGuide.jsx and shared newsGuide.css. Both native details guides available even if global Guided view off; PageGuide reading-order firstlink opens/focuses help. News3step routine +4workingpresets(Today/results/official/calendar) clear stock/topic/search/high and restore India first, focus views; expandable filter/time/source/score/direction/reaction/feedhealth/EOD/calendar/Telegram explanation. Evidence links open/focusactualdiagnostics and returnCalendar->Today where needed. Feed/deliveryunavailableplaceholders, stable filter accessible labels, removed existingquestionmarkFilter/searchsummarytypos. No browser filters change bot settings. Stock3stage guide +3workspace shortcuts, detailedscores/blockers/export/audit/holdout/cost/unknownP&L/virtualsettings/date/twoconfirmations/pilothours/baseline/pausedpositions/bidexit/replay/20dateevidence instructions. No guidebutton calls research/history/control or autoarms paper. No recommendations added; technical scores not probabilities; all orders still absent.
+
+Localchecks66frontendunit,146SSR, finalbuildpass(existingbundleadvisory). JSindex-BCN6HIwI.js/CSSindex-DyS7dw6U.css in ignorednews-guide-build. Newnews-guide-browser.mjs PASS1366/390/320 actualfilterreset/results/official/calendar/evidencelinks/focus/stalecached/errorfallback and0POST/external/runtimeerrors/overflow. Extendedstock-research-browser guidekeyboard/3shortcuts/focus/noautostart plusfullpriorhistoricalaudit/study/paper/replayregression PASS3widths. Initial harness failures: Telegramassert ran before deferred focus, fixedwait; replaytextmatchedguidedt+controlsummary, scoped control selector. Productnoguidebugfromthosefailures. All localChrome jobs exit0 cleanupcomplete. Screenshots inspected.
+
+Frontend-only deployment /opt/index-desk/releases/usage-guides-20261105T042722Z, exactlyHTML+2referencedassets, previousreviewedstock-auditHTMLmatched. Freshpreflighthealth/auth/news/contextpassed; assetsfirst/atomicHTML, backupsandoldassetsretained;3source/servedhashesverified. Backendsource/envbytesmetadata&inode/existingDBinodes/serviceMainPIDrestartstatepreserved, NOservice restart/envwrite/tokenrefresh/volumereplace/messages. Scoped deployment runner derived from existing frontend runner initially inheritedworkspace-ui diagnostic file names; preserved old workspace result, copiednewresult/preflighttousage-specificnames, restored old workspace preflight from its zip baseline and old result from preserved copy, corrected runner names. No historical archive or clouddata overwritten. Newpackage usage-guides-20261105.zip/manifest/baseline andusage-guides-deploy-result-20261105.json current frontend proof; stock-audit remains backend baseline. Do not blindly reuse old frontend baseline after this release.
+
+Production verify_live_usage_guides.mjs PASS1366/390/320 bothpages, realHTTPScurrentbundle:4newspresets/evidencejumps,3stockshortcuts,1openworkspace, paperconfigurationstartstilldisabled/noaccount,0runtimeerrors/0unexpectedmutations/overflow. Route blocks all non GET, noLoadstockresearch/history/study/papercontrols clicked. Productionguidephone/desktopimagesinspected. Browserexit0 cleanupcomplete. Finalpostflight3hashes/serviceactivehealthok/news&context running/cloudrenewalowner+enabledtrue/persistencependingfalse/failurekindnull/paperworkeravailable/accountNone/0operationsdates/liveorderfalse. No pendingjobs. docs/USAGE_GUIDES_20261105.md andREADME updateddeployedstatus/use/tests/limitations. No commit/push/backendchanges/skillsinstallation/paidsvc/credentialsprinted. Handoff appendedUTF8binary preservingmixedhistory.
+
+
+## 2026-11-06 IST: separate Telegram chart bot implemented locally, disabled
+
+User requested another Telegram bot with support/resistance lines, demand/supply, OI/volume and/or DEMA10/20/50. Read handoff/README/dirty sources; extensive prior edits preserved. Asked async delivery preference(15min/changes/onrequest) and whether new BotFather bot exists; noanswer/newprivatecredentialsreceived. Default assumption codepreparedoutboundinterval15min with5mchart, NOTenabled. Existingnews/indexbotidentities are rejected(includingrotatedsameIDprefix), nofallbackcredentials/chat. Need user selection, newBotFatherregistration/privatesecretsetupandexplicitactivation. On-requestcommands NOT implemented; ifuserchoosesthatmode, add allowlisted command workflow before activation. No Telegramaccount/botregistration performed.
+
+New backend chart_image.py uses existing dashboard closed-barlevel_watch andDEMA series, up2nearbyS/Rreferences, confirmed5m pricepivotzonesfilterconfirmed<=asof/shadingbeginswhenknown, separate11nearest-strike selected-expiryoptionOI and cumulative volume panels. Indexvolumeexplicitunavailable,nofakevolume/noOIhistory/no lotconversion/noprofitprobability. 5/15m supported, warmupNonekept;72displayed/240sourcebars,max8MiB1560squarePNG;chartdatafresh/live/framecomplete/asof/orderedfiniteOHLCgates;optionexpiry/symbol/receipt/source<=60selsepanelsunavailable;actualzeroandmissingretained. Matplotlib3.11.2 pin verified official PyPI; headlessAgglazyimports/threadlock. Installed only project venv usingapprovedcapturedpip(no privateinstallerdiagnosticsprinted). Synthetic labelled preview rendered/inspected, includinglastknown-timezone shading update. No AIimagegeneration or broker credentials ownership change.
+
+New chart_telegram.py independent opt in worker defaultFalse withseparateconfigtokensreprhidden/dbpath. Weekdayconservative09:15..<15:15IST(noverifiedholidaycalendar),intervalqueriesonlynearalignedslotfirst09:30;source/finalclose<=90s guard,nobackfill. ChangesmodefiltersnewDEMA10/20/50andS/Revents, startup/gapbaselines skipold. SharedDashboardServiceproviderpacing/cache;noauthrenewalcode. Durableuniqueintent/imagehashbeforesendPhoto,multipartupload,statusaccepted/rejected/unknown,notautomaticretryaftermalformed/timeout/rejection,interruptedattemptsunknown;30dayaudit. No human receipt claim. Disableddoesnotcreatetask/client/database. Statuscountsnullifunknown;responses/errorsnoprivateexceptiontext/token/destination. Cancellingpreviewpreservesbusyadmissionuntilactualrenderdone. Snapshotconfig/main/routesmodifiedonlyintegration;requirementsMatplotlibadded. NewGETchart-botstatusandGETchart-bot/preview/SYMBOL.png?minutes=5/15;nocontrol/sendendpoint,nomockfallback;safe422/409/503/no-store.
+
+Tests12newin test_chart_telegram.py cover5/15contracts/missingDEMA/futurezones+levels/formingbars/badOHLC/stale/mock/missinghistory/expiredmismatchedoptionchain/Nonevs0/realPNG/previewvalidation+no-send/disableddurableeffects/identitycollision/secretrepr/dedupacrossrestart/interruptedintent/unknownrejection/storagefailure/intervalupstreamskip/changebaselinegap. MockHTTPonly,norealTelegrammessages/broker/cloudcalls. Fullbackend405PASS;final12subsetPASSafterplotupdates. Priorfull402ranbefore3additionaltests, superseded405. No pendingjobs. Frontend unchanged, no front build needed. Sourcewhitespacecheck(previousrequirementslineendingwarningonly) and tracked pyc clean checked. Docs/TELEGRAM_CHART_BOT_20261106.md andREADME explicitlylocalnotdeployedstatus/setup/limitations. No environmentcontents/keys/tokensprinted/read/changed,cloudtokenrenewal/volumes untouched,existingbotsunchanged,nocommit/push/deploy. Productionremainsusage-guides-20261105T042722Z(frontend) plusstock-auditbackend. Newtoken/scheduleactivationinputs stillneeded; do not claim new bot live. Handoff binaryappendedUTF8preservingmixedhistory.
+
+
+## 2026-11-06 IST: requested today chart alert delivered as session review
+
+User asked for an alert with today chart. Defaulted explicitly to NIFTY; clock22:13ISTmarketclosed. Read-only HTTPS GET existing cloud dashboard/NIFTY with approved network access savedignoredchart-alert-nifty-20261106-source.json. ProviderDhanqualitystale/liveunusable/watchunavailable, complete5mhistorytrue, latestclose15:30IST/lastbar15:25Nov6. No realTelegramdestination/newtoken; noTelegramsend/deploy/order/configchange.
+
+Added explicitofflinehistorical_day option to chart_image.chart_data; requires matching completed source date/currentdaysessionafter15:30, rejects mock/gaps/future/mismatchedday, never changes live flags. Existing sender and HTTPpreview still use strictlive mode; stale data is not upgraded. Session review selectsall75today5mbars, labelsSESSIONREVIEW/notlive, onlytime-matchedverifiedclosingoptiondataotherwiseunavailable. Newregressionpreservesstrictrejection/sourceunchanged/historybounds/optionsmissing. Final13charttestsPASS. Prior405fullsuitewaspreviousversion; no new full suite claim this turn.
+
+Requested reusable deliverables reports/nifty-session-review-2026-11-06.png and.md, actualbrokerobservations,notsynthetic. Last5mclose25030.35;DEMA10/20/50=24979.03/24956.88/24907.77;latestconfirmed5mdemand24774.65..24780.45;availableoldreference supports24579.90/24539.20;noabovecloseresistance/activesupplyreturned. ClosingOI/volumewithheld(noexchangesourcetimeonafterhoursresponse);indexvolumenotfabricated. All75bars09:15..15:25,figureinspected. Not independently reconciled to official exchange closing report; not recommendation. HandoffappendedUTF8binary; existingprod/newbotdisabledstateunchanged.
+
+Chart presentation followup: legendmovedupperlefttokeepfinalcandlevisible;unavailableOI/volumepanelsyaxishidden(noimplied0..1measurements). FinalPNGregenerated;strictlivegatesunchanged.
+
+
+## 2026-11-06 IST: major/daily and next-level ladder added after user chart feedback
+
+User said previous chart did not show major or levels next. AcknowledgedearlierchartlimitedreferencecontextandmissedavailableClassicdailyR3. Inspectedalreadycapturedsnapshot:priorsourceNov5,pivotR3=25038.13alreadyavailable. Read-onlyapproved GET/history/NIFTY savedignoredchart-alert-nifty-20261106-history.json,7completedpriorDailyOct28..Nov5;highest24579.9<lastclose25030.35. Noobservedabovecloseceilinginthislimitedset,nolongtermabsenceclaim. NoTelegram/deploy/order/env/authmutation.
+
+Addedchart_levels.py andchart_imageVERSIONv2:price-relative3above/3belowladderwithsourceclassification,2closestdailycontextlevels, separate DEMA. Candidatesprior-dayprices/eligibleprior-dateClassicpivots/confirmed5mzones. MissingceilingcontextsfilledwithEXPLICITunconfirmedroundwatch100NIFTY/BANK,500SENSEX,notstrength/targets. Majormeansdailycontextnotvalidatedstrength;futurelevel/pivotdatesexcluded,pricesdeduped. Chartaxesexpandforselectedlevels, lines/pricetags+leaderlines, sidebarclassifications andmajor/dynamicsections;sourceavailabilitystartpreserved. Noautomaticrecsornewlivequalification. Preservedoldreport;NEWrequestedreports/nifty-levels-2026-11-06.png/.md delivered registered artifacts. Image visually inspected. Rladder25038.13(calculatedClassicR3),25100/25200(roundwatchunconfirmed);Sladder24774.65..24780.45(demand),24754.53(calculatedR2belowprice),24725.40..24731.17(demand);major24579.90priorhigh/24296.30priorlow. ClosingOI/volumestillunavailable. Lastclose25030.35asof15:30ISTstalesessionreviewnotliveentrysignal.
+
+Newtest_chart_levels.py6tests classification/order/demandrange/futuredates/prices/noinventedmajor/observedceiling/SENSEXstep/dedup/immutability. Initial test expected no raw ceiling but fixture contained supply zone; correctedfixturetodeclaretheno-ceilingcase,keptproductclassification. Fullbackend412PASS(393prior+13chart+6ladder). No frontend change or build needed. Docs/TELEGRAM_CHART_BOT_20261106.md updatedmethod/state;newbotstilllocaldisabledandunconfigured,oldclouddeploymentunchanged. Existingdirtypreserved,nocommit/push/credentialread/print. HandoffbinaryUTF8appendpreservedmixedbytes.
+
+
+## 2026-11-06 IST: new chart bot connected, interactive page deployed, requested real review sent
+
+User asked first review done/next then continue prior newbot+zoom/explanation request. Read handoff then README and dirty tree. Earlier interrupted getpass helper had not saved credentials or sent; stopped only the matching stale helper. Used approved non interactive private save under ignored backend/secrets/chart-bot-credentials.json, never printed token or URLs. Telegram getMe verified @SuppDemandBot, no webhook. Initially no destination; async asked user to press Start, later read-only getUpdates found exactly one private /start chat and privately persisted it. No guessed/copied existingbot destination. Do not print this credential file. Credentials remain local; cloud .env never changed.
+
+Added chart_message.py plain-language trend/levels/zones/timing and four safe dashboard URLs; sender uses explanatory caption/inline keyboard. New read-only GET chart-bot/data/SYMBOL?minutes=5|15&review=true endpoint allows explicit validated completed-session fallback, without changing strict automatic/live PNG gates. ChartAlerts.jsx/chartAlerts.css with separate Clean/Levels/Full+DEMA, 5/15m, recent/full ranges, actual zoom in/out/reset/pan/pinch, full screen/Escape, concise R1/S1/Daily labels, detailed classified level cards and explanation below. More/navigation/PageGuide integrates Chart alerts. OI/volume remain separate photo panels when source timing verified; interactive page availability only, no invented OI series. Source context at as-of not known at every historical candle explicitly explained; buttons load latest evidence not immutable original alert. No sending/mutation endpoints or inbound command loop.
+
+Tests: 415backend pass after mixed-alignment assertion correction; 22chart subset rerun after final explanation text pass; 66frontendunit,149SSR, Vitebuild pass (existing chunk advisory). Offline intercepted Chrome1366/390/320 passed zoom range changes/layouts/fullscreen/timeframe/explanation/503clearsoldchart/nooverflow/noexternalrequests/noAPIwrites. First browser pass exposed queued ResizeObserver callback after chart removal at320; fixed with captured element and active cleanup guard; all three width rerunpass and cleanupcomplete. New tests/chart-alerts-browser.mjs plus3SSRcases. Screenshots inspected.
+
+Fresh approved read-only cloud preflight matched stock-lab+stock-audit backend source proof and usage-guides frontend proof. Scoped guarded rollout deployed /opt/index-desk/releases/chart-bot-20261106T181404Z,11files(7Python+requirements+HTML+2assets), JSindex-DJ60XxDr.js/CSSindex-DtSr12zJ.css. Matplotlib3.11.2 installed onlyremote existing venv, capturedprivatepipoutput. Stagedhashchecks/backup/assetsfirst/backendrestart/healthbeforeHTML/rollbackcapable; no data/envrestore. Environmentbytes/metadata/inode unchanged; existingSQLiteinodes/unit preserved. All source and served hashes verified. Frontend build ignored .verification/chart-bot-build; no tracked dist overwritten thisturn. Existing dirtytree including previous dist edits preserved; no commit/push/generatedpycchanges.
+
+Actual production Chrome verify_live_chart_alerts.mjs PASS1366/390/320, exactreleasedJS, realGET data, SESSION REVIEW NOT LIVE, zoomrangechanges/threeviews/fullscreenEscape/5and15/explanation/nooverflow/0runtimeerrors/0mutatingrequests. Helpers cleanupcomplete. Approved send_chart_review.py fetched real production dashboard, validated historical review, rendered PNG and inserted durable local manual ledger intent before sendPhoto. Telegram ACCEPTED message2 for NIFTY5m close2026-11-06 15:30IST, four URL buttons plus explanation. Delivery safe result .verification/chart-review-delivery.json; sentPNG .verification/chart-review-delivery.png inspected. This is API acceptance not confirmed human receipt. No retry/repeats/testspam. ClosingOIvolume unknown omitted, notzero. Manual ledger backend/data/chart_manual.sqlite3 distinct from disabled cloud worker.
+
+Final read-only postflight verified exactcurrentbackend/HTMLhashes, healthy active, renewalowner/autoenabledtrue, persistencependingfalse/failurekindnull, news/context running, existing data unit preserved, paperaccountNone/liveorderfalse/chartenabledfalse/runningfalse. Scheduled delivery not chosen or activated. No cloud bot secret changes, paperstart or brokerorder. Existing index/news bots unchanged. Current proof .verification/chart-bot-deploy.zip/result.json/postflight.json and chart-alerts-production/results.json. Future deployment baseline is thisrelease; do not reuse old stock audit frontend proof blindly. README/docsTELEGRAM updated. Handoff binaryUTF8append preserves mixed historical bytes. No pendingtool/testjobs.
+
+
+## 2026-11-06 IST: explicitly requested support/resistance alert resent
+
+User asked send today support/resistance on Telegram. Verified UTC18:19/IST23:49Nov6 and fetched real deployed NIFTY dashboard. Required source close IST date equals current IST date; historical review remains explicit. Reused tested renderer/caption/buttons. Separate fixed user-request identity in local durable ledger allows this newly authorized repeat without clearing earlier intent. Telegram accepted message3, NIFTY5m through Nov6 15:30IST, photo major/daily and next R/S ladder, explanation and4interactive URLbuttons. API acceptance only, no verified human read. No retries, schedules, cloud code/env/data or existingbot changes. Safe evidence .verification/chart-requested-levels-20261106.json/png. No secrets printed.
+
+
+## 2026-11-07 IST: actual in-Telegram interactive chart Mini App deployed and launcher sent
+
+User clarified native photo magnification/externalURL not sufficient; wants interactive chart and adjustable accompanying text inside Telegram. Read handoff/README/relevant sources/dirtytree and official core.telegram.org/bots/webapps + bots/api inline keyboard button (HTTPS web_app privatechat). No subagents/skillinstallation. Added TelegramChart.jsx dedicated bootstrap on telegram=1, compact symbol selector and ChartAlerts, no App/globaldashboard/notifications/backgroundpolling. OfficialSDK dynamicallyloadedfromtelegram.org only in Mini App, referrerPolicy no-referrer, ready/expand/7.7supporteddisableVerticalSwipes/Returntochat; SDK failure does not block chart. Telegram in it Data is not sent toserver or trusted as auth; existingTailnetACL remains access control. Phone Tailscale required. No new publicexposure/login/auth/orderpath.
+
+Interactive Chart now selected candle OHLC/DEMA readings via pointer/click and accessible openingtime selector; visible candle window/count/time/highlow text updates onzoom/pan. Globallevels/trend remain at displayed asof not replayed past signals. A-/A+ text14..22px with guarded local Storage, preserves zoom; chartaxisfontsize11..14toavoidphoneclutter. ExistingClean/Levels/FullDEMA/5and15/recentrange/fullscreen/pan/pinch preserved. Main bootstrap standalone Mini App only query flag; regular dashboard unchanged. Backendchart_message uses3privateweb_appbuttons instead4URLs, HTTPS origin required; group/channel delivery keeps URLfallback and worker passes private flag basedpositivechatid. Automatic worker still disabled. Changed unitfixturesHTTPSandtestedprivatevsnormalURLfallback/originvalidation; no broker strategy change.
+
+Checks415backendPASS,66frontendunitPASS,150SSRrenderPASS, VitebuildPASS(existingchunkwarning). Initial wrong unittestinvocationfromrootwith-t failed discovery before tests, reranfrombackendknowncommandpass. Temporaryindentationmistakeinworkereditcaughtcompilebeforetests/deploy, fixed before full suite. Dedicated frontend/tests/telegram-chart-browser.mjs PASS1366/390/320 SDKstubonlytransport +realchartinteractions: readiness/expand/swipehostcalls/Returntochat, zoom updates range, pointer selection, textresizepreserveszoom,22pxnooverflow/index/frame/layout/fullscreen/SDKfailfallback/API503clearsold/noextraneousAPI/noPOST. Initialpointertestclickedoffviewportafterselectautoscroll; fixedharnesstoscrollcanvasandwait2animationframes, thenpass. Existing regular ChartAlerts browser3widthPASS. Inspected phone images; cappedaxisfontafter22pxpreview, final actual production images checked.
+
+Deploymentpreflightmatchedpriorchart-bot-deploy.zipproof. Prepared5fileguardedrelease(2backendchart_message/chart_telegram +HTML+2assets), no dependency change. Firstdeploy /opt/index-desk/releases/telegram-mini-20261106T183903Z rolled back healthy: generatorgloballyrenamed api('chart-bot') healthcheck towrongtelegram-miniendpoint. Correctedgeneratoronly. Approvedread-onlypostflightverifiedexactoldbackend/HTML/unit/data/health beforefreshpreflight/retry. Final DEPLOYED /opt/index-desk/releases/telegram-mini-20261106T184033Z;JSindex-Cl959mdK.js/CSSindex-B4-aJimz.css, five hashes verified. Envbytes/metadata/inodeunchanged, dataSQLiteinodes/unitpreserved, old assets retained. No envrestore/datarestore/credentialsrenewalchange/paperaccountstart. Current proof .verification/telegram-mini-deploy.zip/result.json +postflight.json; future baseline current release, not old chart proof blindly. Generated build ignored; existing dirty dist preserved; no generatedpyc/commit/push.
+
+Actual production verify_live_telegram_mini.mjs PASS1366/390/320 actualSDK(realtelegram.orgscript)andliveGETdata/currentJS: MiniAppshellwithoutnormalnav/noextraneousAPIcalls,SESSIONREVIEWNOTLIVE, zoomlinkedtext,pointerreadings,22pxpreserveszoom/nooverflow,frame5/15,3views/fullscreen,0runtimeerrors/0mutations. All browser helpers cleanupcomplete. This is Chromeresponsive/SDK verification, NOT actual physical Telegram client launch.
+
+Approvedsend_telegram_mini_launch.py privately verified getMe SuppDemandBot andgetChatprivate(existingverifieddestination), configuredper-chatChartweb_appmenu and get Chat Menu Button read back exact match; noexistingbot/globalmenuchanges. FetchedrealNIFTYsnapshot/validatedcompletedreview. Durablenewlocalmini_launchledgerintentbeforesendMessage, no automatic retry. Telegram ACCEPTED message4, threenativeweb_appbuttons (OpenchartinsideTelegram/Levels+explanation/Cleanchart), text instructions inclChartmenu/zoom/candlereadings/A-/A+/privateTailscale/automaticOFF. No another photo launcher. SourceasofNov6 15:30IST, nowNov7soexplicitlatestSESSIONREVIEWnotclaimtoday. Safe evidence .verification/telegram-mini-launch.json. Nohumanreceipt/deviceopeningclaim. Finalpostflighthealthyactive/currentbackendHTMLhash/dataunitpreserved/renewalowner+autoenabled/pendingfalse/failurekindnull/newscontextworkersrunning/paperaccountNone/liveorderfalse/chartdisablednotrunning. Local ignored credential file kept private, no cloudsecret added. README/docupdated. HandoffbinaryUTF8appendpreservesmixedhistory; no pendingjobs after final checks.
+
+
+## 2026-11-07 IST: combined photo plus Telegram Mini App requested and sent
+
+User explicitly wants BOTH image for quick scan and MiniApp for deeper interactive inspection. Current deployed sender already sends PNG+explanatorycaption+3private web_app buttons in one sendPhoto, so no product code/deploy/config change needed. Read handoff/README/currentmessagebuilder and verified currentdateUTC18:52Nov6/IST00:22Nov7. Approved oneoff send_combined_chart.py fetches real deployed NIFTY snapshot, validates explicit completed-session review, renders testedPNG, asserts private positive chat and all3web_app buttons. Separate fixed explicitlyauthorized-request ledgerkey preserves previous attempts and prevents retries. Telegram ACCEPTED message5: photo+explanation+3MiniAppbuttons together. As-ofNov6 15:30IST, correctly labelled SESSION REVIEW NOT LIVE ratherthanNov7today. Safe evidence .verification/chart-combined-20261107.json/png. API acceptance only, no verifiedhumanread/clientlaunch. Preferred user format goingforward is combined image+nativeMiniAppunderneath, not replacement by text-only launcher. ChartcomposerMenu remains. Schedules still disabled; no new frequency authorization, account/order/environment/cloud code/credentials/oldbots/deployment changes. No additional tests needed: operationalreuseofpreviouslytested/deployedformat. No retries or pendingjobs. HandoffbinaryUTF8appended without secrets.
+
+
+## 2026-11-07 IST: requested automatic chart schedule activated; front Paper access deployed
+
+User explicitly approved 15min market-hours charts plus completed-candle S/Rcross extras, asks whatserverpaperdoes/separatebot/easierUIaccess. Readhandofffirst/README/relevantworker/config/UI/tests; dirtytree preserved. Asked async indices NIFTYrecommended/matchingprevious versusNIFTY+BANK/all3; no alternative answer received, stated default NIFTY and activated only that. Userpreferredcombinedimage+MiniAppcontinues. No Codex recurring prompt automation needed; existing cloud application worker owns chart schedule. No paperaccount/orderexecutionactivationauthorizedorperformed.
+
+Extended Chart Telegram modehybrid: 5mcompletedcandles,15minscheduledboundaries(first09:30,lasteligible15:30IST), extraonlynewadjacentreference_kind support/resistance withCLOSEDABOVE/BELOW or FAILED return cross states. DEMA-only/wicktouchesexcluded. Startup/recoverybaseline skips prior crosses; slot and cross same close one key independent mode, durable attempt before HTTP andnoretriesafterunknown/rejected. Poll30s admittedonlywithin90sof5mboundaries; existingproviderpacing/cache reused, no history backfill. Strictquality/frame/OHLC/asof checksremain;sourceage<=90srecheckedafterrender. Selectedsymbolsconfigvalidunique1..3 whitelist;defaultNIFTY. AnnualNSE2026calendar fromexistingequity_audit reused;knownholidays/weekends/special/unknownyearsblocked. Marketwindowallows15:30closedbar+90sgrace(<15:32admission);annual-onlyamendmentlimitationsreported. OfficialNSEresources/exchange-communication-holidays consultedregularsessioncontext; no verifiedspecialsession/CASexecutionclaim. Chart-onlyoriginsetting avoidschangingexistingfrontend/news/indexorigins. Captionincludesroutine/crossreason+up2lineobservations; PNG+explanation+3web_appbuttons unchanged.
+
+Addedserver-paperdirectview, primary Paper nav ondesktop/mobile6slotbar, prominentServerpaper/Chartalertstopquickaccess. RenamedlegacyimportedviewerlabelOfflinereports; URL paper unchanged. StockResearchpropsinitialStep/paperFocus reuse existing monitor and controls, initiallyopenstocks-paper/hidediscoverybacktestondirectpaperpage, explicit watchlist in paper configuration, clear3stepwhat/howintro. PageGuidefocusesintro/monitor/configure, details jump opens config. Nochangeexistingpaperstrategy/session/fills/confirmations/safety. Account remains None. Openingnav/guide/pagecannotstartaccount. SeparatepaperbotonlyexplainedaspossiblefutureREADONLYentry/exit/blocks/P&Lmonitor, not created or credential requested. Doesnotreplaceorrepurposenewchartbot.
+
+Tests: full418backendPASS(includes3newtests) afterconfigurationfix;66frontendunitPASS;153SSRrenderPASS;buildPASS(currentJSindex-iIQvpE9H.js/CSSindex-CIDtlD8l.css ignored .verification/alerts-paper-build). Schedulerunitcovershybriddedup/non-slotcrosses/DEMAwickfilter/startupgap/finalclosegrace/symbolscope/upstreamadmission; real environment string regression added after activation failure. OfflinePaperaccessbrowser1366/390/320PASS actualnavigation/directlink/primarytab/openmonitor/twouncheckedconfirmations/disabledstart/noequityresearch/noAPIwrites/nooverflow. Existingcharttests/passinclphotos/web_appidentity/freshness preserved. No generatedtrackedpyc/dist changes thiswork; user dirtytree including old distedits preserved; no commit/push.
+
+Preflightmatchedlasttelegram-mini-deploy.zipbaseline. Deployed6files(3Pythonconfig/message/worker+HTML+2assets) /opt/index-desk/releases/alerts-paper-20261106T190127Z withstagedhash/source/servedchecks/rollbackguard; environmentbytes/inodeunitexistingdataunchanged. First private activation failed restart and rolled back disabled healthy. Sanitizedjournalclassificationonly(no rawlogs/credentials) indicatedliteralvalidation; localsyntheticrepro identifiedCHART_TELEGRAM_MINUTES string5 rejected by Literal integer. Added strict before validator onlystr5/15->ints; invalid10stillrejects, testssupportrealserviceenv5/15/hybrid. Deployedconfig-onlyfixplusreferencedHTMLassets4files /opt/index-desk/releases/alerts-final-20261106T190641Z against fresh reviewed prior release baseline. No other rollout failure. Environment.envunchangedthroughbothreleases/rollback;Dhanrenewalownershipremainscloud.
+
+Private activation helper reads local ignored new bot credentials internally, transmitsJSONoverSSHstdin(notcommandline/log/package), verifiesgetMeSuppDemandBot+getChatprivate onserver. CreatesNEWrootowned0600 /opt/index-desk/backend/secrets/chart-telegram.env + /etc/systemd/system/index-desk.service.d/20-chart-telegram.conf(EnvironmentFileonly). Neveredits/restorescloud.env,nor original unit. OverlayonlyCHARTsettings(enabledtrue,modehybrid,minutes5,interval15,symbolsNIFTY,privateorigin/token/destination). Firstfailedactivationremovedonlyits2createdfilesandrestoredservice;newchartDBretainedaudit. Second activation SUCCESS configured/enabled/runningtrue/errorNone. Checked scope identity distinct from existing bots, 30daydurablechartledgerinpersistentbackenddata. Original data SQLite inodes preserved. No real/syntheticmarketalertsentduringweekendsetup;counts{}initiallyknownempty. No automatically started paper account, oldindex/newsbotcredentialsunchanged, noorders. Secretvaluesneverprinted;diagnosticmarkersonly. No publichosting/brokerlogin/paidservice/authownershipchange.
+
+Finalread-onlypostflight verifiedcurrentcode+HTMLhashes, privateoverlay0600root/exactchartdropin, active healthy service, enabled/runningconfiguredNIFTYhybrid5m15minextraCross true,errorNone, annualcalendarID, cloudrenewalowner/autoenabledtrue,persistencependingfalse/failurekindnull, news/context running,paperaccountNone/liveorderfalse, existing data preserved. Actual production Chrome verify_live_paper_access.mjsPASS1366/390/320 currentJS, directPaper/overviewshortcut/primarytab/monitordefaultopen/twoconfirmations&disabledstart/noaccidentalresearch/0runtimeerrors/0mutations/nooverflow. Phoneintrovisuallyinspected. Browsercleanupcomplete,nopendingjobs. Nextrealmarket-hoursautomaticdeliveryisNOTyetobserved; do not claim entire market qualification or human receipt. Sourcefuturespecialsessions/annualamendmentfeedremainunsupported.
+
+CURRENT deployment proof .verification/alerts-final-deploy.zip/result.json (baselineisalertspaperrelease) plus .verification/chart-schedule-activation.json andalerts-paper-postflight.json; assetsabove. Service UNIT now has intentional chart drop in; old deployment runners asserting disabled or old unit hash are NOT safe to apply unchanged. FuturedeploymustPRESERVEactiveoverlay/dropin, Dhan.envandpersistentchartledger; no copied secret packages. Docs/AUTOMATIC_CHARTS_PAPER_ACCESS_20261107.md/README/chartdocupdatedcurrentenabledstateandpaperuse/botfutureplan. HandoffbinaryUTF8appendedpreservingmixedhistory.
+
+
+## 2026-11-07: dedicated paper Telegram bot deployed
+
+Implemented and enabled @PaprTedBot as a read-only monitor of the existing virtual cash paper account. Commands: /start, /summary, /positions, /journal, /report, /chart, /help. It does not configure/start/pause/exit an account or place broker orders. There is currently no paper account. The connected bot is waiting for the verified owner to press Start. Incoming private Start from that owner automatically binds the destination, installs the Mini App menu and sends one welcome. Other senders/groups are ignored. Do not copy an existing chat ID as a destination or run a competing getUpdates helper.
+
+The bot has independent durable update offsets, pairing, delivery attempts and recorded equity points. Interrupted/uncertain sends are not retried automatically. Startup baselines retained events; stale events are skipped and detected cursor gaps are reported. New virtual entry/exit events have account images; repeated skip reasons are coalesced. Summaries run every 15 minutes during an actual active dated paper pilot. The 15:15-16:15 report is a pilot report, not exchange EOD valuation. Missing marks remain unknown. Equity points begin with real observations, preserve null/time gaps, and all-missing equity displays unavailable rather than a numerical curve.
+
+The standalone ?telegram=paper Mini App has Summary, Positions, Journal and Charts, adjustable text, visible-only polling, recorded-equity zoom/selection and optional separate NIFTY context. It has no trading controls. The official Telegram SDK is shared with the existing chart Mini App. Tailnet access is required; Telegram initData is not used as server authentication.
+
+Final release: /opt/index-desk/releases/paper-complete-20261107T074907Z; JS index-RMsYsDxZ.js and CSS index-CFmf1iXH.css. Earlier final rollout rolled back safely because it checked Telegram connection before asynchronous bootstrap finished. Verified restored source/HTML/service, added a bounded connection wait, fixed clearing of transient polling errors, and redeployed successfully. Final source/HTML hashes, healthy service, both protected overlays, renewal ownership/enabled and existing database inodes were verified. Existing chart/news/context services remain active. No paper account, broker order or synthetic market message was started/sent.
+
+Preserve the root-owned 0600 paper-telegram.env and chart-telegram.env under the cloud backend secrets directory, additive service drop-ins 30-paper-telegram.conf and 20-chart-telegram.conf, Dhan renewal environment and all persistent data. Local ignored credentials may retain a null chat ID because actual pairing is stored in cloud SQLite. Never print secret files, environment contents or token-bearing URLs. Old deployment assertions assuming disabled bots must not be reused unchanged.
+
+Validation: full backend suite passed 426 tests after pairing implementation; the eight paper tests passed again after final image/connection changes. Frontend unit 66 and SSR 156 checks passed. Paper and existing chart browser suites passed at 1366/390/320 widths. Final production Mini App checks passed all three widths using the real SDK and actual no-account state, with no overflow, runtime errors, mutating requests or unrelated polling. Physical Telegram client launch and market-hours notification qualification remain unverified. Detailed feature/limit notes: docs/PAPER_TELEGRAM_BOT_20261107.md.
+
+Current safe proofs: .verification/paper-complete-deploy-result.json, paper-complete-deploy.zip, paper-bot-activation.json, paper-bot-postflight.json and paper-mini-production/results.json. No commit/push or unrelated dirty-tree reset was performed. This entry was appended as UTF-8 bytes to preserve historical handoff encoding.
+
+
+## 2026-11-07: CE/PE scoring, probability and order-flow research plan
+
+User requested deep research before implementation: long CE/PE suggestions, supporting/opposing evidence matrices, candle entries, risk/reward, technical/OI/news history and a clear GoCharting-style chart/mobile/Telegram UI. Read current handoff/README, buying_watch, option/Greek/contract/stream/chart foundations and prior option research. Current options WATCH and prospective observation journal already exist; the stock paper engine/bot is not an options account. The old sampled-option results did not establish an edge after illustrative costs.
+
+Created docs/CE_PE_DECISION_WORKSPACE_PLAN_20261107.md with primary-source research links, capability/quality gates, proposed family-capped 100-point score (not probability), closed-bar availability and exact-contract lifecycle, separate premium/account risk, rolling-ATM identity warning, historical/prospective/synthetic evidence lanes, purged chronological evaluation/calibration, fast data architecture and phased acceptance criteria. Proposed v1 is NIFTY intraday long-only/non-expiry-day; overnight, other indices and actual orders remain separate. Missing mandatory data blocks eligibility; optional inputs do not renormalize points. OI is not writer/buyer identification, displayed depth is not executed flow, and spot index has no traded-volume order book. Footprint/CVD unavailable until execution-print and aggressor semantics qualify. Probability unavailable until a defined cost-aware event has independent calibration/coverage.
+
+Applied visualize skill for an in-conversation synthetic UI design preview: reports/ce-pe-decision-preview.html. Two layout alternatives, CE/PE/mixed/stale states, separate underlying/premium/capability views, S/R, actual DEMA calculated from fabricated warmup, candle selection, zoom, risk/objections, Telegram message preview, optional 14-22px design size. No live data/network/API/messaging/trading actions. Browser checks passed both alternatives at 1024/390/320 including 22px no shell overflow and zero runtime errors. Full mobile screenshot inspected. Wrapper iframe screenshots initially clipped long content; separately captured complete standalone QA views to assess layout. Preview/evidence are not profitability or production qualification.
+
+No runtime source, environment, bot configuration, account, production deployment or broker subscription changed. No synthetic market/account data inserted or Telegram message sent. Existing dirty tree preserved. Safe QA: .verification/check_ce_pe_preview.mjs and .verification/ce-pe-preview/results.json. Recommended next implementation is capability audit plus isolated options simulation and clean decision workspace, followed by explicit market paper and only then evidence-qualified probabilities.
+
+
+## 2026-11-07: external CE/PE review incorporated into research plan
+
+Reviewed user-provided critique against primary SEBI/NSE/provider and research sources. Expanded docs/CE_PE_DECISION_WORKSPACE_PLAN_20261107.md section 12: collector-first design with instrument versions and quote/depth/trade/gap manifests; bounded storage/retention and source-time semantics; premium cost hurdle and no double-counted theta; explicit persistent trade caps/cooldowns; trial registry and qualified DSR; optional meta-labeling; held-out score buckets with clustered uncertainty/coverage; dated expiry/lot transition tests and nuanced API tagging. Existing purging, exact-contract, OI/news and forward-data requirements were already present and are strengthened rather than claimed new.
+
+Confirmed primary indexed SEBI headline FY26 loss figures, NSE Tuesday/holiday expiry rules and 75-to-65 lot transition circular. Direct full SEBI PDF retrieval failed; extra 82.1 pre-cost, 59 expiry-turnover and 0.5 five-year statistics remain original-table/denominator checks, not fully verified UI facts. Annual trader-loss incidence is not per-trade probability. API standardized tags and client/broker hosting distinctions prevent a blanket unique registered strategy claim.
+
+Documentation only. No collector activated, no account/configuration/environment/source change, no deployment or Telegram message. UI preview unchanged. UTF-8 byte append preserves historical handoff encoding.
+
+
+## 2026-11-07: CE/PE lab and normalized evidence foundation implemented locally
+
+User said continue after the source-checked plan; implemented the first working collector/simulation foundation, not a new plan-only response. No cloud deployment or live collector activation was requested/performed this turn. Extensive unrelated dirty tree preserved; no commit/push or generated tracked dist/pyc overwrite. Read handoff/README first; recursive instruction search found root AGENTS only, with protected backend/secrets in accessible (not needed or read).
+
+New backend/app/services/options_evidence.py: optional bounded queue/SQLite append-only normalized NIFTY chain/index snapshot sink attached to Dashboard Service refresh. No new source calls/polling/subscriptions, at most one accepted snapshot per 60s monotonic cadence; mock forces disabled and simulated inputs rejected. Separate options DB, startup generation, hash dedup, local failure counters and next-success GAP records; process crash can lose queued tail/counts, so completeness remains unverified. Payload whitelist, preserved nulls/source timestamps, explicit missing book time/lot history/futures/trade prints. Queue32/payload1MiB/defaultquota128MiB; stops rather than pruning; refuses unrelated SQLite before schema writes. Initialization/writer failures do not interrupt dashboard/alerts. SETTINGS OPTIONS_CAPTURE_ENABLED false, OPTIONS_CAPTURE_DB_PATH separate, OPTIONS_CAPTURE_MAX_MB bounded2..2048. No environment changes; do not assume enabled in production. This is low-frequency SQLite foundation, NOT the proposed future compressed futures/depth/tick recorder, pinning or dated metadata capture.
+
+New options_simulation.py: pure versioned SYNTHETIC-only long CE/PE simulation, one position/run, fabricated contract/25-unit lot (not real NIFTY metadata), finite bounded explicit risk/cost assumptions, Decimal tick/fee/slippage, whole-lot cash/debit/risk/capacity sizing and exit-fee reserve. Entry reservation requires later exact-contract advanced-source-time book, frozen premium cap, size recheck without reservation growth. Duplicate/out-of-order and regressing books cannot manufacture marks/fills. Stop-gap losses may exceed planned loss; insufficient exit capacity remains pending. Missing marks not zero, pending time/gap exits fill only on later qualified books. Loss consumption not replenished by wins, entry cap and cooldown retained in serialized demo state. Built-in target/stopgap/IVcrush/widespread/stale/missingbid/risksize/restartgap/expiryday/cooldown. Pure restart scenario serializes/restores state, not actual process failure. Each API run independent/nonpersistent, no global/day limits across separate demo runs. No broker client/order/message dependencies, no strategy score or probability claim.
+
+Routes GET/options-lab config/status and GET/options-lab/evidence bounded5-event pagination; POST/options-lab/simulate explicit assumptions + existing same-origin/x-desk-paper gate, stateless only. No arbitrary contract/code/path/imported dataset. no-store responses. New OptionsLab.jsx/optionsLab.css standalone ?view=ce-pe bypasses global dashboard/news/notifications polling. Prominent dashboard link. CE/PE/scenario selection, costs/limits disclosure, reset acknowledgment/results on input changes, explicit run, Summary/Chart/Journal, premium bid/ask SVG with zoom/point inspector/null+>90s gap breaks, real browser-local JSON export and14..22text. Fabricated clock/data/lot and no server account/Telegram explicit. Recorder health/capability unknowns visible. Single-flight visible status polls; separate status/run errors. Existing Telegram bootstrap precedence unchanged.
+
+Validation: full441 backend tests PASS (15 new cases);15subset rerun PASS after strengthening content-dedup assertion. Existing66 frontend helper tests PASS,156SSR PASS, final build PASS in .verification/options-lab-dist (existing bundle advisory, retained old ignored assets). New options-lab-browser.mjs PASS1366/390/320: bothsides/consent/reset, positive target, missing equity, spread block, error clears report, chart zoom/observation selection/long-gap breaks, journal, downloads (SYNTHETIC_TEST checked), dashboard shortcut roundtrip,22px/nooverflow/no unrelated standalone APIs/0pageerrors. Synthetic transport fixture only, no broker/Telegram activity. Mobile result and premium screenshots inspected. Initial wrapping-select exact-name mismatch fixed with explicit accessible labels; SQLite fixture file handle closed explicitly for Windows cleanup. Browser/process cleanup complete.
+
+Docs OPTIONS_LAB_FOUNDATION_20261107.md and README record local-only feature scope/how to interpret results. Next: real source/identity/clock/size audit, futures/depth/trade capability/permissions, contract pinning and dated lot metadata, then protected activation/release and prospective evidence. No actual market options account, calibrated probability, candle trigger/technical score or broker execution added. Preserve cloud Dhan renewal, chart/paper secret overlays/drop-ins and persistent databases for any future deployment. Current production remains paper-complete-20261107T074907Z; earlier deployment proof still applies and must be compared before a new release. This handoff appended as UTF-8 bytes preserving historical encoding.
+
+
+## 2026-11-07: local exact-contract metadata stage and read-only source audit
+
+Continued CE/PE foundation after reading handoff/README and preserving unrelated dirty work. Read-only cloud audit found healthy active service, cloud Dhan renewal owner/auto enabled, no persistence problem, chart/paper bots connected and no paper account. Protected environment fingerprints and served HTML unchanged. Saturday NIFTY chain stale/source time absent, IDs present/lots absent. Public master 4407 NIFTY options/3 futures, observed lot65, raw ticks5(options)/10(futures), underlyingID26000 distinct from index quote13. Futures membership/depth entitlement/trade completeness remain UNVERIFIED; corrected audit helper's hardcoded future_subscribed:false label to future_subscription_verified:false. Safe proof .verification/options-source-audit.json; helper .verification/audit_options_sources.py. No deployment/config/subscription/secret/order/message changes. Weekend not market-hours qualification.
+
+Added backend/app/services/options_catalog.py: optional hourly publicCSV catalog with five-minute failure retry, bounded128MiB/16KiB rows/300k derivative identities/10k accepted NIFTY records. Strict positive integral lot, exact NSE_FNO ID/expiry/strike/side, malformed/conflicting duplicate rejection including cross-underlying ID collisions, complete-fileSHA256 and observation timestamp. Fresh sameISTdate/<1h/notfuture; failed refresh withholds old matches. Raw tick preserved and INRticknull; historical metadata validity false. Actual-expiry nearest future selection rejects ambiguity. Disabled/mock/storage-start-failed createsno catalogworker/client; lazypublicHTTP only, no brokercalls/credentials. Complete memory catalog replaces atomically, background parse yields; status GET cached only. Cancellation closes client. Separate CATALOG_OBSERVED/UNAVAILABLE events, manifest nearest future and matching contract projections embeddedinCHAIN_SNAPSHOT; full catalog not archived, no past-effective-lot reconstruction or cohort/paperpinning. Existing recorderquota/gap/queue durability limits remain. main lifecycle starts only Dhan+successfulenabledcapture, shuts catalog before evidence. Underlying chain not mutated, existing lot_metadata_verified remains false (historical validity unproven).
+
+OptionsLab recorder panel shows freshness/count/observation/nearestfutureidentity/errors with tick/history qualification warnings. Source capture still OFF bydefault, no synthetic results recorded, market options paper unavailable. No arbitrarycontractendpoint/new orders/Telegramflows. README/docs OPTIONS_CONTRACT_CATALOG_20261107.md record scope and sourceaudit, linked primarydocs. Next stable exact-option/future sampled quotes viaexisting pacedbrokerclient, retained identities/restart evidence, clock/depth qualification, then real-session paper validation. No score/probability claims.
+
+Tests full451backendPASS (10newcatalogtests), final10subsetPASS after manifest/failure-event additions. Vitebuild PASS .verification/options-lab-dist JSindex-DXzc8Hk3.js CSSindex-BrIQK2nG.css (existingchunkadvisory); tracked frontend dist untouched. Browser options-lab1366/390/320PASS including off/fresh/stale-error catalog fixtures and22pxnooverflow, existing synthetic workflows intact/zero runtimeerrors. Final390screenshot inspected. git diff check selected files clean. No commit/push/reset or cloud deployment; productionstillpaper-complete-20261107T074907Z. Preserve both cloudroot600bot overlays/dropins, renewal environment and persistent DBs. No pendingjobs. This handoff appended asUTF8bytes preservingmixedhistory.
+
+
+## 2026-11-07: CE/PE foundation deployed; exact-contract quote sampler implemented and deployed
+
+User explicitly asked deploy and next. Read handoff/README/dirtysource; preserved unrelated work. Fresh read-only preflight matched prior paper-complete release. Deployed tested first foundation/catalog as options-lab-20261107T131055Z, 7 backend+HTML/2assets. Healthy source/served hashes/environment/data/unit/bot preservation verified; actual GET-only Chrome live lab1366/390/320PASS. Capture remainedOFF. No rollback required.
+
+Then implemented backend/app/services/options_quotes.py and DhanProvider.evidence_quotes. Explicit separate OPTIONS_QUOTE_CAPTURE_ENABLED defaultFalse requires enabledDhan evidence+catalog. Uses existing freshNIFTY dashboard refreshes, no autonomousfetchloop/subscription/client/renewowner; single in-flight sample/min15s attempts. Requires index source and chain receipt0..15s, freshsame-daycatalog, annualcalendarregular09:15inclusive?15:30exclusive. Chainreceipt!=chainexchangetime; missing chain clock still unverified. Copies primitive seed fields, exactchain/catalog IDmatch, economic identity ambiguity blocked. Firstdailycohort6CE/PE ATM?1 +nearestfuture actual expiry committed via awaited SQLite transaction BEFORE broker request. Restores same-daycohortonrestart; frozen contracts retained as ATM changes alongside current seven, max14IDs. Changedlot/identity/missingoriginal/futuredatedretainedstate blocks; no substitute contract or paper positions claim. Cohortmetadata+observedtime/filehash stored. Selectioncontextstillonlyinseparatechain/indexsnapshots, not atomic decision replay linkage. No real options account or trigger/strategy/probability.
+
+Shared provider helper uses existing _post marketfeed/quote authgate/globalquotepacer/pool. Internal only bounded14canonicalIDs; not a browserarbitraryID API. Whitelists requested IDs only, perfieldnullable parsing, zeroOI/volumekept, invalid/missing remainNone; zero-pricepadding not executable level. Up5depthlevels eachside with crossed/locked/order/timeflags. last trade clock not book clock, book_source_atNone, trade_printFalse/executablebookFalse. No signedflow/footprint/fillsderived. RESTrequestbound20s, seed-receipt<=15s plus session/freshmetadatacheck. Awaitedeventtransactions in existingseparatequotaDB; source/storage/identityerrors sanitized and capture gap; cohort retained after failed quotes. Shutdown drainsboundedrequest/threadtransactionbeforecatalog/evidenceclose. NewOptionsEvidence.latest internal restore helper, optionalobserveroffertopipeline before60ssnapshotthrottle, status exact_quotes. UI shows off/samplecountprocess/cohortdate/errors with explicit sampledREST/booktime limits. Existing dashboard failure isolation maintained, disabledpathnoextrarequests/files. Source fields checked against official Dhanquote docs.
+
+Validation:12newquote/cohort/provider testsPASS; full463backendPASS. LocalCE/PEbrowser1366/390/320PASS, buildPASS (existingchunkadvisory;ignoredoutdironly), selected git diff check clean. Preparedfreshpreflightagainstactualoptions-lab release and deployed secondstage exact-quotes-20261107T131759Z (9backend+HTML/2assets). FinalJSindex-xRtz-T5Z.js CSSindex-BrIQK2nG.css; servedHTMLSHA256b7910a99c033bceb08a0a2e1b26e6092b5a5ebe0a3e0b916d37be2f3692fa68d. Allsource/servedhashes verified; .envbytes/metadata/inode unchanged, protectedroot600chart/paperoverlays signatures andsystemdunit/dropins preserved, existingSQLiteinodes retained. Servicehealthyactive/newscontext/chart/paperworkersrunning, paper bot connected waiting owner Start, no account started. CloudDhanrenewowner/autoenabledtrue/persistencependingfalse/failurekindnull. FinalAPIassertsbothcaptureflagsOFF/catalogdisabled/samplerdisabled/marketpaper/probability/liveordersfalse. No Telegram synthetic message, brokerorder, envchange or new subscription. No rollback needed.
+
+Final actual production GET-only Chrome exactquotes1366/390/320PASS currentasset/APIrealoffstate, consentrequired/CEPEscenarioselectors/22pxnooverflow/noextraneousAPI/noPOST/0runtimeerrors. Allprocess/browserhelperscleanupcomplete. Safeproofs .verification/options-lab-deploy.zip/result.json/postflight.json, options-lab-production/results.json; CURRENT baseline .verification/exact-quotes-deploy.zip/result.json/postflight.json and exact-quotes-production/results.json. Futurepreflightmustcomparecurrentexact-quotesbaseline not old paper release. No generatedtrackeddist/pyc overwrite/commit/push/reset. README andfoundation/catalogdocsupdateddeployed; new docs/EXACT_OPTION_QUOTES_20261107.md scope/use/limits. Next controlledmarket-hoursrecording (requirescaptureactivation), clock/coverage/storagequalification+decision-observationlineage, independent exact contract historical backtests, then paperlogic/scoring. Saturday deployment does not qualify trading behavior. HandoffbinaryUTF8appendpreservesmixedhistory; no pendingjobs.
+
+
+## 2026-11-07: controlled options recording pilot and quality report deployed/activated
+
+User asked continue controlled market-hours recording and data-quality qualification before paper/probability. Read handoff/README/relevant sources/dirtytree. No reset/commit/push/generatedtrackeddist/pyc overwrite. Added options_quality.py bounded read-only daily audit, GET /options-lab/quality with last30dates/today-only bounds/no-store, shared30s cache(max2keys), threadscan20k events/256MiB/8s watermark and short10eventpages to release SQLite readlocks. Explicit partial state and no completecoverage/fill/probability certification. Counts realchain/quotebatches, sample minutes, missingquotes/tradeclocks/OI/volume, crossed/unsorted/displayedbookissues, chain/indexclockproblems, localgap/starts, malformed/untrusted/futureobservations, per contract observed gaps andstorage. Independent trade clock checks supplement sourceflags. Countszero are observed counts; missing market fields remainnull. Gapevents dated when committed maycoalesceearlierbufferedfailures; exchange completeness never claimed.
+
+OptionsLab adds Recorded data quality panel withdate/refresh/exportJSON, generation time, counts/limitations/quotawarning/partialaudit. Errorsclearoldreport/disableexport. Manualrefreshstatuscache30s; no heavy continuous report polling. Capturepanelshowsmarketclocksessionstate/pilotend. Standalone API allowlist now options-lab/status/quality/simulate. Newquotebatches/cohorts save selection_context(indexspot/source, chainreceipt/source, expiry, processingtime); missing chain clock None, olderdata not backfilled. Default OPTIONS_CAPTURE_UNTIL optional date, passed to Options Evidence. Regularannualcalendar09:15inclusive?15:30exclusive gating now applies to normalized snapshots too. Expiredpilotblocksquoteoffers/samples/publiccatalogrefresh. Catalog startup readiness fetch thenonlystaleinsessionrefreshwith300schecks, avoidshourlyafter-hoursdownloads. Storageofferspauseat90%reserve; hardquotawrites/noautoprune preserved.
+
+Validation initial471backendPASS +localbrowser1366/390/320PASS newqualitydate/export/errorrecovery/22pxnooverflow and existing synthetic flows, buildPASS JSindex-DX3jbyTM.js CSSindex-BrIQK2nG.css (existingbundleadvisory); mobile full page inspected. Deployed10files (7backend+HTML/assets) recording-quality-20261107T135404Z against fresh exact-quotesbaseline. Then activation helper explicit separate root644 /etc/systemd/system/index-desk.service.d/40-options-recording.conf (NOT secret overlay or cloud.env): OPTIONS_CAPTURE_ENABLED=true, OPTIONS_QUOTE_CAPTURE_ENABLED=true, OPTIONS_CAPTURE_MAX_MB=1536, OPTIONS_CAPTURE_DB_PATH=/opt/index-desk/backend/data/options_evidence.sqlite3, OPTIONS_CAPTURE_UNTIL=2026-11-16. Required>5GiB freedisk, knownsource/HTML/unitbaseline, distinctexistingDBinodes andhealthyprivatebots/renewal. Exclusive create only; rollbackwouldremoveonlynewdropin/keepnewDB. Activated SUCCESS freshpubliccatalog4410, regularplannedNov9/11/12/13/16 (Nov10holiday;Nov8specialunsupported), healthyoutside-sessionSaturday. No codeorder/account/message/start/brokersubscription changes. NewoptionsDBpersistent; 1.5GiBquota notguaranteedfull5days. No Codex scheduled prompt automation created; existing server refreshes triggerread-onlysamplesmin15s andsnapshotsmin60s, not new autonomous poller.
+
+Review fixed transaction counter race: hold writer lock throughcommit/counterfinalization so parallelchain/quotewriterscannotdoublewriteonependinggap/lostsavedcounter. Added concurrency regression; full472backendPASS. Deployedbackend-only+sameHTMLassets recording-guard-20261107T142232Z preservingactivepilot/config/unit/env/bot overlays/data. Separate postflight failed on capture.errorNone assertion. Sanitizedread-onlydiagnostic found catalogfresh/service/bothealthy but Capturegap:source snapshot unavailable, fromafter-hours Dashboard refresh failure countingdespiteclosedcapturewindow. DidNOTignoreassertion or claim resolved. Addedfailure(now) gate pilot+regularsession; sampler passes original admitted seed time. Newregressionoutsidewindow/expiredfailuredoesnotcontaminategaps; full473backendPASS. Deployed2backend+sameHTML/assets recording-window-20261107T143234Z. Allrolloutssucceededwithoutrollback; postflightfailurewasaccountingbugfixedbeforefinalresult.
+
+FINAL read-only postflight PASS currentcode/servedhashes/allpriorSQLiteinodes/activeunit androot600bot overlays. Cloud.envbytes/metadata/inode unchanged; renewalowner/autoenabledtrue/pendingfalse/failurekindnull; servicehealthyactive/newscontext/chart/paperhealthyconnected/read-only/noaccount. HTMLSHA3a4d191d71f553ef4974a2abdf0325af3a238336b053c72403e1522bd54329b6; sameJS/CSSabove. Captureenabled/runningtrue/exactquotesenabled/pilotuntilNov16/quota1536; outside_regular_session; errorNone/dropped0/pendinggap0. Catalog4410fresh rawtickunits/historicalvaliditystillfalse. Evidence6startup/catalogevents across3starts, 0chains/0quotebatches, qualityAWAITING_REGULAR_SESSION/WEEKEND/partialfalse/bytes24576/quota1610612736; probability/marketpaperqualified/liveordersfalse. Chromeactualproductionactivepilotquality1366/390/320PASS beforebackend-onlyfixes, unchanged frontend assets thereafter: noPOST/unrelatedAPIs/runtimeerrors/22pxnooverflow. Physical Telegram andrealmarket-hoursbehavior remain unverified. No additional browser rerun required for unchanged frontend.
+
+Safeproofs: .verification/options-recording-activation.json; recording-quality-deploy.zip/result.json, recording-quality-active-postflight.json, recording-quality-production/results.json; recording-guard-deploy.zip/result.json; CURRENT baseline recording-window-deploy.zip/result.json/postflight.json. Deploymenthelpers/preflightsnamedcorrespondingly. Preserve40-options-recording.conf inaddition20chart/30paperdropins, protectedbotenv/.env and ALL persistent DBs. Old runners assuming capture OFF oroldunitunsafe; pilot-awareguardsmustalsoadaptfreshness/activeassertionsafterpilotend/outsidehours, do not blindly rerun hardcoded dates. Catalogmaybestaleafterhourwithoutfault. Next firstregularsessionqualityexport/clock/coverage/storageinspection, resolve issues, then independentexactcontracthistory/backtest and paper validation. Automatic stop date does not mark qualification complete. README/foundation/catalog/exactquotedocs updated; new docs/OPTIONS_RECORDING_PILOT_20261107.md. No pendingtool/process/browserjobs. HandoffUTF8binaryappendpreservesmixedhistory.
+
+
+## 2026-11-07: detailed CE/PE end-user documentation delivered
+
+User requested detailed effective-use documentation with many examples. Read handoff/README/currentfoundation/pilotdocs andactual simulation/UI source. Created docs/CE_PE_LAB_USER_GUIDE.md (~5941words,28numberedexamples,13sections+TOC). Coversactualavailablevsunavailablefeatures, first10minutes, exactUIcontrols/defaults/basispoints/validation, per-runreset/consent/dailylimitboundaries, statevsjournalevents, premiumdebit/plannedrisk/markedvsrealizedequity, all10scenarios inclCEonlyIVstory/seededdailyrisk/monitoringgap/cooldownclosedheadline, CEPEsamefabricatedpathnotdirectiontest, risk/capital/debit/fees/spread/slippageexperiments, chartzoom/inspector/frozenpolicyrefs, recorder/session/cohortmetadata/quotas, qualitydates/states/cache/export/bounds/missingness,28workedexamples/dailyroutine/notebook/glossary/troubleshooting andlinks. README links new guide.
+
+Verified examples by running pure local simulation (no HTTP/broker/accounts/messages) acrossscenarios/assumptionvariants; .verification/ce-pe-guide-facts.json is scratchfactsnotdeliverable. DefaultsCE/PEtarget+848.10 plannedrisk500.55 debit3025.50;gapstop-799;flatfee50target+788.10;slip100bpstarget+783.11;twolotcaseplannedrisk961.10 reward1736.20;missingmarkNone;blockcasesverified. Initialscratchhighrisk1200/defaultdaily1000raisedcorrectvalidation, convertedintoexplicitinvalid-inputexerciseandvalid1200/2000comparison. Foundexistingone-paise separate-roundinglimitation inIVstory(-674.12marked/-674.13closed) andrestore(-175.87/-175.88); documentedaccuratelywithoutchangingruntimecode orpresentingIVscenarioasactualGreeksmodel. No simulatorfix/deploy part of documentation request. Hypotheticalquality/storageexamplesexplicitlylabellednotobservedpilotdata. Finaldocumentationchecks28examplesconsecutive/allscenariolabels/relativefilelinks/verifiedcalculations/UTF8no replacement characters PASS. Initial check regex Unicode dash throughPowerShellpipefailedtoolencoding, used ASCII pattern recheck PASS; documentcreatedviaapply_patchunchangedUTF8.
+
+Documentation-only: no productionservice/env/flags/pilot/quota/database/bot/credentials/releasechanges, no fulltest/build/deployneeded, no commit/push/reset. Current production remains recording-window-20261107T143234Z; activepilotthroughNov16 and473backendtests priorstage unchanged. GuidecapturedasofNov7, not a fresh cloud status audit. User deliverable guide registered file artifact, scratchfactsnotregistered. HandoffUTF8binaryappendpreservesmixedhistory.
+
+
+## 2026-11-07: full CE/PE user guide integrated into application and deployed for mobile
+
+User requested documentationinsideapplication/mobileview. Readhandoff/README/relevantsource/deployproofs. AddedOptionsGuide.jsx lazyloadedfromstandalone?view=ce-pe-guide and OptionsLab How to use this lab button. Embeddedhelpreturnpreservesparentlabside/assumptions/ack/report; childresulttab/chartwindowandqualitydatecanresetonremount(noall-UI-statepromise). StandaloneguidebootstrapprecedenceafterTelegrammodes/beforestandardApp, performsZEROAPI/brokerrequests; embeddedparentlabstatuspollcancontinuebutno new mutations. Loadedon-demandsofulltextnotaddedtonormaldashboardinitialguidepayload. Source is raw import of docs/CE_PE_LAB_USER_GUIDE.md, singlecanonicalcontentall13chapters/28examples. FullMarkdownUTF8downloadmatchesoriginalbytecontent. No newpackages/API/serverconfiguration.
+
+AddedoptionsGuideContent.mjs narrowdocument-subsetparser/headings/paragraphs/lists/tables/strong/code/links; Reacttextnodesonly/noHTMLexecution, safehttps+anchorURLs; relativeimplementationlinksnotclickableandtechnicalfooterparagraphomittedinreader. Alluserchapters/examplesretained. Stableids/TOC, desktopstickycontents/mobilecollapsiblecontents, chaptersearch/emptyreset, dropdownall28examples inclparagraphboldexamples20..28, quickjumpfirst10minutes/scenarios/dataquality, accessiblefocus/return/14..22text, tab-focusablehorizontaltableregions andswipehint, topscroll/download/separate-pagehelp. No changingstrategy/trading/recorderlogic. Options Guide CSS scoped. main/labimports explicit.jsx; helper named Content to avoid Windows case in sensitive base name collision. Initial build detected extension less Options Guide import resolved helper mjs instead jsx (guidechunk2kb); renamedhelper/explicitextensionfixedBEFOREbrowserchecks/deployment, finalguidechunk46.70kb gz17.52. Testsyntaxextra-parenthesisfixedbeforepassingtests. All bad intermediate builds ignored not deployed.
+
+Checks68frontendhelperPASS (2newrealguidecontent/anchor/exact28example+safeURLtests),156SSRexistingPASS. Newoptions-guide-browser1366/390/320PASS chapters13/examples28/headingandparagraphjumps/mobilemenu/search/noresults/clear/22pxnooverflow/tablescroll/download/noAPIstandalone/noPOST/helpreturnPEsyntheticCLOSEDresultandackpreserved. Existingoptions-lab-browser1366/390/320PASS. Guide39022pxscreenshotinspected; readable responsive controls. Finalbuild PASS .verification/options-guide-final, existing large chunk advisory unchanged. 5files HTML+mainJSindex-jdpA1dwF.js/coreCSSindex-BrIQK2nG.css/guideJSOptionsGuide-CvHn4JoE.js/guideCSSOptionsGuide-BPQey6DD.css. Freshbuilddiravoidstaleassetinclusion. Trackedfrontenddist/pyc/userdirtytreeuntouched; no commit/push/reset.
+
+Frontend-only scoped rollout options-guide-20261107T151937Z fromfreshread-onlyrecording-windowbaseline. Uploadedallimmutablelazyassetsfirst/atomicHTMLpublishwithbackuprollbackguard, all5file/servedhashesPASS. NOsystemctlstop/start/restart, backendPIDunchanged/backendallsourcesunchanged. .envbytes/metadata/inodeunchanged, botroot600overlays +40-options-recording.conf signatures/fullserviceunit andexistingDBinodespreserved, health/renewowner/autoenabled/pendingfalse/newscontext/chart/paper and active pilot settings verified. No accounts/orders/messages/sourcepoller/flags/quota/datechanges. Backend473testbaselineunchanged; norerunrequiredfrontend-only.
+
+Actualproductionverify_live_options_guide.mjs PASS1366/390/320: realguidechunks/currententryhash,13chapters/28choices/search/jump/22pxnooverflow/tablescroll/downloadexactMD, standalone0API, LabHelppreservesPE+modifiedvirtualcapital,0pageerrors/0mutatingrequests/onlylabstatus+qualityAPIsafteropeninglab. Actual production does NOT simulate POST; local fixture test covers result preservation. AllChrome/Vite/testhelpersclosed/no pendingjobs. Safe proof CURRENT .verification/options-guide-deploy.zip/result.json, options-guide-preflight.json, options-guide-production/results.json; deploy_options_guide.py is frontendonlyno-restartguard. Futurebaselineisoptions-guidezip withsamebackendasrecording-window; assetmanifestmustincludeLAZYJS/CSSnotjust2HTMLrefs. Source user guide file unchanged after build so export hash check valid. README links source and app guide. New app guide URL registered artifact for user; previous file guide artifact kept. HandoffUTF8binaryappendpreservesmixedhistory. RecordingpilotthroughNov16andallpreviousqualificationlimitsremain.
+
+
+## 2026-11-07: local options readiness summary
+
+User authorized development following audit. Added Overview decision summary showing WAIT when market context is usable and DATA BLOCKED otherwise; explains market-qualified CE/PE risk plan is unavailable, shows quote source and chain receipt timestamps and distinguishes receipt from exchange time. No recommendation, backend or risk logic changed. SSR 159 cases passed including three new cases; Vite build passed into audit/ui-build with existing large-chunk advisory. No rendered mobile/user study, live pilot/cloud check or deployment performed; recording status remains unverified. Next: verify first-screen placement and readability in browser and inspect pilot read-only before broader improvements. Existing working-tree changes preserved.
+
+
+## 2026-11-07: readiness summary local verification
+
+Expanded local overview readiness summary with selected index, blocked status reason and quote source/chain receipt ages, distinguishing receipt from exchange time; missing timestamps show Unverified once. Offline Chrome fixtures passed fresh WAIT and simulated DATA BLOCKED at 1366/390/320 with no page errors, mutating API requests or horizontal page overflow; narrow screenshot inspected. SSR 161 cases and Vite build passed, build in audit/ui-build-3; existing large-chunk advisory. Evidence audit/readiness-browser/results.json, screenshot files and harness. No live cloud/recording status, user study, full accessibility assessment or deployment; no changes to backend or trading logic. Next: evaluate actual first viewport, improve hierarchy and inspect live recording read-only before data qualification.
+
+
+## 2026-11-07: local first-screen hierarchy
+
+Moved options readiness summary directly below header on Overview so state, reason, next step and risk appear before shortcuts and market strip. Added compact scoped styling. Offline browser fixtures passed WAIT and DATA BLOCKED at widths 320/390/1366 with 700px height; automated check confirms risk text above bottom-navigation allowance, no horizontal page overflow, page errors or mutating requests. Inspected 320px initial-viewport screenshot. SSR 161 cases and Vite build audit/ui-build-4 passed; existing large chunk advisory. This confirms tested fixture placement, not novice comprehension, all screen sizes or accessibility compliance. No cloud status check or deployment; existing trading logic unchanged. Next: read-only pilot qualification and broader usability/accessibility verification.
+
+
+## 2026-11-07: local dashboard readiness gate
+
+User requested continued implementation and unit-test review. Extracted frontend dashboard Usable gate: only configured dhan/upstox providers, matching selected index, boolean true backend quality flag, valid source/receipt timestamps within existing -5..15 second bounds, finite clock and no request error permit live context. Malformed/missing market response no longer throws in use Dashboard. Gate is only context readiness, does not qualify options or establish exchange/book freshness. Reviewed provider whitelist against backend get_provider_name; unit tests cover boundaries, unknown providers, mismatched symbols, malformed flags and timestamp failures. Frontend 71 unit tests, 161 SSR cases, six offline browser fixture checks and Vite build audit/ui-build-5 passed; scoped diff check clean; existing chunk advisory persists. No backend behavior, cloud, live pilot, deployment or order path changed. Planned market-session qualification, independent user/accessibility studies, paper options controls, historical validation and score targets remain incomplete; do not claim whole plan completed.
+
+
+## 2026-11-07: quality-report malformed batch guard
+
+Reviewed local options quality aggregation and found malformed later quote flags could leave earlier quote and batch counters counted as valid before exception. Validate complete batch identities and issue flag types before mutating counts; validate chain/index structures before counting snapshot. Regression covers bad second quote and malformed chain, ensuring no partial evidence and DATA_ISSUES. Focused quality suite 11 tests and full backend 474 tests passed; matplotlib cache permission warning was non-fatal. No API schema, capture pipeline, real paper qualification or deployment change. This guard is local; cloud and market-session evidence remain unverified. Remaining planned work: actual recording inspection, data clock/coverage qualification, persistent market-paper controls, independent replay and user/accessibility validation.
+
+
+## 2026-11-07: independent displayed-book quality checks
+
+Local quality audit now independently checks sampled displayed-depth best prices, crossed/locked books and price ordering, including missing/invalid sides, rather than trusting stored issue flags alone. Report remains explicitly unqualified for book source time, fills or market paper; no new capture/order behavior. Added regression for cleared flags covering crossed, unsorted, missing and valid books. Focused 12 quality tests and full 475 backend tests passed; matplotlib cache permission warning nonfatal. Local only; no deployment, live recording verification or external changes. Next: actual pilot inspection and market-session source-clock/coverage qualification, then persistent paper controls and independent replay; human usability and accessibility studies remain outstanding.
+
+
+## 2026-11-07: chain source-clock quality audit
+
+Quality report now distinguishes missing chain source times from timestamps more than 15s before recording or future-dated; latter count contributes DATA_ISSUES. Window is an audit rule, not verification of provider clock semantics. Added lab display with Unavailable fallback for older API, and tests for missing/stale/future/exact 15s/current boundaries. Focused 13 quality tests and frontend Vite build audit/ui-build-6 passed; existing chunk advisory. Browser lab test initially could not resolve Playwright from frontend node_modules; lab rendering not verified in this step. No live data, deployment or config change. Continue live pilot read-only inspection and broader qualification.
+
+
+## 2026-11-07: local market snapshot requested by user
+
+Added Overview Market Snapshot: current selected index market-view direction only with usable data and <=90s closed assessment; 5m closed RSI with 30/70 labels, confirmed in-range price-pivot zone, full-chain PCR and CE/PE previous-day OI change, ATM CE/PE IV, fresh India VIX, three-index day returns from existing overview and dated NSE 1W EOD returns for NIFTY/BANKNIFTY. SENSEX week unavailable, crude and USD/INR unavailable (no verified price feeds). Explicit limits: OI not buyer/writer direction; RSI not reversal; chain receipt not exchange timestamp, EOD week not live WTD. Reused reference feed hook; overview now exposes existing rows, added existing cached market-context GET only while snapshot mounted. No new provider credentials or broker requests directly. 75 frontend helper tests, 161 earlier SSR checks, 6 offline browser checks 320/390/1366 and final build audit/ui-build-8 passed; existing bundle warning. 320px snapshot screenshot inspected; panel requires scrolling on narrow phones, no user study or accessibility certification. No deployment/cloud check. Full requested crude/USD-INR/SENSEX-week needs verified feeds; do not claim complete one-screen mobile design or validated sentiment.
+
+Final snapshot review: daily returns require a configured live provider and reject mock/unavailable overview rows even with fresh timestamps; regression passed. Final Vite build audit/ui-build-9 passed. Earlier UI browser screenshots use prior equivalent layout; no live verification.
+
+
+## 2026-11-07: local SENSEX completed-bar return
+
+Snapshot requests existing /history/SENSEX on mount and hourly thereafter; this existing endpoint also requests rolling ATM data, uses server cache/pacer and performs no order. For Dhan response only, six sorted positive dated closes before IST today, last within 7 calendar days, yield five returned close-to-close intervals; dates displayed and warning that missing provider bars cannot be ruled out. Not live WTD and not guaranteed five actual consecutive exchange sessions. Mock/missing/duplicate/future/old rejected; failure clears previous result. Six targeted frontend tests, six offline browser fixtures and build audit/ui-build-10 passed; no authenticated broker verification, deployment or cloud operations. Web access attempts to Frankfurter endpoint were in accessible; USD/INR remains unavailable. Brent needs separately registered EIA key; no keys requested or stored. Preserve cloud environment and volumes. Next verify history against actual authorized data and separately qualify reference feeds.
+
+
+## 2026-11-07: SENSEX snapshot browser fixtures
+
+Extended offline browser harness to provide valid six-close Dhan SENSEX history and verify displayed 5% return, date disclosure, and unavailable on failed history for widths 320/390/1366. Shortened readiness copy without hiding state, next, risk or source-time distinction. Six browser combinations, 161 SSR and Vite build audit/ui-build-11 passed. This is fixture behavior only; SENSEX production coverage, daily FX/crude and actual user comprehension remain unverified. No deployment or cloud changes.
+
+
+## 2026-11-07: intraday crude/FX source research and snapshot labels
+
+Researched provider public claims: ValleyAPI RapidAPI advertises free Basic 500/day minute-refresh Brent/currencies; actual INR pair/source timestamp/display rights/credit costs unverified. Upstox advertises free read-only analytics token; currency and commodity contract entitlements unverified, futures differ from spot. Dhan advertises paid Data API; current entitlement unverified. Twelve Data Basic lists forex with internal non-display restriction; do not assume dashboard use allowed. No signup, key access, live request, account change or new feed. Full sources and implementation gates in audit/live-reference-sources.md. Snapshot now separately labels crude and USD/INR unavailable rather than combining; 77 frontend unit tests, six offline browser cases and Vite build audit/ui-build-12 passed, existing chunk warning. No deployment. Next verify actual provider entitlement/terms/quote timestamps and safely integrate only after test credentials available; broader plan remains incomplete.
+
+
+## 2026-11-07: oil API safe diagnostic prepared
+
+User requested oil RapidAPI integration; provided credential in chat was exposed, so no credential stored or live request made. Exact response schema, timestamps, units, subscription and source behavior remain unverified. Added opt-in audit/probe_oil_api.py reading RAPIDAPI_OIL_KEY from process environment; fixed URL, bounded response/timeout/no redirects, returns only allowlisted field names/types and numeric HTTP status, never values/headers/errors. Three isolated tests passed and unconfigured run returned not_configured without request. This is a diagnostic, not an oil adapter or deployed integration. Next user must rotate exposed key and privately configure replacement; inspect sanitized response contract and test source timestamps before implementing backend/UI. No deployment or cloud config changed.
+
+
+## 2026-11-07: SENSEX history request and date guards
+
+Local snapshot only requests SENSEX history when active dashboard provider is Dhan; clears retained result for other providers and avoids mock history requests. Validates each completed-session date as a real calendar date and rejects nonfinite current clock; existing returned-bar/gap limitations remain. Six targeted tests passed, six offline browser combinations confirmed no mock history request, final Vite build audit/ui-build-14 passed with existing chunk advisory. No live broker verification or deployment. Oil diagnostic remains not configured; user needs rotate exposed RapidAPI credential and privately provide replacement before live schema/timestamp validation.
+
+
+## 2026-11-07: pilot read-only quality check and missing chain-clock state
+
+User requested continued implementation. Read-only private HTTPS quality report for Nov 7 returned AWAITING_REGULAR_SESSION/WEEKEND, partial false, six operational events, zero chain snapshots/quote batches, zero detected failures, storage 24576/1610612736 bytes AVAILABLE and market_paper_qualified false. This is a weekend baseline, not live-market qualification; does not verify active capture flags or future sessions. Local quality report previously counted missing chain source timestamps but did not include them in DATA_ISSUES; now does, with isolated regression ensuring missing source alone marks DATA_ISSUES. This explicitly flags unknown provider chain clocks and may show issues for every such snapshot, as expected; does not infer exchange freshness. Focused 14 and full backend 477 tests passed; matplotlib cache warning nonfatal. No deployment or cloud changes. Next inspect first regular-session evidence; oil API remains pending key rotation/private configuration.
+
+
+## 2026-11-07: market-options capability contract
+
+Added local versioned market-options-readiness-v1 capability contract to existing no-store lab status response. Always DATA_BLOCKED with reason codes for unverified book clock/historical contract rules, unavailable market paper risk engine and incomplete independent validation; entry, contract, risk plan and probability null; paper/live order flags false. No external inputs can enable it, no persistence, entry or order path. Lab displays explanatory state when new field present and remains compatible with older server responses. Unit tests check blocked fields, independent results, API response/no-store; backend full 479 tests PASS; SSR 161, three offline lab browser widths, Vite audit/ui-build-15 PASS; existing chunk advisory, matplotlib permission warning nonfatal. Local only; no real market session evidence, no deployment. This capability boundary is not the full decision schema, durable risk engine, replay, market validation or a claim of score achievement. Remaining plan continues per audit/08_IMPROVEMENT_PLAN.md.
+
+
+## 2026-11-07: whole-app UI review first fixes
+
+User authorized implementation after read-only whole-app review. Chart Alerts now renders distinct focusable chart-display and chart-explanation unavailable/loading targets when no data, replacing them with existing data sections on success; guide links work during API failure. Repeated global quick-access cards and CE/PE lab shortcut now appear on Overview only; mobile More menu includes CE/PE lab link, desktop can reach it through Overview; server paper/chart remain in existing navigation. No page or underlying functionality removed. Offline browser fixture checks passed 24 main + 9 paper/stocks/chart combinations across 320/390/1366 including chart 503, guide focus and mobile More link; 163 SSR, 77 frontend tests and Vite audit/ui-build-16 passed. Inspected 390px Options screen; duplicate NIFTY-MOCK React key warning remains observed in Overview fixtures and uninvestigated. Full accessibility/user studies, live market and deployment remain unverified. No backend, cloud or data changes.
+
+
+## 2026-11-07: UI and quality release deployed
+
+User requested develop, test, deploy. Fixed duplicated React key in Options siblings with distinct keys; offline Overview regression now checks duplicate-key console errors. Frontend 77 unit tests, 163 prior SSR cases, 24+9 offline page/width checks and build audit/ui-build-17 PASS; latest backend full 479 tests passed previous stage and sources unchanged since. Read-only SSH preflight verified healthy, single renewal owner/no persistence pending, no paper account and exact last options-guide source/HTML hashes. Deployed scoped three backend files (routes, options_quality, new options_decision) plus five immutable frontend HTML/JS/CSS assets via audit/deploy_ui_quality.py, release /opt/index-desk/releases/recording-window-20261107T173858Z. Guarded backup/rollback, baseline and source hashes, asset delivery hashes, protected bot overlays and 40 recording dropin, unchanged environment and existing DB inodes; service restarted, health/renewal owner/news/context/paper checks passed, no accounts/orders/messages started. Private HTTPS independent postflight health ok, market readiness DATA_BLOCKED, live orders false, capture enabled, until 2026-11-16, quality AWAITING_REGULAR_SESSION, zero quote batches, paper qualification false. Postflight and deploy proof audit/ui-quality-deploy-result.json and audit/ui-quality-release.zip. No browser-based production visual verification, market-session recording or user study. No live crude/USDINR feed; credential rotation pending. Existing bundle advisory. Future deploy preflight must use this current release, not the old options-guide baseline. Remaining entire plan not complete.
+
+
+## 2026-11-08: shared index decision workspace, local implementation batch
+
+Implemented index-decision-v1 read-only projection and schema/dashboard integration for NIFTY/BANKNIFTY/SENSEX, index identity and source/receipt/closed-bar freshness guards, stable projection reference, technical evidence versus eligibility separation, and explicit null contract/entry/stop/targets/position risk. Added archived-alert provenance. Shared Overview/Options card and browser compatibility/expiry guard replace rendered PERSONAL PLAN and fixed capital/risk allowances; BANKNIFTY included. News remains context only, no sentiment score or profitable-edge claim. Capability/action remain DATA_BLOCKED/WAIT; no live orders, deployment, cloud environment or broker/message calls.
+
+Backend 486 unittest tests, frontend 81, SSR 163, existing 24 browser page/width cases plus 18 fresh three-index decision cases and 9 stale cases passed; build passed with existing chunk advisory. Inspected desktop/320px screenshots. Existing push-policy test crossed IST midnight; fixed its intraday fixture date, no production policy change. Logs, screenshots, review and remaining work: audit/implementation-20261107/IMPLEMENTATION_REVIEW.md. This is a foundation batch only: durable options account/risk lifecycle, exact book-time/rule qualification, validated news/strategy/replay and market-session checks remain outstanding. Preserve existing dirty work.
+
+
+## 2026-11-08: durable synthetic options ledger, local only
+
+Added options_ledger.py: explicit SQLite synthetic account/command tables, atomic revision-controlled transitions, exact duplicate-request responses, concurrent-writer protection, read-only loading, explicit synthetic contract and premium stop/target, original-session-only reservations, and automatic >15s monitoring-gap handling. Summary HOLD/EXIT_PENDING/WAIT is explicitly RECORDED_OBSERVATION with as_of, never live advice; market qualification/orders false. Storage bounded to 256 commands/account and 8KiB command input; no continuous capture or disk quota integration. Existing simulator request_entry accepts optional keyword stop/target preserving old defaults. No API/UI/background integration, persistent user account, cloud changes or deployment.
+
+Full backend suite 497 passed, including 11 new ledger tests for restart, later fills, costs, gap losses, missing/insufficient bids, duplicate/concurrent requests, rollback, capacity and invalid clocks. Frontend unchanged. Details and next integration in docs/OPTIONS_SYNTHETIC_LEDGER_20261108.md; log audit/ledger-20261108/backend-tests.txt. Next add explicitly synthetic practice interface plus export/replay verification; real-market qualification and shared live decision remain blocked.
+
+
+## 2026-11-08: shared decision UI and synthetic ledger release deployed
+
+User requested deployment. Scoped release /opt/index-desk/releases/decision-ledger-20261107T184607Z deployed six backend files (schemas, dashboard, notifications, decision_workspace, options_simulation, options_ledger) and five freshly built frontend assets via audit/deploy_decision_ledger.py. Read-only preflight matched previous ui-quality release, unrelated backend hashes matched, guarded rollback/backup retained. Service healthy after restart; exact deployed/served hashes verified. Environment unchanged, protected bot/recording overlays and existing database inodes preserved; cloud remains renewal owner, no persistence pending. News/context/paper workers healthy. No account created, order execution or test message sent. Synthetic ledger installed only; no API/UI/startup integration.
+
+Independent postflight verified index-decision-v1, matching symbol/snapshot and DATA_BLOCKED/WAIT for all three Dhan dashboards; current data_state UNAVAILABLE for each. Five HTTPS frontend asset hashes verified. This is deployment/contract verification, not market-hours qualification or production visual browser review. Market paper/live orders remain false. Proof audit/decision-ledger-deploy-result.json and audit/decision-ledger-postflight.json; package audit/decision-ledger-release.zip. Fresh build passed with existing large-chunk advisory. Latest source tests: backend 497, frontend 81, SSR 163, browser 51 from preceding batches. Future deployment baseline must use decision-ledger release, not ui-quality.
+
+
+## 2026-11-08: synthetic ledger export/replay, local only
+
+Added transactional read-only ledger export with ordered commands, input fingerprints, intermediate-result hashes and final state. New options_replay.py reconstructs in isolated temporary SQLite storage and checks every revision/result; strict schema/versions/field sets, unique IDs, bounded 256 commands/4MiB export. New options_ledger_cli.py provides read-only export/verify, duplicate-JSON-key rejection, no overwrite and generic safe failures. No source-account mutation, market data, account activation, UI/API integration or deployment. Hashes prove consistency only, not provenance/authenticity or independent financial validation.
+
+Full backend 506 tests passed including nine new replay/CLI regressions: empty/complete/gap accounts, altered config/cash/input/hashes, missing/reordered/duplicate records, source preservation, bounded parsing and overwrite refusal. Docs: docs/OPTIONS_REPLAY_20261108.md; log audit/replay-20261108/backend-tests.txt. Frontend unchanged. Next explicitly synthetic practice-account UI/API integration with creation/loading and export/replay results; live-market decision remains blocked. Current deployed release remains decision-ledger-20261107T184607Z.
+
+
+## 2026-11-08: persistent practice UI/API, local only
+
+Added options_practice service and four options-practice routes (status/create/step/export), app wiring to isolated synthetic-options-practice.sqlite3 beside configured snapshot DB. Constructor/status never create storage; explicit accepted create only. One bounded synthetic account, fixed virtual session/3-second steps/fabricated lot and quotes, no reset or scheduler. Same-origin/header/acceptance, 8KiB strict request body, revision/idempotency guards. Options Practice UI embedded below scenario results supports explicit creation, index/side/stop/target, sample steps, recorded position/cash/budget, latest events/closed trades, reload and replay-verified download. Existing position identity and risk inputs recover after reload; conflicts disable steps until reload. No live market data/order/message path.
+
+Full backend 511, frontend helpers 81, SSR 163 passed. Real temporary FastAPI + Chromium flows passed for NIFTY/BANKNIFTY/SENSEX at 1366/390/320px, including no initial writes, explicit creation, fills/exits, saved custom risk, replay exports, concurrent-client conflict recovery and no overflow/runtime errors. Inspected mobile screenshot; final build audit/practice-20261108/release-build passed with existing chunk advisory. Local test server stopped. Details docs/OPTIONS_PRACTICE_UI_20261108.md; logs audit/practice-20261108/. No production account or deployment. Deployed baseline remains decision-ledger-20261107T184607Z. Next scoped release preflight if requested, then real-contract/time qualification.
+
+
+## 2026-11-08: per-index recorded-data qualification gaps, local only
+
+Added options_qualification.py and additive qualification output to bounded options_quality audit: exact-option sample counts per NIFTY/BANKNIFTY/SENSEX, identity/lot/tick gaps, missing/stale/future book source times, recorded clock declarations, top quantities/prices. Futures context separated; unknown indices unassigned; synthetic/malformed batches excluded by existing validation. No clock substitution from trades/receipts. All states remain DATA_BLOCKED with independent feed, historical rules, market risk and strategy validation blockers even for complete fixtures. Existing collector remains NIFTY-only; no expanded broker calls. Lab Options Qualification panel shows per-index reasons, not-assessed absence, partial and legacy reports; JSON export includes detail.
+
+Full backend 518 tests, frontend 81, existing SSR 163 passed. Nine fixture browser cases (current/partial/legacy at 1366/390/320) passed without mutations/overflow/runtime errors; mobile inspected. Final build audit/qualification-20261108/release-build passed existing chunk advisory. Docs docs/OPTIONS_QUALIFICATION_GAPS_20261108.md; logs audit/qualification-20261108/. No deployment or market qualification. Pending local practice UI/API plus this report remain beyond deployed decision-ledger-20261107T184607Z baseline. Next guarded release if requested and regular-session actual-feed/contract-rule qualification.
+
+
+## 2026-11-08: multi-index observed catalog, local only
+
+Expanded options_catalog public-master parser/matching to BANKNIFTY/NSE and SENSEX/BSE using existing exchange mapping. BSE internal ID namespace separate; NSE keys/frozen NIFTY cohorts preserved. Exact matches and nearest future now index-specific (default NIFTY). Cross-underlying within-exchange conflicts still block. Per-index 10k and total30k retained contract bounds; existing128MiB/16KiB/300k scan bounds unchanged. Status contracts remains NIFTY-compatible; total_contracts/indexes additive. Empty index not fresh. Sampler explicitly filters NIFTY to prevent other metadata changing selection; offer gate still NIFTY-only. Lab metadata coverage UI distinguishes freshness from recording support. No new broker traffic, live entries, historical rule/tick verification or deployment.
+
+Full backend523, frontend81, existing SSR163 and nine fresh/stale/legacy browser cases at1366/390/320 passed; mobile inspected, build passed existing chunk advisory. Five new backend cases verify exchange ID collision separation, exact matching, independent futures, wrong exchange and unchanged NIFTY selection/capture scope. Fixtures only; actual expanded public-master coverage not yet verified. Docs docs/MULTI_INDEX_CATALOG_20261108.md; logs audit/catalog-20261108/. Next actual master coverage and exchange-aware per-index cohorts/quote batches with shared rate/storage budget. Pending prior practice/qualification changes also local; deployed baseline remains decision-ledger-20261107T184607Z.
+
+
+## 2026-11-08: practice/catalog deployed; exchange adapter local
+Deployed 10 backend files and five frontend assets to /opt/index-desk/releases/practice-catalog-20261107T192047Z via audit/deploy_practice_catalog.py. Baseline matched decision-ledger release; rollback backup retained. Health, unchanged environment, protected overlays, existing DB inodes, renewal owner, no persistence pending and news/context/paper workers verified. Capture limits preserved. No practice account, orders or synthetic messages created. Independent postflight verified all three Dhan decision contracts DATA_BLOCKED/WAIT with data UNAVAILABLE, three-index qualification schema, practice inactive and five HTTPS hashes. Proof audit/practice-catalog-deploy-result.json, audit/practice-catalog-postflight.json and audit/practice-catalog-release.zip. Production visual review and actual expanded master coverage remain unverified. Prior release tests: 523 backend, 81 frontend, 163 SSR, nine catalog browser cases.
+
+Continued locally: evidence_quotes now supports keyword-only allowlisted NSE_FNO/BSE_FNO with exchange-isolated response lookup; default NSE behavior, shared pacer and 14-ID limit preserved. Rejects invalid collections, nested IDs and oversized numeric strings before requests. Added exchange collision/wrong-response and malformed-input tests. Focused14 and full525 backend tests PASS; whitespace check PASS; log audit/exchange-quotes-tests.txt. Adapter NOT deployed; tests mocked broker. Active collector remains NIFTY-only. Next per-index durable cohorts with shared rate/storage budget and actual regular-session qualification. Future deployment baseline is practice-catalog release. Preserve dirty tree and cloud renewal.
+
+
+## 2026-11-08 IST: per-index exact-quote cohorts implemented locally
+
+Implemented the next step documented in docs/MULTI_INDEX_CATALOG_20261108.md:
+existing Dhan refreshes can offer exact samples for NIFTY/BANKNIFTY/SENSEX; each
+index gets an independently persisted daily 6-option-plus-nearest-future cohort.
+NIFTY retains legacy QUOTE_COHORT restoration. Exchange identity is checked on
+restore using exchange-namespaced catalog keys; SENSEX quote batches explicitly
+route through BSE_FNO and the NSE indices use NSE_FNO. Catalog capability status
+now reflects all three supported indexes. The recorder UI displays each index's
+frozen cohort date. Normalized full-chain snapshots remain NIFTY-only.
+
+No new poller, provider call cadence or resource allowance: shared 15-second
+attempt gate, one in-flight request, existing Dhan pacer, 14-ID quote cap, pilot
+dates, storage quota and existing NIFTY chain-snapshot cadence are unchanged.
+Market-entry qualification remains blocked. Tests use fixtures/mocked provider;
+no actual broker observations, production changes, deployment or deployment
+preflight. The next actual market session is required for exchange-specific
+regular-session quote/quality verification; this session is not that evidence.
+
+Full backend suite: 529 tests PASS; 48 focused sampling/catalog/quality tests PASS;
+frontend production build and 163 SSR cases PASS; git diff --check PASS.
+Documentation updated in docs/MULTI_INDEX_CATALOG_20261108.md and
+docs/OPTIONS_RECORDING_PILOT_20261107.md. Production baseline remains
+practice-catalog-20261107T192047Z. Preserve all existing dirty work and cloud-owned
+token renewal; no deployment attempted.
+
+
+## 2026-11-08 IST: multi-index exact-quote cohorts deployed
+
+User requested deployment. Guarded release
+/opt/index-desk/releases/multi-index-quotes-20261107T231640Z deployed only four
+changed backend files (dhan_provider.py, options_catalog.py, options_evidence.py,
+options_quotes.py) and five frontend assets. Baseline matched the deployed
+practice-catalog release. Health/hash checks passed; environment was not written
+and remained unchanged; existing SQLite inodes, 40-options-recording.conf,
+Telegram overlays, renewal ownership and news/context/paper workers were preserved.
+The 16 Nov pilot cutoff, 1536 MiB quota, shared 15-second attempt gap, single request
+in flight and 14-ID quote cap remain unchanged. No account started, orders placed
+or synthetic messages sent.
+
+Independent production postflight verified all five HTTPS assets, capture enabled,
+renewal owner/enabled with persistence_pending false, three-index catalog support,
+and blocked market qualification. Fresh catalog counts: NIFTY 4,410,
+BANKNIFTY 2,499, SENSEX 4,355. Sunday 8 Nov premarket: all exact-quote cohorts
+still NOT SAMPLED; no live quote response or regular-session qualification claimed.
+Production CE/PE UI checked at 1366/390/320: all three indexes show sampler support
+and NOT SAMPLED; no horizontal overflow. No mutating UI action.
+
+Follow-up read-only production check on 8 Nov: health ok, capture RUNNING but
+OUTSIDE_REGULAR_SESSION, no capture error, fresh catalog false, all cohort dates
+null. Quality report for 2026-11-08 is AWAITING_REGULAR_SESSION with zero quote
+batches, zero chain snapshots, partial false; NIFTY/BANKNIFTY/SENSEX each
+DATA_BLOCKED with zero option observations. The annual calendar classifies 8 Nov
+SPECIAL_SESSION_UNSUPPORTED, 9 Nov SCHEDULED_REGULAR, 10 Nov SCHEDULED_HOLIDAY,
+and 11-13 Nov plus 16 Nov SCHEDULED_REGULAR. Thus next eligible pilot day is Mon
+9 Nov, 09:15-15:30 IST; no special-session collection was attempted.
+Expanded audit/postflight_multi_index_quotes.py to report per-index observations,
+daily quality state, partial status, storage state/usage and cohort dates without
+returning quote payloads. Read-only run confirmed storage AVAILABLE at 0.0%,
+AWAITING_REGULAR_SESSION, zero observations/snapshots/batches and null cohort dates.
+Five HTTPS assets, production health and renewal owner rechecked. This remains
+pre-session evidence; no broker quote requests were manually triggered.
+
+Validation: backend 529, focused sampler/catalog/quality 48, frontend 81, SSR 163,
+production build PASS (existing large-chunk advisory), diff --check PASS. Safe
+evidence: audit/multi-index-quotes-release.zip,
+audit/multi-index-quotes-deploy-result.json,
+audit/multi-index-quotes-postflight.json. README and pilot/catalog docs updated.
+Next: inspect actual per-index quote batches and quality/storage during the next
+configured regular session, then continue independent source-clock/contract-rule
+qualification. Live recommendations remain blocked.
+
+## 2026-11-08 IST: best-practice docs and recorder Phase 0 audit (docs only)
+
+Added docs/CONTEXT_AND_USAGE_BEST_PRACTICES.md, docs/AGENT_INSTRUCTION_ARCHITECTURE.md
+and docs/RECORDER_PHASE0_SPEC.md. No production code, deployment or configuration changed.
+Audit finding: history_store.py deletes chain_snapshots older than 30 days, so the
+archive needed for backtests is currently discarded. Cadence is one snapshot per minute
+per index; storage is SQLite JSON blobs. Decisions on retention, cadence and Parquet
+storage are open; see the spec.
+
+## 2026-11-08 IST: recorder Phase 0 implementation (LOCAL, not deployed)
+
+- Snapshot Store now takes retention_days; default None keeps all chain_snapshots.
+  Config setting snapshot_retention_days (default None) is passed from main.py.
+  The former 30-day delete is only active if the setting is set explicitly.
+- New app/services/chain_archive.py: archive_day() exports one IST day from SQLite into
+  Parquet partitions date/underlying/expiry (one row per strike and side, nulls kept,
+  rewrite is idempotent). CLI: python -m app.services.chain_archive --db --out --day.
+- pyarrow==26.0.1 added to backend/requirements.txt. Production image grows accordingly.
+- Tests: tests/test_chain_archive.py (5 tests). Full backend suite: 534 tests, see run result.
+- Not changed yet: 60-second cadence, 3-second REST/WebSocket decision, DuckDB reads,
+  and any scheduled export. Deployment and the cloud store volume were not touched.
+- Disk: retention is now unbounded; the droplet's disk must be checked before deploying.
+
+## 2026-11-08 IST: chain recorder health panel (LOCAL, not deployed)
+
+- Backend: app/services/recorder_health.py (read-only counts, freshness and bid/ask null
+  rate per index for the IST day) and GET /api/v1/recorder/health. No payloads returned.
+- Frontend: RecorderHealth.jsx + recorderHealth.mjs shown at the top of History; refreshes
+  every 60 s. Missing bid/ask is labelled missing, never zero.
+- Tests: backend tests/test_recorder_health.py (3); frontend tests/recorderHealth.test.mjs (3).
+  Backend suite 537 OK; frontend helper suite 84 pass; vite build passed.
+- Not verified in a browser at 390 px or desktop; that check is still required.
+- The existing overview data banner already shows quote/chain freshness, so no extra
+  strip was added there.
+- vite build regenerated frontend/dist; that tracked output must be reviewed before any commit.
+
+## 2026-11-08 IST: recorder panel browser check (LOCAL, mock mode)
+
+Ran local backend (mock provider, notifications and Telegram disabled) and Vite dev server.
+History page at 375 px and desktop: Chain recorder panel renders with "Recording is turned off"
+(mock mode has no recorder store), no horizontal overflow (scrollWidth 375 = clientWidth 375),
+no console errors. Recording, stale and partial states were NOT seen in a browser; they are
+covered by backend unit tests only. Servers stopped afterwards. Nothing deployed.
+
+## START HERE - next session (written 2026-11-08 IST)
+
+Local-only work this session, NOT committed, NOT deployed. Working tree is heavily dirty
+from earlier work; do not reset or commit it blindly.
+
+New or changed this session:
+- docs/CONTEXT_AND_USAGE_BEST_PRACTICES.md, docs/AGENT_INSTRUCTION_ARCHITECTURE.md,
+  docs/RECORDER_PHASE0_SPEC.md; AGENTS.md points to them.
+- backend/app/services/history_store.py: retention_days (default None keeps all chains).
+- backend/app/core/config.py: snapshot_retention_days (default None); main.py passes it.
+- backend/app/services/chain_archive.py: Parquet export by IST day (CLI included).
+- backend/app/services/recorder_health.py + GET /api/v1/recorder/health (routes.py).
+- backend/requirements.txt: pyarrow==26.0.1 (installed in backend/.venv).
+- frontend/src/RecorderHealth.jsx, recorderHealth.mjs, wired into main.jsx (History page).
+- Tests: backend 537 pass (discover -s tests); frontend helper tests 84 pass; vite build ok.
+- frontend/dist was regenerated by the build: review before any commit.
+
+Verified: History recorder panel renders at 375 px and desktop in mock mode, no overflow.
+Not verified: recording/stale/partial states in a browser; any live Dhan recording.
+
+Decisions still open:
+1. Recording cadence: keep 60 s, or move to 3 s REST / WebSocket (dhan_stream.py exists;
+   handoff says quotes are polled).
+2. Storage: keep SQLite plus Parquet archive, or move recorder fully to Parquet + DuckDB
+   (duckdb not yet installed or in requirements).
+3. Scope: pause Stocks lab and extra Telegram bots until recorder is proven?
+4. Deploy the retention + archive + health panel? Check droplet disk first (retention is
+   unbounded now).
+
+Next steps, in order:
+1. On 9 Nov (regular session), check /api/v1/recorder/health and the quality report for
+   bid/ask coverage and gaps. Record the result here.
+2. Decide items 1-4 above.
+3. Start Phase 7 risk score design (required move vs typical move), per the goal doc.
+4. Phase 0 exit: five clean regular sessions with a health log.
+
+Phase status (goal doc): 0 of 9 phases complete; 6 partial (0,1,2,3,6,7); 3 not started (4,5,8).
+Goal reference: docs/Indian options trading app build.md.
+
+## Update 2026-11-08: Phase 7 risk score and Phase 0 daily report (local only)
+
+Local implementation, not deployed. No secrets, no runtime or database changes.
+
+- Added `backend/app/services/risk_score.py`: separate risk score, required move to
+  break even (half spread + round-trip cost + theta over the holding window, divided by
+  |delta|, first-order) against typical move (IV-implied, else ATR-scaled). Missing inputs
+  return INSUFFICIENT DATA with no score. Penalties: spread, theta, IV percentile, expiry-day
+  afternoon far-OTM, event window, strike distance in ATR. Optional lot flag
+  "Minimum lot exceeds risk budget". Exposed read-only at GET /api/v1/risk/assess (ad1fcb5); no UI yet.
+- Added `backend/tests/test_risk_score.py` (9 tests, pass).
+- Added `backend/scripts/recorder_daily_report.py` (read-only): per-index snapshots,
+  distinct minutes, expiries, feed gaps over 150 s, longest gap, latest bid/ask null rate.
+  Run from backend/: `python -B -m scripts.recorder_daily_report [--day YYYY-MM-DD] [--json]`.
+  Reads the configured SNAPSHOT_DB_PATH; the local history.sqlite3 was last written
+  19 Sep, so it shows no recent days. The live recorder runs in the cloud.
+- Added `backend/tests/test_recorder_daily_report.py` (2 tests, pass).
+- Full offline suite: 548 tests OK.
+
+Not yet done: wiring the risk score into the options UI; Phase 0 Monday check on
+live cloud data (run the report there after the 9 Nov session); IV percentile and
+event-flag inputs are not yet sourced from live data.
+
+## 2026-11-08 IST: build-report phased plan and Phase 1 Black-76 slice (LOCAL, not deployed)
+
+Source: docs/Indian options trading app build.md. Phased plan (repo status as of this entry):
+- Phase 0 recorder: partly built (options_evidence pilot, regular-session-only capture). Exit gate
+  open: five clean regular sessions with health log. Not complete.
+- Phase 1 cockpit: Black-76 pricing/greeks/IV module built (this entry). Still to do: wire
+  chain-level greeks to a forward (ATM synthetic future or put-call parity), read-only route, UI panel.
+- Phase 2 storage/feeds: Dhan integrated; Kite/Breeze fallback not built; SENSEX Dhan coverage unverified.
+- Phase 3 backtester: options backtester not built (equity backtester exists). Must include dated
+  STT (1 Apr 2026), lot-size history, NSE Tuesday / BSE Thursday expiries, BANKNIFTY monthly-only.
+- Phase 4 positioning: GEX not built. Use explicit sign-model choice and lot-based multiplier for NSE.
+
+Implemented:
+- backend/app/services/black76.py: pure Black-76 price, greeks (delta, gamma, vega per 1.00 vol,
+  calendar theta per year) and bisection implied vol. Returns None on missing/invalid input.
+- backend/tests/test_black76.py: 10 tests (known ATM value, put-call parity, finite-difference greeks,
+  IV round trip, invalid inputs return None).
+- Full offline suite: 562 tests OK (project venv, backend/.venv, unittest discover -s tests).
+- Not wired into any route or UI. No network, no deployment, no secrets or credentials touched.
+
+## 2026-11-08 IST: chain-level Black-76 greeks endpoint (LOCAL, not deployed)
+
+Builds on the Black-76 module. New backend/app/services/chain_greeks.py computes per-strike IV and
+greeks from the existing option-chain snapshot (bid/ask mids only; last-traded prices are not used).
+- Forward from put-call parity (median over strikes within +/-3% of spot, at least 3 strikes); no
+  forward means no greeks, with reason NO_FORWARD.
+- Expiry = 15:30 IST on the expiry date; expired or past-close returns UNAVAILABLE (EXPIRED).
+- Risk-free rate is an explicit assumption (default 6.5%, not sourced); echoed in the output.
+- Missing or crossed quotes return null with a reason (NO_QUOTE, NO_IV), never zero.
+New read-only route: GET /api/v1/options/greeks?symbol=NIFTY&expiry=YYYY-MM-DD&rate=0.065
+(backend/app/api/chain_greek_routes.py, registered in main.py). Reads through the cached provider;
+no writes, no orders.
+Tests: backend/tests/test_chain_greeks.py (11 tests: recovered vol/forward, units, null-not-zero,
+crossed quote, no-forward, expired, bad input, route 404/200/422).
+Full offline suite: 573 tests OK. Not verified against live Dhan data; the UI does not use the route yet.
+
+## 2026-11-08 IST: GEX per strike and zero-gamma flip (LOCAL, not deployed)
+
+New backend/app/services/chain_gex.py, built on chain_greeks output.
+- GEX per leg = sign * gamma * OI * multiplier * S^2 * 0.01 (rupees per 1% spot move).
+- Sign convention is an explicit choice: calls_positive (common US convention) or calls_negative.
+  NSE dealer positioning is unverified, so both are exposed and labelled.
+- multiplier (shares per OI unit) is required and has no default: the provider does not populate
+  lot sizes or confirm OI units. Missing -> NO_MULTIPLIER, null.
+- Missing gamma or OI on a leg is excluded from totals and counted in legs_missing (status PARTIAL);
+  never treated as zero. A row's net is null if either leg is missing.
+- Zero-gamma flip: re-prices gamma on a +/-8% spot grid (0.5% steps), holding each strike's IV and
+  time, and interpolates the sign change nearest spot. None if no sign change in the grid.
+- Route: GET /api/v1/options/gex?symbol=NIFTY&multiplier=75&sign_model=calls_positive
+  (backend/app/api/chain_greek_routes.py). Read-only.
+- chain_dict now carries ce_oi/pe_oi (missing read as None).
+Tests: backend/tests/test_chain_gex.py (13 tests: formula, sign-model negation, null on missing
+multiplier/OI, PARTIAL, flip found for OI sign change, equal-OI flip at spot, route).
+Full offline suite: 586 tests OK.
+Not verified: OI units from Dhan, NSE sign convention, live data. No UI yet.
+
+## 2026-11-08 IST: Phase 3 slice 1, dated contract terms and cost model (LOCAL, not deployed)
+
+Phase 3 (options backtester) is started with its data model and cost model. The engine is not built yet.
+- backend/app/services/options_contract_terms.py: lot sizes, weekly expiry weekday and BANKNIFTY
+  monthly-only flag, each looked up by the date they apply to. Dates before the first documented
+  change return None; nothing is assumed for earlier periods. Values come from the build report
+  (secondary sources cited there) and are labelled as unverified against NSE/BSE circulars.
+- backend/app/services/options_costs.py: per-leg and round-trip cost (brokerage Rs20, exchange
+  NSE 0.03553% / BSE 0.0325%, SEBI, GST 18%, stamp on buys, STT on sells 0.10%->0.15% and exercise
+  STT 0.13%->0.15% from 1 Apr 2026). Matches the report's worked example (Rs100 premium, lot 65,
+  round trip about Rs63; computed Rs62.61). Rates are not yet checked against broker schedules.
+- Invalid or missing inputs return None.
+- Tests: backend/tests/test_options_contract_terms.py (11 tests, boundaries and invalid input).
+Still to do in Phase 3: spread model for fills, expiry-rollover rule, backtest engine on recorded
+data, walk-forward validation and holdout. Full offline suite: 597 tests OK.
+
+## 2026-11-08 IST: options build roadmap and Phase 3 slice 2 (LOCAL, not deployed)
+
+- Full remaining plan written to docs/OPTIONS_BUILD_ROADMAP.md with status (DONE/LOCAL/NEXT/BLOCKED/LATER)
+  and what unblocks each item. Blocked items need live data, time, credentials or owner approval.
+- backend/app/services/options_fills.py: quote fill (buy at ask, sell at bid, report rule), mid
+  reference, tick rounding against the trader (buy up, sell down). Modelled fill when only a mid is
+  known: default 2% half-spread with multipliers for far OTM (>10% moneyness, x2) and open/close
+  windows (x1.5). Multipliers are design assumptions, labelled "modelled". Missing or crossed quotes -> None.
+- backend/app/services/options_selection.py: expiry on or after the as-of date, rolling past
+  15:30 IST on expiry day; nearest strike to spot (ties to lower) with distance reported as drift.
+- Tests: backend/tests/test_options_fills_selection.py (14 tests).
+- Found: backend/app/services/recorder_health.py is untracked but imported by committed routes.py and
+  scripts/recorder_daily_report.py. Pending commit with its test, not yet committed.
+Full offline suite: 611 tests OK.
+
+## 2026-11-08 IST: Options page greeks and GEX section (LOCAL, not built or browser-tested)
+
+- frontend/src/optionsGreeksPresentation.mjs: pure helpers (URLs with encoded params, multiplier parsing,
+  dash for missing values, rupee formatting, reason-code text). Tests in
+  frontend/tests/optionsGreeksPresentation.test.mjs (7 tests, not yet run).
+- frontend/src/OptionsGreeksGex.jsx: read-only section reading /api/v1/options/greeks and /api/v1/options/gex;
+  the OI multiplier is user-entered with no default; sign convention selectable; missing values as dash.
+- Mounted in frontend/src/Options.jsx before the liquidity section. Options.jsx also has earlier
+  uncommitted changes that are NOT part of this entry.
+- Verified locally: Node 26.13.0 installed via winget (project needs 22.13+). 91 frontend node tests pass
+  (7 new). Vite build passes (output to a temp folder; tracked frontend/dist not overwritten). Server-render
+  check: 165 cases pass (2 new for this section). Browser check (Chrome via playwright-core, dev server,
+  /api stubbed with backend-generated greeks/GEX for NIFTY): PASS at 1366, 390 and 320 px, no page overflow,
+  one row per strike, flip shown after entering multiplier 75, no mutating requests, no page errors.
+  Not yet: live-data check against a running backend with real Dhan chain.
+
+
+## 2026-11-08 IST: backlog committed (LOCAL, not deployed)
+
+Earlier uncommitted work is now in git, so HEAD matches the code that production runs:
+- c59517b backend services, routes, config, tests (chart and paper Telegram, options evidence/catalog/quotes,
+  equity research/audit/backtest/replay/paper, decision workspace, dashboard/provider changes).
+  Also removes the development PostgreSQL host-port publication from docker-compose.yml (earlier scan fix).
+- 876c809 frontend pages, guides and node/browser tests (frontend/dist not included).
+- a67f58b docs, research notes, project configuration and agent guidance.
+Not committed on purpose: audit/ (generated, 133 MB), reports/ (generated session reviews),
+options-cockpit-claude-kit/ (planning kit, not reviewed), frontend/dist/index.html (generated build).
+Verification: working tree 610 backend tests and 91 frontend node tests passed before commit;
+clean export of HEAD (backend + research) passes 610 tests and create_app.
+Not deployed. Production still runs the earlier release.
+
+## 2026-11-08 IST: HEAD deployed to production (DEPLOYED)
+
+Release: /opt/index-desk/releases/head-20261108T122441Z (manifest, backup and result.json inside).
+Source: committed HEAD at the time (after backlog commits c59517b, 876c809, a67f58b, and recorder_health 2c384da).
+- Backend: 16 files replaced or added (12 new modules, routes.py, main.py, config.py, history_store.py).
+  Production's other backend files differed from HEAD only in line endings, so they were not replaced.
+- Frontend: index.html replaced, 2 new immutable assets added; 47 older assets kept for browsers on the old page.
+- Service restarted once (MainPID 217832 -> 221291). Health ok, renewal owner and auto-renew enabled, no persistence pending.
+- Chart bot settings, paper bot, news and context workers verified after restart. Routes present: /api/v1/options/greeks,
+  /api/v1/options/gex, /api/v1/risk/assess. Served index returns 200 and matches the build.
+- Secrets and environment files: signatures unchanged. Data database inodes preserved.
+Behaviour change to note: history_store default is now retention_days=None (keep all chain snapshots).
+Production previously pruned chain snapshots older than 30 days. Disk at deploy time: 38 GB free, data 853 MB.
+Not verified on production: the options page in a real browser against live data, and live Dhan chain values
+through the new greeks/GEX routes. Those need a live-data check next.
+
+## 2026-11-08 IST: Phase 3 validation modules and Phase 4 IV statistics (LOCAL, not deployed)
+
+Built and tested in one batch (no backtest engine yet):
+- backend/app/services/options_exercise.py: square-off versus exercise at expiry. Exercise pays intrinsic
+  less exercise STT (0.13% before 1 Apr 2026, 0.15% after) and brokerage with GST. Settlement charges are NOT
+  modelled, so the exercise figure is a lower bound. Out-of-the-money expires worthless with no charges.
+- backend/app/services/validation_splits.py: holdout split; expanding walk-forward folds with purge and embargo
+  (calendar days); returns None when no fold can be trained; regime labels for Nov 2024, Sep 2025 and Apr 2026
+  cuts, thin regimes flagged INSUFFICIENT.
+- backend/app/services/deflated_sharpe.py: Bailey and Lopez de Prado deflated Sharpe. Needs the variance of
+  trial Sharpe ratios; without it the result is None.
+- backend/app/services/iv_stats.py: IV rank and percentile (min 20 history values) and symmetric-offset skew
+  (offset 3% is an assumption).
+Tests: test_options_exercise, test_validation_splits, test_deflated_sharpe, test_iv_stats (32 tests).
+Full offline suite: 642 tests OK.
+Next: backtest engine (3.5) on recorded snapshots, then apply 3.6 to 3.8 to its results.
+
+## 2026-11-08 IST: backtest engine (roadmap 3.5) (LOCAL, not deployed)
+
+- backend/app/services/backtest_engine.py: event-driven option backtest over recorded snapshots.
+  Signal on bar close with only past snapshots; entry fills next bar at the ask; exit after N bars or at the
+  15:20 square-off, at the bid; contract = nearest expiry on/after trade day and nearest strike to spot at fill;
+  size = lots x documented lot size (no lot size before 20 Nov 2024, so those days are skipped); costs from the
+  cost model. A missing entry quote is skipped; a missing square-off quote leaves the trade UNCLOSED and out of P&L.
+  Exercise not modelled (positions squared off). Engine signal is pluggable; no trading signal is chosen here.
+- Tests: backend/tests/test_backtest_engine.py (12 tests on a synthetic fixture: fill rules, costs, no look-ahead,
+  square-off, missing quotes, lot-size boundary, summary, invalid input, drawdown).
+- Found and fixed during testing: lot_size returns a dict, not a number.
+Full offline suite: 654 tests OK.
+Next: real data run once the recorder has enough days; then apply 3.6-3.8 to the engine output.
+
+## 2026-11-08 IST: Phase 0 exit gate (LOCAL, not deployed)
+
+- backend/app/services/recorder_exit_gate.py: evaluates daily recorder reports against the Phase 0 exit
+  criteria (five clean regular sessions). A symbol is clean with at least 300 distinct minutes, no feed gap over
+  150 s and at least one snapshot; a day is clean when every symbol is. Non-regular days (set by the caller) do not
+  count. Missing gap fields are unknown, not clean. The bid/ask null rate per day is reported as not evaluated.
+- Tests: backend/tests/test_recorder_exit_gate.py (10 tests).
+The gate stays PENDING until five clean regular sessions exist; it cannot pass from synthetic data.
+
+## 2026-11-08 IST: validation report, Parquet export, volume profile (LOCAL, not deployed)
+
+- backend/app/services/validation_report.py: joins engine trades with holdout, walk-forward folds, regime
+  counts and per-run deflated Sharpe. Holdout is labelled REPORT_ONLY and kept out of fold statistics.
+- backend/app/services/recorder_parquet_export.py: copies one IST day of recorder snapshots to partitioned
+  Parquet (underlying/date), zstd. Opens SQLite read-only. Missing values stay null.
+- backend/app/services/volume_profile.py: POC and 70% value area from candle volume; candles without volume
+  or with bad range are excluded and counted, never zero.
+- Tests: test_validation_report, test_recorder_parquet_export, test_volume_profile (19 tests).
+- Found and fixed: holdout status key was overwritten by window status; regime test assumed the wrong regime.
+Full offline suite: 683 tests OK.
+Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forward (needs futures quotes).
+
+## 2026-11-08 IST: roadmap status corrected (docs only)
+
+- docs/OPTIONS_BUILD_ROADMAP.md still labelled 0.3, 0.4, 0.6, 3.5 to 3.8 and 4.3 as LOCAL or uncommitted.
+  Those are committed: 2c384da (0.3), 389ca29 (0.4 gate code), c4c3875 (0.6, 3.8, 4.4 volume profile),
+  4fd04a6 (3.5), 6ecfc12 (3.6, 3.7, 4.3). Statuses updated to match git. 0.4 is now BLOCKED on market time.
+- No item is NEXT. Remaining work needs market time, live Dhan access, futures data, credentials or your decision.
+- No code changed. Not deployed. Not committed in this entry.
+
+## 2026-11-08 IST: Phase 4 pass (LOCAL, not committed or deployed)
+
+- backend/app/services/tpo_profile.py: market profile (30-minute letter brackets per price bin, POC, 70% value
+  area, initial balance). Bad or out-of-session bars are excluded and counted. Tests: backend/tests/test_tpo_profile.py (9).
+- Roadmap 4.4 now DONE as a module; running it on the future still needs futures candles (1.3).
+- Roadmap 4.2 PARTIAL: NSE option-chain page says OI is shown in contracts. Bhavcopy unit not verified. No
+  India-validated GEX sign convention found; the sign stays a user decision.
+- Phase 4 is NOT complete: 4.5 (order-flow approximation) is LATER and needs depth snapshots, which the recorder does not store.
+- Backend suite: 692 tests OK (project venv, backend/.venv, unittest discover -s tests).
+
+## 2026-11-08 IST: Phase 0 exit gate run on recorder copy (no code change)
+
+- Ran the exit gate read-only on backend/data/cloud-migration-20261013/history.sqlite3 with the daily report
+  logic: 14 clean weekday sessions (21 Sep to 12 Oct 2026); 18 Sep (partial) and 13 Oct (partial, feed gap) excluded.
+  Gate result: PASS under the assumption that Mon to Fri are regular sessions.
+- Not verified: NSE holiday calendar; 28 Sep 2026 has no rows (a missed session or a holiday?); bid/ask null rate.
+- Roadmap 0.4 set to PASS, to confirm. Local backend/data/history.sqlite3 holds only 18 Sep (8 snapshots).
+
+## 2026-11-08 IST: holiday check for the exit gate window (docs only)
+
+- Equity holidays in 21 Sep to 12 Oct 2026, per a web search of several broker and exchange-calendar pages: 2 Oct
+  (Gandhi Jayanti, Fri) and 14 Sep and 20 Oct are outside or only edge the window. No holiday falls on 28 Sep.
+- So the copy has 14 weekdays with data, and 2 Oct is correctly absent. 28 Sep 2026 (Mon) is a trading day with no rows:
+  a recorder outage or a copy gap. The exit gate only sees days that have rows, so it cannot detect this.
+- Not verified against the NSE circular itself (web search only). The Phase 0 gate result stands with this caveat.
+
+## 2026-11-08 IST: exercise comparison wired into backtest engine (LOCAL, not committed)
+
+- backend/app/services/backtest_engine.py: `run_backtest(..., expiry_compare=False)`. When True, a trade still open
+  on its expiry day gets `exercise_compare` (square-off vs exercise, from options_exercise.compare_policies) and
+  the summary gets counts. Annotation only: P&L is unchanged. Default off, so existing results are unchanged.
+- Tests: 4 new cases in backend/tests/test_backtest_engine.py (ExpiryCompareTests). Backend suite: 696 tests OK.
+- Not done: exercise changing P&L (needs a decision on settlement charges, which the report does not give).
+
+## 2026-11-09 IST: Phase 4 sequence (4.2, 4.4, 4.5). LOCAL, not committed or deployed
+
+- 4.2: added `writers_short_both` sign model to chain_gex (route pattern and UI option too). Tests: 2 new backend
+  (`test_chain_gex.py`), 1 frontend assertion. Units and sign convention remain as recorded: contracts per NSE option-chain
+  page; bhavcopy unit unverified; sign is a user decision. Flow-signed model not built.
+- 4.4: TPO run on cached 1-minute index candles (not futures) for NIFTY, BANKNIFTY and SENSEX. 6 sessions each, all 375
+  minutes used, no exclusions. Volume profile not run: cached index volume (about 9 million per minute) is implausible
+  for spot and unverified. Not stored anywhere; the results are reproducible from the cache.
+- 4.5: order_flow_approx.py (tick-rule buy/sell, labelled APPROXIMATE) with 8 tests. Not wired to data: the recorder does
+  not store trade volume or depth; the stream holds 5-level depth and cumulative volume in memory only.
+- Backend suite: 706 tests OK (project venv). Frontend unit suite: 91 tests OK.
+- Phase 4 is still not complete: 4.2 sign is a user decision, 4.4 volume and futures are open, 4.5 needs a recorder change.
+
+## 2026-11-09 IST: bhavcopy OI unit check (docs only)
+
+- Searched for NSE's F&O bhavcopy OI unit. Community answers lean to contracts; one GitHub reconciliation (2024-07-05
+  data) matches contract counts; the NSE F&O technical specification PDF was not read. 4.2 units stay open.

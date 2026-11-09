@@ -1,5 +1,7 @@
 import React,{useRef,useState} from 'react';
 import PaperPlans from './PaperPlans.jsx';
+import IndexStudy from './IndexStudy.jsx';
+import {FileJson,Upload,ShieldCheck} from 'lucide-react';
 import {readPaperFile} from './paperReport.mjs';
 import {formatNumber,formatTimestamp} from './presentation.mjs';
 function Metrics({items}){
@@ -49,11 +51,11 @@ export default function PaperTrading(){
  finally{if(id===request.current)setLoading(false);}
  }
  return <><div className="pageIntro"><span className="eyebrow">PAPER RESEARCH / NO ORDER PLACEMENT</span><h2>Paper Trading</h2><p>Review an offline experiment. This page does not start a strategy or connect to a trading account.</p></div>
- <PaperPlans/>
- <section className="card paperReport"><h3>Open a paper report</h3><p>Choose the JSON output of the offline report command. The file is read in this browser and is not uploaded.</p>
- <label className="paperFile">Report file <input type="file" accept=".json,application/json" onChange={load}/></label>
+ <section id="paper-import" className="card paperReport reportImport jumpTarget" tabIndex="-1"><div className="sectionTitle"><span className="sectionIcon"><FileJson size={22} aria-hidden="true"/></span><div><span className="eyebrow">STEP 01 / OPEN YOUR STUDY</span><h3>Open a paper report</h3></div></div><p>Choose an offline paper report or Indian index study JSON. The file is read in this browser and is not uploaded.</p>
+ <label className="paperFile"><span><Upload size={17} aria-hidden="true"/> Report file</span><input type="file" accept=".json,application/json" onChange={load}/><small>JSON · Up to 2 MB · Choose a file from your device</small></label>
+ <p className="importPrivacy"><ShieldCheck size={15} aria-hidden="true"/>Read on this device. No upload or trading account connection.</p>
  {error&&<p role="alert" className="warning">{error}</p>}
  <div role="status" aria-live="polite">{loading?'Reading report...':report?'Report loaded.':!error?'No report loaded. No recorded-market replay has been validated yet.':''}</div>
- {report&&<PaperReport report={report}/>}
- </section></>;
+ <div id="paper-result" className="jumpTarget" tabIndex="-1">{report?(report.mode==='INDEX_STUDY'?<IndexStudy report={report}/>:<PaperReport report={report}/>):<div className="reportEmpty"><FileJson size={28} aria-hidden="true"/><h4>Your report will appear here</h4><p>First check its data source and coverage, then compare the measured outcomes.</p></div>}</div>
+ </section><div id="paper-plans" className="jumpTarget" tabIndex="-1"><PaperPlans/></div></>;
 }

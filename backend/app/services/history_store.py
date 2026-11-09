@@ -10,8 +10,13 @@ from app.services.market_data import utcnow
 
 
 class SnapshotStore:
-    def __init__(self, path):
+    def __init__(self, path, retention_days=None):
+        """retention_days=None keeps every recorded chain (required for backtests).
+        A positive value prunes older rows; the default never deletes archive data."""
+        if retention_days is not None and retention_days <= 0:
+            raise ValueError("retention_days must be positive or None")
         self.path = Path(path)
+        self.retention_days = retention_days
         self.lock = asyncio.Lock()
         self.last_prune = None
 
@@ -36,8 +41,8 @@ class SnapshotStore:
             with closing(sqlite3.connect(self.path,timeout=5)) as db, db:
                 db.execute("INSERT OR IGNORE INTO chain_snapshots(provider,symbol,expiry,minute,received_at,payload) VALUES(?,?,?,?,?,?)",
                     (provider,chain.symbol,chain.expiry,minute,stamp.isoformat(),payload))
-                if self.last_prune is None or (utcnow()-self.last_prune).total_seconds()>3600:
-                    db.execute("DELETE FROM chain_snapshots WHERE received_at < ?",((utcnow()-timedelta(days=30)).isoformat(),))
+                if self.retention_days is not None and (self.last_prune is None or (utcnow()-self.last_prune).total_seconds()>3600):
+                    db.execute("DELETE FROM chain_snapshots WHERE received_at < ?",((utcnow()-timedelta(days=self.retention_days)).isoformat(),))
                     self.last_prune=utcnow()
         async with self.lock:
             await asyncio.to_thread(write)

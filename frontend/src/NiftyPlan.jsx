@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {formatPrice as price} from './presentation.mjs';
+import DecisionSummary from './DecisionSummary.jsx';
 
 export function niftyPlan(research,usable,now){
  const wait=reason=>({label:'WAIT',reason});
@@ -28,10 +28,7 @@ export function niftyPlan(research,usable,now){
 export default function NiftyPlan({research,usable,symbol='NIFTY'}){
  const [now,setNow]=useState(Date.now());
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
- const plan=niftyPlan(research,usable,now);
- return <section className="card"><span className="eyebrow">{symbol} / PERSONAL PLAN</span><h3>{plan.label}</h3><p>{plan.reason}</p>
-  {plan.setup&&<dl className="metrics"><dt>Underlying trigger</dt><dd>{price(plan.setup.trigger)}</dd><dt>Underlying invalidation</dt><dd>{price(plan.setup.invalidation)}</dd><dt>Next reference, not a target</dt><dd>{price(plan.setup.next_level)}</dd></dl>}
-  <p>₹1,00,000 capital · ₹3,000 per trade · ₹5,000 per day shared across NIFTY and SENSEX. Explore a contract below, then open its risk scenarios to check your budget.</p>
-  <p className="muted">Intraday watch only, not an entry instruction or saved position. No validated profitable strategy yet. Overnight direction is WAIT until a separate daily/hourly and event review is available; the overnight calculator only checks risk.</p>
- </section>;
+ const decision=research?.options_decision;
+ return <DecisionSummary symbol={symbol} usable={usable} now={now} decision={decision}
+  quality={{quote_source_at:decision?.quote_source_at,chain_received_at:decision?.chain_received_at}}/>;
 }

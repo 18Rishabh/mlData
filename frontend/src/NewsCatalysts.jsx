@@ -1,4 +1,5 @@
 import React from 'react';
+import NewsAssessment from './NewsAssessment';
 
 const stamp=value=>value?new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})+' IST':'Unavailable';
 const signed=value=>(value>0?'+':'')+value.toFixed(2);
@@ -11,6 +12,7 @@ export default function NewsCatalysts({items=[]}){
    <div className="newsTags"><span className="pill warning">{r.stage||'Reported development'}</span><span>{r.category||'Market news'}</span><span>{item.status==='api_accepted'?'Telegram accepted':item.status==='queued'?'Queued':'Delivery unconfirmed'}</span></div>
    <h4><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></h4>
    <p><strong>Why it matters: </strong>{r.reason}</p>{r.explanation&&<p>{r.explanation}</p>}
+   <NewsAssessment assessment={item.assessment} historical/>
    <div className="newsMeta"><span>{item.source}</span><span>First seen {stamp(item.first_seen)}</span><span>{item.discovery_delay_seconds==null?'Publication time/delay unavailable':`Discovered ${(item.discovery_delay_seconds/60).toFixed(1)} min after publication`}</span></div>
    <details><summary>Observed moves: before / after discovery</summary>
     <p>{reaction?.explanation||'No recorded candle comparison available for this alert.'}</p>

@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {studyDefaults,studyConfig,studyCurve,validateStudyFile} from '../src/equityStudy.mjs';
+test('study defaults use IST completed dates and explicit consent',()=>{const form=studyDefaults(new Date('2026-11-04T20:00:00Z'));assert.equal(form.end,'2026-11-05');assert.equal(form.start,'2026-10-08');assert.equal(form.assumptions_accepted,false);});
+test('blank costs and nonfinite values are unavailable rather than zero',()=>{const form=studyDefaults();assert.equal(studyConfig(form).fee_bps,10);assert.throws(()=>studyConfig({...form,fee_bps:''}));assert.throws(()=>studyConfig({...form,risk_pct:'Infinity'}));assert.equal(studyConfig({...form,fee_bps:'0'}).fee_bps,0);});
+test('cumulative curve never joins or recovers across unknown session outcomes',()=>{assert.deepEqual(studyCurve([{date:'a',net_pnl:10},{date:'b',net_pnl:null},{date:'c',net_pnl:20}]).map(r=>r.value),[10,null,null]);assert.deepEqual(studyCurve([{date:'a',net_pnl:0}]).map(r=>r.value),[0]);});
+test('datasets and decision recordings have explicit distinct schemas',()=>{assert.throws(()=>validateStudyFile({schema:'equity-paper-recording-v1'}));assert.throws(()=>validateStudyFile({schema:'equity-bar-study-v1',daily:[],intraday:Array(3001),sessions:[]}));assert.equal(validateStudyFile({schema:'equity-bar-study-v1',daily:[],intraday:[],sessions:[]}).schema,'equity-bar-study-v1');});

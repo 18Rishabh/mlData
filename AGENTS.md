@@ -13,3 +13,5 @@ The handoff is a point-in-time record; verify live state when the task requires 
 - Update docs/SESSION_HANDOFF.md after material work, without secrets.
 
 Use docs/NEW_CHAT_PROMPT.md when starting a session manually in another assistant.
+Keep in context: docs/CONTEXT_AND_USAGE_BEST_PRACTICES.md (usage) and docs/AGENT_INSTRUCTION_ARCHITECTURE.md (instruction layout).
+Recorder work follows docs/RECORDER_PHASE0_SPEC.md.

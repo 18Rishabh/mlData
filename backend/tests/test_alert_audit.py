@@ -51,6 +51,27 @@ class AuditTests(unittest.IsolatedAsyncioTestCase):
         row=self.rows('alert_deliveries')[0]
         self.assertEqual(row[4],'transport_outcome_unknown');self.assertNotIn('secret-never-store',str(row))
         self.assertEqual(e['delivery'],'dashboard')
+
+    async def test_rich_index_transport_is_audited_before_send_and_timeout_not_retried(self):
+        from test_telegram_index import event as index_event
+        calls=[]
+        async def send(request):
+            calls.append(request)
+            self.assertEqual(len(self.rows('alert_deliveries')),1)
+            self.assertTrue(request.url.path.endswith('/sendRichMessage'))
+            payload=json.loads(request.content)
+            self.assertIn('rich_message',payload)
+            self.assertNotIn('text',payload)
+            raise httpx.ReadTimeout('private diagnostic',request=request)
+        self.monitor.http=httpx.AsyncClient(transport=httpx.MockTransport(send))
+        e=event();e.update(index_event());e['kind']='SETUP CONFIRMED'
+        await self.monitor.save(e);await self.monitor.deliver(e)
+        self.assertEqual(len(calls),1)
+        row=self.rows('alert_deliveries')[0];data=json.loads(row[-1])
+        self.assertIn('<table ',data['request']['rich_message']['html'])
+        self.assertEqual(row[4],'transport_outcome_unknown')
+        self.assertNotIn('private diagnostic',str(row))
+        self.assertNotIn('private-chat',str(row))
     async def test_audit_start_failure_does_not_send(self):
         calls=[]
         self.monitor.http=httpx.AsyncClient(transport=httpx.MockTransport(lambda r:calls.append(r)))

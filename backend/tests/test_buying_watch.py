@@ -85,9 +85,10 @@ class BuyingTests(unittest.TestCase):
         event=dict(symbol='NIFTY',kind='LEVEL WATCH',observed_at=n.isoformat(),buying_watch=buying,level_watch=r.level_watch['5'])
         message=telegram_payload(event,'')['text']
         self.assertIn('50: 102.00',message)
-        self.assertIn('OI change 3,000.00',message)
-        self.assertIn('INCREASING',message)
-        self.assertLess(len(message),4096)
+        self.assertIn('OI change +3,000',message)
+        self.assertIn('Activity rate: increasing',message)
+        from app.services.telegram_index import units
+        self.assertLessEqual(units(message),4000)
         self.assertIn('&lt;',message)
         event.update(kind='SETUP INVALIDATED',setup={'trigger':104,'invalidation':100})
         msg=telegram_payload(event,'')['text']
