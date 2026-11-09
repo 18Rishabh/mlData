@@ -4041,3 +4041,12 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   Candidates: ROC (stretch number), one of BOP/RVI (intrabar pressure), WaveTrend display-only.
 - Recommended: test candidates vs the 5-minute momentum baseline with existing validation modules before any alert use.
 - No code or deployment change.
+
+## 2026-11-10 IST: market structure / flow research (docs only)
+
+- docs/MARKET_STRUCTURE_RESEARCH_20261110.md: evidence ranking of GEX/intraday momentum, expiry pinning, greeks, PCR/OI,
+  India VIX, order flow imbalance, CVD, VWAP, ORB, volume/market profile, BOS/CHoCH, heatmaps.
+  Strongest: gamma-linked last-30-minute momentum (incl. an Indian futures study) and expiry-day pinning.
+  Weakest: BOS/CHoCH, heatmaps, profiles (no independent tests). Key data gap: index has no volume; futures feed (1.3) unlocks
+  VWAP/profile/CVD. Proposed order: momentum+GEX and pin study, pin warning, futures feed, CHoCH label, setup-history line.
+- No code or deployment change.
