@@ -55,3 +55,4 @@
 .decisionSummary details{padding:12px 0;line-height:1.6}.decisionSummary summary{cursor:pointer;font-weight:600}
 .decisionIdentity{font-family:monospace;overflow-wrap:anywhere}.decisionSummary li{margin-bottom:6px}
 @media(max-width:700px){.decisionEvidenceGrid{grid-template-columns:1fr}.decisionRiskGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.decisionEvidenceGrid>div,.decisionRiskGrid>div{padding:12px}}
+.watchPlan{border:1px solid #3f6b5a;background:#13291f;border-radius:10px;padding:12px 14px;margin:10px 0;min-width:0}.watchPlan ul,ul.watchPlan{margin:8px 0;padding-left:18px}.watchPlan li{margin:4px 0;line-height:1.5;overflow-wrap:anywhere}.watchPlan small{color:var(--muted);font-size:12px}.decisionCaution{border-left:3px solid #e7c274;padding-left:10px}.decisionSession{color:#e7d3a4}

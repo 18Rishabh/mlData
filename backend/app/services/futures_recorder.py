@@ -47,6 +47,17 @@ def select_futures(records, today, symbols=SYMBOLS, count=2):
     return chosen
 
 
+def option_lots(records):
+    """{(symbol, expiry): lot_size} for index options; an expiry with conflicting lot sizes maps to None."""
+    lots = {}
+    for r in records.values():
+        if r.get("instrument") != "OPTIDX" or not r.get("lot_size"):
+            continue
+        key = (r["symbol"], r["expiry"])
+        lots[key] = r["lot_size"] if lots.get(key, r["lot_size"]) == r["lot_size"] else None
+    return {k: v for k, v in lots.items() if v is not None}
+
+
 def in_session(moment):
     local = moment.astimezone(IST)
     return local.weekday() < 5 and SESSION_START <= local.time().replace(tzinfo=None) < SESSION_END
@@ -194,6 +205,7 @@ class FuturesRecorder:
         self.stream, self.load_records, self.symbols = stream, load_records, symbols
         self.aggregator = MinuteAggregator()
         self.contracts, self.contracts_day = {}, None
+        self.option_lots = {}
         self.task, self.error, self.last_flush, self.rows_written = None, None, None, 0
 
     def on_row(self, key, row):
@@ -201,6 +213,7 @@ class FuturesRecorder:
 
     async def refresh_contracts(self, today):
         records = await self.load_records()
+        self.option_lots = option_lots(records)
         chosen = select_futures(records, today, self.symbols)
         if not any(chosen.values()):
             raise ValueError("No futures contracts selected")

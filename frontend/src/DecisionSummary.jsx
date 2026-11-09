@@ -1,6 +1,7 @@
 import React from 'react';
 import {formatTimestamp,freshness} from './presentation.mjs';
 import {decisionWorkspace,decisionReasons} from './decisionWorkspace.mjs';
+import {planLines} from './watchPlan.mjs';
 
 function observedTime(value,now) {
  const formatted=formatTimestamp(value);
@@ -14,6 +15,9 @@ export default function DecisionSummary({usable,quality,symbol,now,status,decisi
  return <section className="card decisionSummary" aria-labelledby="decision-summary-title">
   <span className="eyebrow">{symbol || 'Selected index'} / OPTIONS READINESS</span>
   <h2 id="decision-summary-title">{state}</h2>
+  {decision?.market_session&&decision.market_session.open===false&&<p className="decisionSession"><strong>Market status:</strong> {decision.market_session.label}</p>}
+  {decision?.expiry_caution&&<p className="decisionCaution"><strong>⚠️ </strong>{decision.expiry_caution.text}</p>}
+  {(()=>{const lines=planLines(decision?.watch_plan);return lines&&<div className="watchPlan" aria-label="Watch plan"><strong>{decision.watch_plan.side} WATCH · review only</strong><ul><li>{lines.trigger}</li><li>{lines.cancel}</li><li>{lines.next}</li><li>{lines.breakEven}</li>{decision.watch_plan.cautions?.map(c=><li key={c}><b>Caution:</b> {c}</li>)}</ul><small>Index levels, not option-premium stops or targets.</small></div>;})()}
   <p>{model.available?'Market context is available. A market-qualified CE/PE risk plan is not available.':'Live interpretation is paused: fresh, complete inputs are unavailable.'}</p>
   {!model.available&&<p><strong>Data status:</strong> {status || 'Decision inputs unverified'}</p>}
   <p><strong>Next:</strong> {model.available?'Review closed candles; wait for a qualified options plan.':'Wait for fresh, complete decision inputs before using this watch as live.'}</p>

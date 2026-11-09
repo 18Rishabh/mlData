@@ -2,6 +2,7 @@ import React from 'react';
 import {formatPrice as fmt,formatTimestamp as stamp} from './presentation.mjs';
 import GreekReview from './GreekReview';
 import {historyLines} from './watchHistory.mjs';
+import {planLines} from './watchPlan.mjs';
 
 export function OptionActivity({buying={}}){
  const option=buying.options||{},obs=option.observations||{};
@@ -16,6 +17,7 @@ export default function BuyingWatch({buying={},usable=false}){
  const active=usable&&Boolean(buying.signal);
  return <div className="buyingWatch"><h4>Options buying conditions / {active?buying.signal:'WAIT'}</h4>
   <p>{active?buying.reasons?.join(' '):'Fresh live inputs required for the combination assessment.'}</p>
+  {active&&['CE WATCH','PE WATCH'].includes(buying.signal)&&(()=>{const lines=planLines({side:buying.signal.slice(0,2),...(buying.setup||{}),break_even:buying.entry_risk?.status==='OK'?{...buying.entry_risk,holding_minutes:buying.entry_risk.inputs?.holding_minutes}:null});return <ul className="watchPlan"><li>{lines.trigger}</li><li>{lines.cancel}</li><li>{lines.next}</li><li>{lines.breakEven}</li></ul>;})()}
   {active&&buying.cautions?.map(c=><p key={c} className="muted"><b>Caution:</b> {c}</p>)}
   {active&&buying.metrics&&<p>5m ADX {fmt(buying.metrics.adx14)} / RSI {fmt(buying.metrics.rsi14)} / ATR {fmt(buying.metrics.atr14)}</p>}
   {active&&<GreekReview review={buying.greek_review}/>}

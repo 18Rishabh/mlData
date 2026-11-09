@@ -12,7 +12,7 @@ def fresh(value, now, seconds):
     return stamp is not None and 0 <= (now-stamp).total_seconds() <= seconds
 
 
-def assess(research, chain, usable, now):
+def assess(research, chain, usable, now, option_lots=None):
     result=dict(signal='WAIT', reasons=[], checks=[], as_of=now.isoformat(), setup=None,
                 note='Intraday combination only. Option profitability and a good purchase price are not established.')
     view=research.market_view
@@ -88,7 +88,8 @@ def assess(research, chain, usable, now):
     check('Greeks and IV change',greek_ok,'Greeks / IV: '+('; '.join(greek['reasons']) if greek else 'Matching contract assessment unavailable.'))
     from app.services.entry_risk import entry_risk
     contract=next((c for c in option.get('contracts') or [] if c.get('side')==side),None)
-    risk=entry_risk(chain.symbol,side,contract,chain.spot,atr,option.get('expiry') or chain.expiry,now)
+    expiry=option.get('expiry') or chain.expiry
+    risk=entry_risk(chain.symbol,side,contract,chain.spot,atr,expiry,now,(option_lots or {}).get((chain.symbol,expiry)))
     result['entry_risk']=risk
     if risk['status']!='OK':
         risk_reason='Break-even check unavailable: missing '+', '.join(risk['missing'])+'.'

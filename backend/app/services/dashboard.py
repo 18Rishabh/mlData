@@ -107,7 +107,8 @@ class DashboardService:
                 pass  # Optional observation failure must not interrupt market alerts.
         research.market_view["option_watch"]["observations"] = observe(inputs.chain, baseline, utcnow(), observation_usable, earlier)
         from app.services.buying_watch import assess
-        research.buying_watch = assess(research, inputs.chain, observation_usable, utcnow())
+        lots = getattr(getattr(self.provider, 'futures_recorder', None), 'option_lots', None)
+        research.buying_watch = assess(research, inputs.chain, observation_usable, utcnow(), lots)
         if self.watch_log:
             # Setup history: log new CE/PE watches and fill 15/30-minute outcomes; failures never block alerts.
             if observation_usable:

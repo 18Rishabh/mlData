@@ -26,6 +26,38 @@ def score(value):
     return value if type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 100 else None
 
 
+def _finite(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def watch_plan(signal, watch):
+    """Index references for an active CE/PE watch: trigger, cancel level, next level and break-even check.
+    These are index levels, not option-premium stops or targets. None when no watch is active."""
+    if signal not in ('CE WATCH', 'PE WATCH'):
+        return None
+    setup = watch.get('setup') or {}
+    risk = watch.get('entry_risk') or {}
+    plan = {'side': signal[:2],
+            'trigger': setup.get('trigger') if _finite(setup.get('trigger')) else None,
+            'invalidation': setup.get('invalidation') if _finite(setup.get('invalidation')) else None,
+            'next_level': setup.get('next_level') if _finite(setup.get('next_level')) else None,
+            'break_even': None, 'cautions': list(watch.get('cautions') or []),
+            'meaning': 'Index levels for review, not option-premium stops or targets.'}
+    if risk.get('status') == 'OK':
+        plan['break_even'] = {k: risk.get(k) for k in ('required_move_points', 'typical_move_points', 'verdict')}
+        plan['break_even']['holding_minutes'] = (risk.get('inputs') or {}).get('holding_minutes')
+    return plan
+
+
+def expiry_caution(watch, now):
+    expiry = (watch.get('options') or {}).get('expiry')
+    from app.services.market_data import IST
+    if not expiry or expiry != now.astimezone(IST).date().isoformat():
+        return None
+    return {'expiry': expiry, 'text': 'Expiry day: option premiums lose time value very fast and new CE/PE watches '
+                                      'are withheld. A bought option needs a quick, clear move today.'}
+
+
 def build_decision(*, symbol, source_symbol, provider, snapshot_id, quality, view, watch, now):
     """No requests, persistence, news inference, or renormalization of missing inputs."""
     def fresh(value, seconds):
@@ -81,6 +113,10 @@ def build_decision(*, symbol, source_symbol, provider, snapshot_id, quality, vie
         'position': {'state': 'UNVERIFIED', 'hold_available': False, 'exit_available': False},
         'risk_plan': None, 'probability': None, 'live_order_execution': False,
     }
+    decision['watch_plan'] = watch_plan(signal, watch)
+    from app.services.market_session import market_session
+    decision['market_session'] = market_session(now)
+    decision['expiry_caution'] = expiry_caution(watch, now)
     # JSON projection is immutable by convention; caller receives a new object.
     encoded = json.dumps(decision, sort_keys=True, separators=(',', ':'), default=str, allow_nan=False)
     decision['decision_id'] = sha256(encoded.encode()).hexdigest()[:24]

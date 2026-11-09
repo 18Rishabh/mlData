@@ -29,7 +29,7 @@ def _num(value):
     return type(value) in (int, float) and isfinite(value)
 
 
-def entry_risk(symbol, side, contract, spot, atr_points, expiry, now):
+def entry_risk(symbol, side, contract, spot, atr_points, expiry, now, contract_lot=None):
     """contract: option-screen dict with strike, bid, ask, iv (percent), delta. Returns risk_score output plus inputs."""
     contract = contract or {}
     bid, ask, strike, iv = (contract.get(k) for k in ("bid", "ask", "strike", "iv"))
@@ -45,7 +45,11 @@ def entry_risk(symbol, side, contract, spot, atr_points, expiry, now):
         if g and _num(g.get("theta")):
             theta_per_hour = abs(g["theta"]) / 365.0 / SESSION_HOURS
 
-    lot = (lot_size(symbol, today) or {}).get("lot_size")
+    # Prefer the contract's own lot from the exchange master; the dated table cannot express per-expiry changes.
+    if type(contract_lot) is int and contract_lot > 0:
+        lot, lot_source = contract_lot, "CONTRACT_MASTER"
+    else:
+        lot, lot_source = (lot_size(symbol, today) or {}).get("lot_size"), "DATED_TABLE"
     cost_per_unit = None
     if premium is not None and lot:
         total = round_trip_cost(ask, bid, lot, today, today, exchange="BSE" if symbol == "SENSEX" else "NSE")
@@ -69,7 +73,7 @@ def entry_risk(symbol, side, contract, spot, atr_points, expiry, now):
     result["inputs"] = dict(side=side, strike=strike, premium=premium, spread=spread,
                             theta_per_hour=round(theta_per_hour, 4) if theta_per_hour is not None else None,
                             cost_per_unit=round(cost_per_unit, 4) if cost_per_unit is not None else None,
-                            lot_size=lot, holding_minutes=HOLDING_MINUTES)
+                            lot_size=lot, lot_source=lot_source, holding_minutes=HOLDING_MINUTES)
     result["assumptions"] = ("ATM contract at mid; 30-minute hold; Black-76 theta with one day's decay over the "
                              "6.25-hour session; one-lot charges from the unverified cost model; ignores gamma and vega.")
     result["passed"] = result["status"] == "OK" and result["verdict"].startswith(("NOT BLOCKED", "CAUTION"))

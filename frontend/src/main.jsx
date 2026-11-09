@@ -1,3 +1,4 @@
+import {sessionStatus} from './watchPlan.mjs';
 import StockResearch from './StockResearch.jsx';
 import RecorderHealth from './RecorderHealth.jsx';
 import ChartAlerts from './ChartAlerts';
@@ -44,7 +45,7 @@ function App(){
  useEffect(()=>{const c=new AbortController();fetch(API+'/api/v1/context',{signal:c.signal}).then(readJson).then(setContext).catch(()=>{});return()=>c.abort();},[]);
  const quality=data?.quality,market=data?.market;
  const usable=dashboardUsable(data,symbol,now,error);
- const status=error?'Connection issue':!data?'Connecting':data.provider==='mock'?'Simulated data':usable?'Live inputs verified':!regularHours(now)?'Outside regular hours':'Live analysis paused';
+ const status=error?'Connection issue':!data?'Connecting':data.provider==='mock'?'Simulated data':usable?'Live inputs verified':sessionStatus(data?.research?.options_decision?.market_session,!regularHours(now)?'Outside regular hours':'Live analysis paused');
  function navigate(value){setMore(false);setPage(value);requestAnimationFrame(()=>document.getElementById('workspace')?.focus({preventScroll:true}));window.scrollTo({top:0,behavior:'instant'});}
  function toggleGuide(){setGuided(v=>{try{localStorage.setItem('desk-guided',String(!v));}catch{}return !v;});}
  return <main className="shell">

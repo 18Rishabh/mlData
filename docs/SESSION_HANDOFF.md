@@ -1,6 +1,6 @@
 # Index Desk ? session handoff
 
-Updated: 2026-09-19. This is the entry point for a new coding-assistant session.
+Updated: 2026-11-10 (newest entries are at the end of this file). This is the entry point for a new coding-assistant session.
 Read this, README.md, and relevant source before changing behavior. Older docs
 contain historical status; this file supersedes their completion claims.
 This is a point-in-time record, not a live health check.
@@ -4128,3 +4128,20 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - One restart. After: health ok, renewal owner + auto-renew, no persistence pending, news/context/chart/paper/capture
   running with unchanged settings, futures recorder running with 4 contracts; secrets, unit and database inodes unchanged.
 - Not yet observed live: a real CE/PE watch with the new check, a logged watch and its outcomes (next session 11 Nov).
+
+## 2026-11-10 IST: review follow-up, Batch A (LOCAL)
+
+- External review (untracked review/ folder, not committed per user) checked against current code: its P0-1 (failing
+  tests, 4,157-char Telegram text) was a snapshot of unfinished work, now fixed; Telegram trims details to 3,900 visible
+  units. test_equity_replay passes here. Lots verified against Dhan master: NIFTY 65, BANKNIFTY 30, SENSEX 20 (SENSEX 25
+  from Jan 2027 contracts). NIFTY Nov monthly expiry is 23 Nov (24 Nov holiday) in the live master.
+- market_session.py: OPEN / PRE_OPEN / BEFORE_OPEN / AFTER_CLOSE / WEEKEND / HOLIDAY / SPECIAL from the reviewed NSE 2026
+  annual list; other years flagged unverified. decision_workspace adds watch_plan (trigger, cancel level, next level,
+  break-even; index levels only), market_session and expiry_caution.
+- Overview DecisionSummary shows market status when closed, expiry caution and the CE/PE watch plan; BuyingWatch shows the
+  same plan; the banner uses the session ("Market closed: <holiday>") instead of "Live analysis paused".
+- Contract lot: futures recorder keeps {(index, expiry): lot} from the daily master; entry_risk prefers it
+  (lot_source CONTRACT_MASTER) over the dated table (DATED_TABLE).
+- Tests: test_batch_a_context.py (7), watchPlan.test.mjs (3), 5 SSR cases. Backend 756 OK, frontend 104 OK, SSR 177 OK,
+  build OK. Offline browser check (fixture with plan/holiday/expiry) at 1366/390/320: content present, no overflow,
+  no page errors. Not deployed.
