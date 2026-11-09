@@ -4085,3 +4085,15 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   the permanent, stream-based replacement for futures and does not depend on the pilot.
 - Local check: public master lookup picked NIFTY 23 Nov (61471) / 29 Dec, BANKNIFTY 23 Nov (61466) / 29 Dec.
 - Backend 734 OK.
+
+## 2026-11-10 01:10 IST: futures recorder DEPLOYED
+
+- Runner .verification/deploy_futures_recorder.py (base c8b089b; adds a futures/status postflight). Release
+  /opt/index-desk/releases/futures-recorder-20261109T194016Z; result .verification/futures-recorder-deploy-result.json.
+- Preflight: production backend/app equalled c8b089b; healthy; 40 GB free. Shipped 4c96797: futures_recorder.py (new),
+  dhan_stream.py, dhan_provider.py, routes.py (replaced); frontend unchanged (all assets already present).
+- One restart. After: health ok, renewal owner + auto-renew, no persistence pending, news/context/chart/paper/capture
+  running with unchanged settings; secrets, unit and database inodes unchanged. Futures recorder running, 4 contracts
+  loaded on the server, no error. Production backend/app now equals 4c96797.
+- Not yet observed: real minute rows (first regular session after deploy). Check /api/v1/futures/status after 09:20 IST:
+  expect about 375 minutes per contract by close, with the first minute volume_complete=0.
