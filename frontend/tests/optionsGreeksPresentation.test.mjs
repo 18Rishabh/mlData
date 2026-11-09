@@ -55,3 +55,22 @@ test('summary line reports forward when ready and reason otherwise', () => {
   assert.match(summaryLine({status: 'UNAVAILABLE', reason: 'EXPIRED'}), /15:30/);
   assert.equal(summaryLine(null), null);
 });
+
+test('gexReading explains the Indian default and finds the strike with the most pressure', async () => {
+  const {gexReading} = await import('../src/optionsGreeksPresentation.mjs');
+  const r = gexReading({status: 'READY', sign_model: 'writers_short_both', total_gex: -900,
+    rows: [{strike: 22400, net_gex: -200}, {strike: 22500, net_gex: -600}, {strike: 22600, net_gex: null}]});
+  assert.match(r.line, /short both calls and puts/);
+  assert.equal(r.topStrike, 22500);
+  assert.equal(r.topGex, -600);
+});
+
+test('gexReading reads the total sign for other conventions and skips missing legs', async () => {
+  const {gexReading} = await import('../src/optionsGreeksPresentation.mjs');
+  assert.match(gexReading({status: 'READY', sign_model: 'calls_positive', total_gex: 5, rows: []}).line, /calmer/);
+  assert.match(gexReading({status: 'READY', sign_model: 'calls_positive', total_gex: -5, rows: []}).line, /bigger/);
+  const none = gexReading({status: 'PARTIAL', sign_model: 'calls_positive', total_gex: 1, rows: [{strike: 1, net_gex: null}]});
+  assert.equal(none.topStrike, null);
+  assert.equal(gexReading({status: 'UNAVAILABLE', total_gex: null}), null);
+  assert.equal(gexReading(null), null);
+});

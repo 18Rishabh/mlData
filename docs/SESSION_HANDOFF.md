@@ -4009,3 +4009,13 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - Tests: 3 flip tests pinned to calls_positive (they test flip math); added default-model service and route tests.
   Backend 708 OK, frontend unit 91 OK, vite build OK. Roadmap 4.2 updated.
 - Not deployed. The deploy delta from a67f58b now also includes this default change.
+
+## 2026-11-09 IST: beginner GEX explanation on the Options page (LOCAL, not deployed)
+
+- User confirmed the Indian-market default (writers_short_both) and asked for a beginner explanation.
+- OptionsGreeksGex.jsx: plain sign-convention labels ("India default / US style / Reverse"); a "What this means" line
+  under the total (from new gexReading helper, which also names the strike with the largest |net GEX|, skipping
+  missing legs); a "Understand GEX in the Indian market" Q&A block (what GEX is, why it matters, why both legs are
+  negative, why no flip, how to read, OI multiplier = lot size, not a trade signal). Uses existing .glossary styles
+  (one column on mobile).
+- Tests: 2 new frontend unit tests (93 OK), 2 new SSR render cases (167 OK), vite build OK.

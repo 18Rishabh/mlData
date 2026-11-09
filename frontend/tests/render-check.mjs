@@ -122,6 +122,8 @@ try{
   ['/src/StrikeGuide.jsx','default',{options,usable:false},'Live interpretation paused'],
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Greeks and gamma exposure'],
   ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Enter the OI multiplier'],
+  ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'Understand GEX in the Indian market'],
+  ['/src/OptionsGreeksGex.jsx','default',{symbol:'NIFTY',expiry:'2026-09-22'},'India default: sellers short calls and puts'],
   ['/src/MarketAssessment.jsx','default',{usable:false},'Broader market view paused'],
   ['/src/MarketAssessment.jsx','RecordedAssessment',{view:{status:'READY',direction:'UP',phase:'EARLY WATCH',bullish_score:50,bearish_score:20,coverage:70,confidence:'LOW',supporting:['<unsafe>'],opposing:[],missing:[]}},'Historical assessment, not the current market view.'],
   ['/src/PaperTrading.jsx','PaperReport',{report:paper},'SYNTHETIC TEST DATA'],

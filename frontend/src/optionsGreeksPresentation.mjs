@@ -54,3 +54,25 @@ export function summaryLine(greeks) {
   if (greeks.status === 'READY') return `Forward ${formatCell(greeks.forward, 1)} from ${greeks.forward_strikes_used} strikes.`;
   return reasonText(greeks.reason) || 'Greeks unavailable.';
 }
+
+// Plain-language reading of a GEX result for beginners. Legs with missing GEX are skipped, never counted as zero.
+export function gexReading(gex) {
+  if (!gex || (gex.status !== 'READY' && gex.status !== 'PARTIAL') || !Number.isFinite(gex.total_gex)) return null;
+  let line;
+  if (gex.sign_model === 'writers_short_both') {
+    line = 'Option sellers are assumed short both calls and puts. If they hedge, they buy as the index rises and sell as it falls, '
+      + 'which can make moves bigger. A larger number means more of that pressure.';
+  } else if (gex.total_gex > 0) {
+    line = 'Positive total: hedging tends to work against the move (sell rallies, buy dips), so moves may be calmer.';
+  } else if (gex.total_gex < 0) {
+    line = 'Negative total: hedging tends to go with the move, so moves may be bigger.';
+  } else {
+    line = 'Total is about zero: hedging pressure is balanced at the current price.';
+  }
+  let top = null;
+  for (const r of gex.rows || []) {
+    if (!Number.isFinite(r.net_gex) || !Number.isFinite(r.strike)) continue;
+    if (top === null || Math.abs(r.net_gex) > Math.abs(top.net_gex)) top = r;
+  }
+  return {line, topStrike: top ? top.strike : null, topGex: top ? top.net_gex : null};
+}
