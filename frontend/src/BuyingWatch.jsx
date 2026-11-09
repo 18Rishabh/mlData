@@ -1,6 +1,7 @@
 import React from 'react';
 import {formatPrice as fmt,formatTimestamp as stamp} from './presentation.mjs';
 import GreekReview from './GreekReview';
+import {historyLines} from './watchHistory.mjs';
 
 export function OptionActivity({buying={}}){
  const option=buying.options||{},obs=option.observations||{};
@@ -15,9 +16,11 @@ export default function BuyingWatch({buying={},usable=false}){
  const active=usable&&Boolean(buying.signal);
  return <div className="buyingWatch"><h4>Options buying conditions / {active?buying.signal:'WAIT'}</h4>
   <p>{active?buying.reasons?.join(' '):'Fresh live inputs required for the combination assessment.'}</p>
+  {active&&buying.cautions?.map(c=><p key={c} className="muted"><b>Caution:</b> {c}</p>)}
   {active&&buying.metrics&&<p>5m ADX {fmt(buying.metrics.adx14)} / RSI {fmt(buying.metrics.rsi14)} / ATR {fmt(buying.metrics.atr14)}</p>}
   {active&&<GreekReview review={buying.greek_review}/>}
   {active&&<><details><summary>Why this assessment?</summary><ul>{buying.checks?.map(c=><li key={c.name}><b>{c.passed?'Pass':'Wait'} / {c.name}</b>{!c.passed&&`: ${c.reason}`}</li>)}</ul></details><OptionActivity buying={buying}/></>}
+  {buying.history&&<details><summary>Setup history: how past CE/PE watches turned out</summary>{historyLines(buying.history).map(t=><p key={t}>{t}</p>)}<p className="muted">Measured 30 minutes after each watch on this index. Option result is per unit before charges. Missed checks are unknown, not counted.</p></details>}
   <p className="muted">Intraday watch only. DEMA lines reuse the same price data. Price direction alone cannot establish that an option is a good buy; IV, time decay, spreads and your risk budget also matter.</p>
  </div>;
 }

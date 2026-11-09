@@ -20,6 +20,9 @@ class DashboardService:
         self.cache = AsyncTTLCache(max_keys=3)
         self.history_cache = AsyncTTLCache(max_keys=3)
         self.store = store
+        from app.services.watch_log import WatchLog
+        path = getattr(store, 'path', None)
+        self.watch_log = WatchLog(path.with_name('watch-history.sqlite3')) if path is not None and provider_name != 'mock' else None
         self.recorder_task = None
         self.recording_error = None
         self.recorded_minutes = {}
@@ -105,6 +108,11 @@ class DashboardService:
         research.market_view["option_watch"]["observations"] = observe(inputs.chain, baseline, utcnow(), observation_usable, earlier)
         from app.services.buying_watch import assess
         research.buying_watch = assess(research, inputs.chain, observation_usable, utcnow())
+        if self.watch_log:
+            # Setup history: log new CE/PE watches and fill 15/30-minute outcomes; failures never block alerts.
+            if observation_usable:
+                await self.watch_log.observe(symbol, research.buying_watch, inputs.chain, utcnow())
+            research.buying_watch['history'] = await self.watch_log.summary(symbol, utcnow())
         # Every live UI surface uses the same final combination, not the looser
         # contract comparison's direction while another card says WAIT.
         screen=research.market_view['option_watch']

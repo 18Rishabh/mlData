@@ -142,6 +142,21 @@ def details(buying, watch):
     return blocks
 
 
+def history_line(buying, side):
+    """One-line track record of past watches for this side; empty when unavailable."""
+    s = ((buying.get('history') or {}).get('sides') or {}).get(side) or {}
+    h = s.get('30m') or {}
+    n = h.get('measured') or 0
+    if not s.get('signals'):
+        return '📊 <b>Track record:</b> first recorded '+side+' watch for this index.'
+    if not n or not isinstance(h.get('index_right_way_share'), (int, float)):
+        return '📊 <b>Track record:</b> '+str(s['signals'])+' past '+side+' watches, none measured yet.'
+    text = '📊 <b>Track record (30 min):</b> index moved the right way '+str(round(h['index_right_way_share']*n))+' of '+str(n)
+    if isinstance(h.get('option_profit_share'), (int, float)):
+        text += '; option bid-exit profitable '+str(round(h['option_profit_share']*n))+' of '+str(n)
+    return text + ('. Too few to rely on.' if s.get('sample_status') != 'ENOUGH' else '.')
+
+
 def index_payload(event, origin):
     buying = event.get('buying_watch') or {}
     watch = event.get('level_watch') or {}
@@ -171,7 +186,8 @@ def index_payload(event, origin):
     else:
         side = 'Call (CE)' if signal == 'CE WATCH' else 'Put (PE)'
         lines += ['<b>👀 '+side+' setup qualifies for review</b>',
-                  'The configured checks agree; this is not a BUY NOW instruction.']
+                  'The configured checks agree; this is not a BUY NOW instruction.',
+                  history_line(buying, 'CE' if signal == 'CE WATCH' else 'PE')]
     direction = {'UPTREND':'↗ UPWARD', 'DOWNTREND':'↘ DOWNWARD', 'MIXED':'↔ MIXED'}.get(buying.get('market_direction'), 'UNAVAILABLE')
     lines += ['', '<b>🧭 Market direction (15m):</b> '+direction,
               'Bigger-picture direction is separate from entry eligibility.']

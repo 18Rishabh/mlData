@@ -76,6 +76,17 @@ class TelegramIndex(unittest.TestCase):
             self.assertNotIn(side+' WATCH',message)
             self.assertIn('previous one is cancelled',message)
 
+    def test_watch_shows_track_record_line(self):
+        data=event('CE WATCH')
+        self.assertIn('first recorded CE watch',telegram_payload(data,'')['text'])
+        data['buying_watch']['history']={'sides':{'CE':{'signals':3,'sample_status':'TOO_FEW','30m':{'measured':0}}}}
+        self.assertIn('3 past CE watches, none measured yet',telegram_payload(data,'')['text'])
+        data['buying_watch']['history']['sides']['CE']['30m']={'measured':4,'index_right_way_share':.75,'option_profit_share':.5}
+        message=telegram_payload(data,'')['text']
+        self.assertIn('index moved the right way 3 of 4; option bid-exit profitable 2 of 4. Too few to rely on.',message)
+        self.assertLess(len(message),4096)
+        self.assertNotIn('Track record',telegram_payload(event('WAIT'),'')['text'])
+
     def test_buttons_have_real_index_specific_destinations_and_safe_origins(self):
         payload=telegram_payload(event(),'https://desk.example')
         rows=payload['reply_markup']['inline_keyboard']

@@ -563,6 +563,16 @@ async def stream_quality(request: Request, day: date | None = None):
     except Exception:raise HTTPException(status_code=503,detail='Stream quality archive unavailable') from None
 
 
+@router.get('/watch-history')
+async def watch_history(request: Request, symbol: str | None = None):
+    log=getattr(service(request),'watch_log',None)
+    if log is None:
+        return {'available':False,'reason':'Setup history needs a live provider with a snapshot store.'}
+    normalized=normalize_symbol(symbol, request) if symbol else None
+    try:return dict(available=True,summary=await asyncio.to_thread(log.summarize,normalized),recent=await log.recent(normalized,20))
+    except Exception:raise HTTPException(status_code=503,detail='Setup history unavailable') from None
+
+
 @router.get('/futures/status')
 async def futures_status(request: Request, day: date | None = None):
     recorder=getattr(service(request).provider,'futures_recorder',None)

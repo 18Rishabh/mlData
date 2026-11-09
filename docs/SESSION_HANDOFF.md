@@ -4106,3 +4106,15 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   missing inputs fail closed; CAUTION passes with result.cautions. Shown via existing checks list and reasons.
 - Tests: test_entry_risk.py (4), 3 new buying_watch cases; shared fixture IV raised to 200 so its ATR and IV agree.
   Backend 741 OK.
+
+## 2026-11-10 IST: setup history for CE/PE watches (LOCAL)
+
+- backend/app/services/watch_log.py (+7 tests): logs each new CE/PE WATCH per index (deduped 30 min, atomic insert) to
+  watch-history.sqlite3 with spot, ATM strike/security id, entry ask/bid, trigger/invalidation, break-even ratio and
+  rule_version; fills 15/30-min outcomes from the first fresh chain within 2 min (index move in signal direction, option
+  bid exit vs logged ask per unit); otherwise MISSED (unknown). Throttled to 10 s per index. Summary per side with
+  TOO_FEW below 30 measured. Hooked in dashboard.get (runs with the Telegram monitor, no browser needed); summary attached
+  as buying_watch.history (cached 5 min). GET /api/v1/watch-history?symbol=.
+- UI: BuyingWatch shows break-even caution and a "Setup history" section (watchHistory.mjs, 3 tests, 3 SSR cases).
+  Telegram CE/PE WATCH alerts add a one-line track record (x of n, "Too few to rely on").
+- Backend 749 OK, frontend 101 OK, SSR 172 OK, build OK. Not deployed.
