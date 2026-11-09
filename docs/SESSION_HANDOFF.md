@@ -4118,3 +4118,13 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - UI: BuyingWatch shows break-even caution and a "Setup history" section (watchHistory.mjs, 3 tests, 3 SSR cases).
   Telegram CE/PE WATCH alerts add a one-line track record (x of n, "Too few to rely on").
 - Backend 749 OK, frontend 101 OK, SSR 172 OK, build OK. Not deployed.
+
+## 2026-11-10 01:26 IST: break-even check + setup history DEPLOYED
+
+- Runner .verification/deploy_watch_history.py (base 4c96797). Release /opt/index-desk/releases/watch-history-20261109T195553Z;
+  result .verification/watch-history-deploy-result.json. Preflight: production backend/app equalled 4c96797; healthy.
+- Shipped b390e9c: entry_risk.py, watch_log.py (new); buying_watch.py, dashboard.py, routes.py, telegram_index.py
+  (replaced); frontend index.html + new assets. Untracked review/ folder not included (package checked).
+- One restart. After: health ok, renewal owner + auto-renew, no persistence pending, news/context/chart/paper/capture
+  running with unchanged settings, futures recorder running with 4 contracts; secrets, unit and database inodes unchanged.
+- Not yet observed live: a real CE/PE watch with the new check, a logged watch and its outcomes (next session 11 Nov).
