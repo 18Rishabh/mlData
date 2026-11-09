@@ -4019,3 +4019,16 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   negative, why no flip, how to read, OI multiplier = lot size, not a trade signal). Uses existing .glossary styles
   (one column on mobile).
 - Tests: 2 new frontend unit tests (93 OK), 2 new SSR render cases (167 OK), vite build OK.
+
+## 2026-11-09 IST: GEX default + beginner explainer DEPLOYED (after 15:30 close)
+
+- Runner: .verification/deploy_gex_explainer.py (preflight | deploy). Release /opt/index-desk/releases/gex-explainer-20261109T100746Z
+  (backup, stage, manifest, result.json inside). Result copy: .verification/gex-explainer-deploy-result.json.
+- Preflight (read-only): production backend/app equalled a67f58b exactly (line endings normalised); healthy; 40 GB free.
+- Shipped HEAD 8709e49 delta: 13 backend files (11 new offline modules, chain_gex.py, chain_greek_routes.py) and the
+  built frontend (index.html + new assets; 2 unchanged assets skipped). 3 replaced, 13 created, hashes verified.
+- One service restart (PID changed). After: health ok, renewal owner + auto-renew, no persistence pending, news/context,
+  chart bot, paper bot and options capture running with unchanged settings; openapi lists writers_short_both;
+  secrets, systemd unit and database inodes unchanged.
+- Production backend now equals 8709e49 for backend/app. Not verified: the Options page in a real browser with live
+  data (GEX needs a multiplier entered).
