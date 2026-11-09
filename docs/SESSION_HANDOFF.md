@@ -3973,3 +3973,8 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   not store trade volume or depth; the stream holds 5-level depth and cumulative volume in memory only.
 - Backend suite: 706 tests OK (project venv). Frontend unit suite: 91 tests OK.
 - Phase 4 is still not complete: 4.2 sign is a user decision, 4.4 volume and futures are open, 4.5 needs a recorder change.
+
+## 2026-11-09 IST: bhavcopy OI unit check (docs only)
+
+- Searched for NSE's F&O bhavcopy OI unit. Community answers lean to contracts; one GitHub reconciliation (2024-07-05
+  data) matches contract counts; the NSE F&O technical specification PDF was not read. 4.2 units stay open.
