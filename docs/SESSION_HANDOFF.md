@@ -4062,3 +4062,14 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
 - indicator_signals.py: BOS events now carry structure CHOCH / CONTINUATION / UNCLEAR (prior two swing highs/lows);
   key unchanged. 4 new tests. Backend 721 OK, frontend 98 OK, SSR 169 OK, build OK.
 - Not done: futures feed (1.3), setup-history line (needs enough study days).
+
+## 2026-11-11 01:01 IST: study / expiry-pin note / CHoCH label DEPLOYED
+
+- Runner .verification/deploy_structure_pin.py (copy of deploy_gex_explainer with base 8709e49). Release
+  /opt/index-desk/releases/structure-pin-20261109T193105Z; result copy .verification/structure-pin-deploy-result.json.
+- Preflight: production backend/app equalled 8709e49; healthy; 40 GB free.
+- Shipped c8b089b delta: indicator_signals.py (replaced), intraday_momentum_study.py (new, not wired to routes),
+  frontend index.html + new assets (2 unchanged skipped). One restart (PID changed). After: health ok, renewal owner +
+  auto-renew, no persistence pending, news/context/chart/paper/capture running with unchanged settings; secrets, unit and
+  database inodes unchanged. Production backend/app now equals c8b089b.
+- Not verified live: a real BOS event with the new label (next market session) and the expiry note on an expiry day.
