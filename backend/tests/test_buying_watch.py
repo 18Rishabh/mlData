@@ -11,6 +11,8 @@ from app.services.option_watch import option_watch
 
 def fixture(side='CE'):
     chain,view,_,now=sample()
+    # IV consistent with the fixture's 5-point ATR on a ~100 index, so the break-even check can pass.
+    chain.rows[0].ce_iv=chain.rows[0].pe_iv=200
     up=side=='CE'
     values=dict(DEMA10=104 if up else 96,DEMA20=103 if up else 97,DEMA50=102 if up else 98)
     watch=dict(status='READY',as_of=now.isoformat(),close=105 if up else 95,values=values,
@@ -52,6 +54,31 @@ class BuyingTests(unittest.TestCase):
             c.rows[0].ce_oi=9999999
             self.assertEqual(assess(r,c,True,n)['signal'],side+' WATCH')
             self.assertNotIn('probability',result)
+
+    def test_break_even_check_passes_with_realistic_move(self):
+        r,c,n=fixture('CE');result=assess(r,c,True,n)
+        risk=result['entry_risk']
+        self.assertTrue(risk['passed'])
+        self.assertLess(risk['required_move_points'],risk['typical_move_points'])
+        self.assertIn('Required move vs typical move',[x['name'] for x in result['checks']])
+
+    def test_break_even_check_blocks_when_typical_move_is_small(self):
+        r,c,n=fixture('CE')
+        c.rows[0].ce_iv=c.rows[0].pe_iv=15
+        r.market_view['option_watch']=option_watch(c,r.market_view,True,n)
+        r.market_view['option_watch']['observations']=fixture('CE')[0].market_view['option_watch']['observations']
+        result=assess(r,c,True,n)
+        self.assertEqual(result['signal'],'WAIT')
+        self.assertFalse(result['entry_risk']['passed'])
+        self.assertTrue(any('break even' in x for x in result['reasons']))
+
+    def test_break_even_check_fails_closed_when_quote_missing(self):
+        r,c,n=fixture('CE')
+        r.market_view['option_watch']['contracts'][0].update(bid=None,ask=None)
+        result=assess(r,c,True,n)
+        self.assertEqual(result['signal'],'WAIT')
+        self.assertEqual(result['entry_risk']['status'],'INSUFFICIENT DATA')
+        self.assertTrue(any('Break-even check unavailable' in x for x in result['reasons']))
 
     def test_blockers(self):
         for mode in ('dema','higher','adx','rsi','extension','room','missing_ref','setup','option','short_conflict','stale','quality','warmup','trigger'):

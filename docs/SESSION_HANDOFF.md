@@ -4097,3 +4097,12 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   loaded on the server, no error. Production backend/app now equals 4c96797.
 - Not yet observed: real minute rows (first regular session after deploy). Check /api/v1/futures/status after 09:20 IST:
   expect about 375 minutes per contract by close, with the first minute volume_complete=0.
+
+## 2026-11-10 IST: break-even check in the CE/PE gate (LOCAL)
+
+- backend/app/services/entry_risk.py: feeds risk_score for the chosen side's ATM contract (mid premium, real spread,
+  one-lot charges from the dated cost model, Black-76 theta with one day's decay over the 6.25 h session, 30-minute
+  hold, typical move from IV else 5m ATR). buying_watch.py adds check 11 "Required move vs typical move": NO TRADE or
+  missing inputs fail closed; CAUTION passes with result.cautions. Shown via existing checks list and reasons.
+- Tests: test_entry_risk.py (4), 3 new buying_watch cases; shared fixture IV raised to 200 so its ATR and IV agree.
+  Backend 741 OK.

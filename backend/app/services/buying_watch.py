@@ -52,7 +52,8 @@ def assess(research, chain, usable, now):
         # A missing directional candidate is not a failed contract/Greek check.
         # Keep the valid two-sided Greek observations available to the UI.
         result['not_assessed']=['15m agreement','Momentum','Confirmed setup',
-                                'Room to reference','Option screen','Greeks and IV change']
+                                'Room to reference','Option screen','Greeks and IV change',
+                                'Required move vs typical move']
         frame=next((f for f in research.frames if f.minutes==5),None)
         result['metrics']={k:getattr(frame,k,None) for k in ('adx14','rsi14','atr14')}
         return result
@@ -85,6 +86,18 @@ def assess(research, chain, usable, now):
     greek=next((c for c in result['greek_review']['contracts'] if c.get('side')==side),None)
     greek_ok=greek is not None and greek.get('buying_ok')
     check('Greeks and IV change',greek_ok,'Greeks / IV: '+('; '.join(greek['reasons']) if greek else 'Matching contract assessment unavailable.'))
+    from app.services.entry_risk import entry_risk
+    contract=next((c for c in option.get('contracts') or [] if c.get('side')==side),None)
+    risk=entry_risk(chain.symbol,side,contract,chain.spot,atr,option.get('expiry') or chain.expiry,now)
+    result['entry_risk']=risk
+    if risk['status']!='OK':
+        risk_reason='Break-even check unavailable: missing '+', '.join(risk['missing'])+'.'
+    else:
+        risk_reason=(f"Index must move about {risk['required_move_points']:.0f} points in 30 min just to break even "
+                     f"(spread, charges, decay); a typical 30-min move is about {risk['typical_move_points']:.0f}. {risk['verdict']}.")
+    check('Required move vs typical move',risk['passed'],risk_reason)
+    if risk['caution']:
+        result['cautions']=[risk_reason]
     if not greek_ok and result['reasons']:
         # Put the actionable volatility blocker in the compact alert's first two reasons.
         result['reasons'].insert(0,result['reasons'].pop())
