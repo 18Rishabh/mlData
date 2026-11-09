@@ -12,6 +12,7 @@ from app.services.dhan_auth import DhanAuth
 from app.services.candle_archive import CandleArchive
 from app.services.dhan_stream import DhanShadowStream
 from app.services.stream_quality import StreamQuality
+from app.services.futures_recorder import FuturesRecorder, download_index_records
 from app.services.market_data import (
     IST, ProviderError, build_chain, count, normalize_candles, number, timestamp, utcnow,
 )
@@ -44,11 +45,15 @@ class DhanProvider:
         self.stream = DhanShadowStream(self.auth,config.dhan_client_id,
             [self._symbol_config(s).security_id for s in self.supported_symbols()])
         self.stream_quality = StreamQuality(Path(config.snapshot_db_path).with_name('stream-quality.sqlite3'),self.stream.stats)
+        self.futures_recorder = FuturesRecorder(Path(config.snapshot_db_path).with_name('futures-minutes.sqlite3'),
+            self.stream, download_index_records)
+        self.stream.listener = self.futures_recorder.on_row
 
     def start_stream(self):
         if self.config.app_env=='production' and self.auth.lock_file is not None:
             self.stream.start()
             self.stream_quality.start()
+            self.futures_recorder.start()
 
     def supported_symbols(self):
         return [symbol for symbol in ("NIFTY", "BANKNIFTY", "SENSEX") if self._symbol_config(symbol).security_id]
@@ -346,6 +351,7 @@ class DhanProvider:
 
     async def close(self):
         await self.stream_quality.close()
+        await self.futures_recorder.close()
         await self.stream.close()
         await self.auth.close()
         await self.cache.close()

@@ -4073,3 +4073,15 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   auto-renew, no persistence pending, news/context/chart/paper/capture running with unchanged settings; secrets, unit and
   database inodes unchanged. Production backend/app now equals c8b089b.
 - Not verified live: a real BOS event with the new label (next market session) and the expiry note on an expiry day.
+
+## 2026-11-10 IST: futures minute recorder (Phase A)
+
+- backend/app/services/futures_recorder.py (+13 tests): stream listener aggregates NIFTY/BANKNIFTY near and next
+  futures into per-minute rows (OHLC, volume, tick-rule buy/sell estimate, OI, top-5 depth summary) in
+  futures-minutes.sqlite3. Contracts from Dhan public master once per day. dhan_stream.py: futures keys join
+  targets; listener errors are counted, never break the stream. dhan_provider.py starts/closes it with the stream.
+  GET /api/v1/futures/status. Docs: docs/FUTURES_RECORDER_20261110.md.
+- Found: the options pilot (ends 16 Nov) already samples the near future by REST every >=15 s; this recorder is
+  the permanent, stream-based replacement for futures and does not depend on the pilot.
+- Local check: public master lookup picked NIFTY 23 Nov (61471) / 29 Dec, BANKNIFTY 23 Nov (61466) / 29 Dec.
+- Backend 734 OK.

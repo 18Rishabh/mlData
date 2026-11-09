@@ -62,6 +62,7 @@ class DhanShadowStream:
         self.auth=auth;self.client_id=client_id
         self.indices={(0,str(i)) for i in indices}
         self.options={};self.rows={};self.task=None
+        self.futures=set();self.listener=None
         self.connected=False;self.error=None;self.connections=0
         self.messages=0;self.invalid_packets=0;self.generation=0
         self.last_message=None;self.rest_comparisons={}
@@ -71,7 +72,7 @@ class DhanShadowStream:
         self.logger.addHandler(logging.NullHandler());self.logger.propagate=False
 
     def targets(self):
-        return self.indices | {key for group in self.options.values() for key in group}
+        return self.indices | self.futures | {key for group in self.options.values() for key in group}
 
     def observe_chain(self,chain):
         if not chain.rows:return
@@ -155,6 +156,10 @@ class DhanShadowStream:
                             if old and row['trade_epoch']<old['trade_epoch']:continue
                             row.update(receipt=time.monotonic(),generation=self.generation)
                             self.rows[key]=row
+                            if self.listener and key in self.futures:
+                                # A recorder fault must never break the diagnostic stream.
+                                try:self.listener(key,row)
+                                except Exception:self.packet_errors['listener']=self.packet_errors.get('listener',0)+1
                         if time.monotonic()-connected_at>=60:delay=2
             except asyncio.CancelledError:raise
             except FeedError as exc:

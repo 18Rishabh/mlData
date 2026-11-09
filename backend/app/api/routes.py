@@ -563,6 +563,15 @@ async def stream_quality(request: Request, day: date | None = None):
     except Exception:raise HTTPException(status_code=503,detail='Stream quality archive unavailable') from None
 
 
+@router.get('/futures/status')
+async def futures_status(request: Request, day: date | None = None):
+    recorder=getattr(service(request).provider,'futures_recorder',None)
+    if recorder is None:
+        return {'available':False,'reason':'Futures recorder needs the Dhan stream.'}
+    try:return dict(await recorder.status(day.isoformat() if day else None),available=True)
+    except Exception:raise HTTPException(status_code=503,detail='Futures archive unavailable') from None
+
+
 @router.get("/debug/dhan/{symbol}")
 async def debug_dhan(symbol: str, request: Request):
     normalized = normalize_symbol(symbol, request)
