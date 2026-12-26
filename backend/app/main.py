@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from app.api.mcp_routes import router as mcp_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -101,6 +102,8 @@ def create_app(config: Settings = settings, provider=None):
         CORSMiddleware, allow_origins=[config.frontend_origin],
         allow_credentials=False, allow_methods=["GET"], allow_headers=["*"],
     )
+    app.state.config = config
+    app.include_router(mcp_router)
     app.include_router(router)
     app.include_router(risk_router)
     app.include_router(chain_greek_router)

@@ -9,6 +9,8 @@ ROOT_DIR = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
+    mcp_bearer_token: str = Field(default="", repr=False)
+    mcp_allow_unauthenticated: bool = False
     app_env: str = "development"
     data_mode: str = "mock"
     broker_provider: str = ""

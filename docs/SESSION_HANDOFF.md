@@ -4153,3 +4153,4 @@ Not done: DuckDB, TPO, order-flow approximation (needs depth data), futures forw
   decision_workspace, entry_risk, futures_recorder replaced; frontend). One restart; health, renewal owner/auto-renew,
   workers, capture, futures recorder (4 contracts) OK; secrets, unit and database inodes unchanged.
 - External review moved from untracked review/ to docs/reviews/2026-11-10/ (scanned: no secrets) with a status README.
+2026-12-26: Read-only ChatGPT MCP route and tests added. See docs/CHATGPT_MCP_SETUP.md.

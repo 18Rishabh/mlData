@@ -260,3 +260,5 @@ Production hosting, informational levels and Dhan token renewal: [setup and oper
 
 Start with [current session handoff](docs/SESSION_HANDOFF.md).
 Use the [new-chat prompt](docs/NEW_CHAT_PROMPT.md) with a specific next task.
+
+See [ChatGPT MCP setup](docs/CHATGPT_MCP_SETUP.md) for the authenticated read-only endpoint.
